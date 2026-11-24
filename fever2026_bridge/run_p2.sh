@@ -8,7 +8,10 @@
 #   ./run_p2.sh inputs    # CPU: one-hop + bridges subgraph files for train/val/test
 #   ./run_p2.sh train     # GPU: upstream run_stuff.py, max N_EPOCHS, best-dev checkpoint, patience 3
 #   ./run_p2.sh eval      # GPU: dev predictions with the best checkpoint + flip comparison vs baseline
-#   ./run_p2.sh all       # everything above
+#   ./run_p2.sh evaltest  # GPU: test predictions with the best checkpoint (run once, after choosing on dev)
+#   ./run_p2.sh all       # check, bridges, inputs, train, eval
+# Another seed on the same inputs (upstream hard-codes seed 57 in run_stuff.py; only the P2 copy is patched):
+#   VARIANT=bridge5_s13 SEED=13 INPUT_VARIANT=bridge5 ./run_p2.sh train
 # The best-dev checkpoint is written to disk at every new best epoch; if training is killed,
 # `./run_p2.sh eval` still evaluates the best epoch reached (see models/best_so_far.txt).
 # Run long stages in the background, e.g.:
@@ -25,6 +28,8 @@ KG=${KG:-$B/data/dbpedia_2015_undirected_light.pickle}
 FACTKG_DIR=${FACTKG_DIR:-$RUNNABLE/data/factkg}                      # factkg_{train,dev,test}.pickle
 SUBG_DIR=${SUBG_DIR:-$RUNNABLE/data/subgraphs}                       # subgraphs_one_hop_{train,val,test}.pkl
 VARIANT=${VARIANT:-bridge5}                                          # name of this experiment
+INPUT_VARIANT=${INPUT_VARIANT:-$VARIANT}                             # reuse out/inj_<INPUT_VARIANT>_*.pkl
+SEED=${SEED:-57}                                                     # 57 = upstream default
 MAX_PATHS=${MAX_PATHS:-5}                                            # bridges injected per claim
 N_EPOCHS=${N_EPOCHS:-10}
 MIN_VRAM_MB=${MIN_VRAM_MB:-8000}                                     # refuse to train below this
@@ -78,7 +83,7 @@ stage_inputs() {
       val)   pickle=factkg_dev.pickle;   b=dev ;;
       test)  pickle=factkg_test.pickle;  b=test ;;
     esac
-    sub="$OUT/inj_${VARIANT}_${split}.pkl"
+    sub="$OUT/inj_${INPUT_VARIANT}_${split}.pkl"
     if [ -f "$sub" ]; then log "$sub exists, skip"; continue; fi
     log "building $sub"
     "$PY" build_injected.py --factkg "$FACTKG_DIR/$pickle" --subgraphs "$SUBG_DIR/subgraphs_one_hop_${split}.pkl" \
@@ -97,14 +102,19 @@ stage_train() {
   # Save the best-dev checkpoint to disk at every new best (P2 copy only), so a killed run
   # still leaves models/bert-base-uncased.pth + models/best_so_far.txt for `./run_p2.sh eval`.
   "$PY" "$CODE/patch_train_checkpoint.py" "$P2/runnable/train.py"
+  if [ "$SEED" != 57 ]; then
+    sed -i "s/seed_everything(57)/seed_everything($SEED)/" "$P2/runnable/run_stuff.py"
+    grep -q "seed_everything($SEED)" "$P2/runnable/run_stuff.py" || { log "STOP: could not set seed $SEED"; exit 7; }
+  fi
+  log "seed $SEED, inputs inj_${INPUT_VARIANT}_*"
   [ -e "$P2/runnable/data/factkg" ] || ln -s "$FACTKG_DIR" "$P2/runnable/data/factkg"
   [ -e "$P2/runnable/cache" ] || cp -r "$RUNNABLE/cache" "$P2/runnable/cache"   # model weights, own copy
   cd "$P2/runnable"
   log "training $VARIANT: max $N_EPOCHS epochs, best dev checkpoint, patience 3 (same as baseline)"
   CUDA_VISIBLE_DEVICES=$GPU \
-  FACTKG_SUBGRAPHS_TRAIN_PATH="$OUT/inj_${VARIANT}_train.pkl" \
-  FACTKG_SUBGRAPHS_VAL_PATH="$OUT/inj_${VARIANT}_val.pkl" \
-  FACTKG_SUBGRAPHS_TEST_PATH="$OUT/inj_${VARIANT}_test.pkl" \
+  FACTKG_SUBGRAPHS_TRAIN_PATH="$OUT/inj_${INPUT_VARIANT}_train.pkl" \
+  FACTKG_SUBGRAPHS_VAL_PATH="$OUT/inj_${INPUT_VARIANT}_val.pkl" \
+  FACTKG_SUBGRAPHS_TEST_PATH="$OUT/inj_${INPUT_VARIANT}_test.pkl" \
     "$PY" run_stuff.py "fever_bert_${VARIANT}" --subgraph_type one_hop --subgraph_to_use walkable \
       --batch_size 4 --learning_rate 0.000005 --n_epochs "$N_EPOCHS" 2>&1 | tee "$LOGS/p2_${VARIANT}_train.log"
   log "NOTE: run_stuff.py also prints a test score. Do not use it to choose between variants (dev only)."
@@ -116,7 +126,7 @@ stage_eval() {
   local res="$OUT/p2_${VARIANT}_dev"
   [ -e "$res" ] && { log "STOP: $res exists"; exit 6; }
   CUDA_VISIBLE_DEVICES=$GPU HF_HUB_OFFLINE=1 "$PY" fever_predict.py \
-    --factkg "$FACTKG_DIR/factkg_dev.pickle" --subgraphs "$OUT/inj_${VARIANT}_val.pkl" \
+    --factkg "$FACTKG_DIR/factkg_dev.pickle" --subgraphs "$OUT/inj_${INPUT_VARIANT}_val.pkl" \
     --checkpoint "$P2/runnable/models/bert-base-uncased.pth" --cache-dir "$P2/runnable/cache" \
     --output-dir "$res" --batch-size 8
   "$PY" flip_compare.py --base "$BASE_DEV_PRED" --new "$res/predictions.pkl" --output "$res/flips.json" \
@@ -124,6 +134,17 @@ stage_eval() {
   log "best checkpoint used: $(cat "$P2/runnable/models/best_so_far.txt" 2>/dev/null || echo unknown)"
   log "best epoch / dev accuracy from training log:"
   grep -E "best|Best|Early stopping|Test accuracy" "$LOGS/p2_${VARIANT}_train.log" | tail -5 || true
+}
+
+stage_evaltest() {
+  check_vram 2048
+  cd "$CODE"
+  local res="$OUT/p2_${VARIANT}_test"
+  [ -e "$res" ] && { log "STOP: $res exists"; exit 6; }
+  CUDA_VISIBLE_DEVICES=$GPU HF_HUB_OFFLINE=1 "$PY" fever_predict.py \
+    --factkg "$FACTKG_DIR/factkg_test.pickle" --subgraphs "$OUT/inj_${INPUT_VARIANT}_test.pkl" \
+    --checkpoint "$P2/runnable/models/bert-base-uncased.pth" --cache-dir "$P2/runnable/cache" \
+    --output-dir "$res" --batch-size 8
 }
 
 stage_check() {  # read-only: verify inputs and show resources before starting anything
@@ -145,7 +166,8 @@ case "${1:-}" in
   inputs)  stage_inputs ;;
   train)   stage_train ;;
   eval)    stage_eval ;;
+  evaltest) stage_evaltest ;;
   all)     stage_check; stage_bridges; stage_inputs; stage_train; stage_eval ;;
-  *) echo "usage: $0 {check|bridges|inputs|train|eval|all}"; exit 1 ;;
+  *) echo "usage: $0 {check|bridges|inputs|train|eval|evaltest|all}"; exit 1 ;;
 esac
 log "done: ${1}"

@@ -12,3 +12,8 @@ test_relations_top3.json
 
 # Office lock files (PowerPoint/Word/Excel)
 ~$*
+
+# Borrowed skill suite (separate git repo)
+research-skill/
+# Large mirror of GPU-03 data and checkpoints (~1.5 GB)
+fever2026_bridge/from_gpu03_20261124/

@@ -11,6 +11,45 @@ Tuần này chạy bốn việc:
 
 Kết quả quan trọng nhất là K3. Trên 222 claim đối chứng, **P2 chỉ đúng 39,6%** và **FEVER đúng 51,8%**. Theo ngưỡng đặt trước, kết quả này nghiêng về **H1: model chủ yếu dựa vào việc có đường nối**. Kết quả còn **tạm thời** cho tới khi người chấm xong nhãn của tập đối chứng (mục 5.4).
 
+## Mạch thí nghiệm (đọc nhanh)
+
+Mỗi bước trả lời một câu hỏi. Kết quả của bước trước sinh ra câu hỏi của bước sau.
+
+**1. P0: tái lập FEVER** (BERT, đầu vào là các quan hệ one-hop quanh entity của claim)
+- *Mục đích:* có baseline đúng như paper FEVER 2026.
+- *Kết quả:* test **92,60%** (paper báo 92,68%). Multi-hop yếu nhất, chỉ 80,68%.
+- *→ Câu hỏi tiếp:* multi-hop sai vì đầu vào thiếu đường nối giữa các entity?
+
+**2. P1, P2: thêm bridge** (đường nối 2–3 bước giữa các entity) vào đầu vào. P1 không train lại; P2 train lại.
+- *Mục đích:* xem bổ sung đường nối có cứu được multi-hop không.
+- *Kết quả:* P2 đạt test **95,34%**, multi-hop 93,60% (+12,9 điểm).
+- *→ Câu hỏi tiếp:* P2 tăng điểm vì **đọc quan hệ** trên bridge, hay chỉ vì **thấy các entity có nối**?
+
+**3. K1: luật một bit "có nối trong ≤ 2 bước ⇒ True"** (không dùng model)
+- *Mục đích:* nếu chỉ cần "có nối" mà đã đạt điểm như P2, thì điểm của P2 không chứng minh được khả năng suy luận.
+- *Kết quả:* FEVER cộng luật đạt **95,16%**, ngang P2 (p = 0,48). Nguyên nhân: FactKG tạo claim False bằng cách thay entity bằng một entity nằm ngoài 4 bước, nên claim False gần như không bao giờ có đường nối.
+- *→ Câu hỏi tiếp:* trước khi kết luận, phải loại trừ khả năng kết quả của P2 là do lỗi code hoặc do may mắn với seed.
+
+**4. Sửa scheduler và thêm seed** (mục 1–2)
+- *Mục đích:* kiểm tra xem khoảng cách P2–FEVER có phải do lỗi LR hay do seed không.
+- *Kết quả:* sau khi sửa, P2 vẫn hơn FEVER **+1,77** (p = 9e-9), nhưng điểm không tăng. Seed làm điểm dao động khoảng ±0,7.
+- *→ Câu hỏi tiếp:* P2 hơn FEVER là thật. Vậy P2 đang dùng thông tin gì trong bridge?
+
+**5. K5: che tên quan hệ trong bridge** (mục 3)
+- *Mục đích:* nếu che tên quan hệ mà điểm không đổi, thì P2 chỉ nhìn "có nối".
+- *Kết quả:* điểm giảm 4–8, nên P2 **có** dùng tên quan hệ. Nhưng chỉ để **bác bỏ đường nối vô nghĩa**; với claim True, chỉ cần có nối là đủ.
+- *→ Câu hỏi tiếp:* nếu đường nối **trông hợp lý nhưng claim vẫn sai** thì sao? FactKG gần như không có loại claim này.
+
+**6. K2: dựng tập đối chứng** (mục 4)
+- *Mục đích:* tạo đúng loại claim FactKG còn thiếu: **sai nhưng vẫn có đường nối**. Ví dụ *"Hans Hansen was born on March 8th, 1970"*, trong khi đó là ngày ông **mất**.
+- *Kết quả:* nguồn multi-hop không dùng được, vì claim multi-hop giấu entity ở giữa nên đồ thị không chứng minh được claim sai. Chuyển sang claim one-hop và conjunction thì dựng được **222 claim**. Nhãn đã được Claude lọc và đang chờ người chấm.
+- *→ Câu hỏi tiếp:* cho FEVER và P2 làm bài trên tập này.
+
+**7. K3: FEVER và P2 trên tập đối chứng** (mục 5)
+- *Mục đích:* phép thử quyết định, theo ngưỡng đặt trước. P2 ≤ 60% thì kết luận P2 dựa vào kết nối (H1); ≥ 85% thì kết luận P2 đọc quan hệ (H2).
+- *Kết quả (tạm thời):* P2 **39,6%**, FEVER **51,8%**. Khi entity nối thẳng với nhau, cả hai chỉ còn khoảng **15%**. Như vậy kết quả nghiêng về **H1**: model train trên FactKG chấp nhận claim sai khi entity có đường nối.
+- *→ Tiếp theo:* (a) người chấm xác nhận nhãn của tập đối chứng; (b) **phần 3 của paper**: train thêm với claim False có đường nối, rồi đo lại trên cả FactKG gốc lẫn tập đối chứng.
+
 ## Tóm tắt
 
 | # | Nội dung | Kết quả | Trạng thái |

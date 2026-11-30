@@ -35,7 +35,28 @@ Trong zip có: code P2 (`runnable/`), dữ liệu FactKG (`runnable/data/factkg/
 ```python
 import glob, os, subprocess, time
 SEEDS = {0: 43, 1: 44}     # GPU 0 chạy seed 43, GPU 1 chạy seed 44
-KIT = os.path.dirname(os.path.dirname(glob.glob("/kaggle/input/**/runnable/run_stuff.py", recursive=True)[0]))
+STOP_H = 11                # nhỏ hơn số giờ quota còn lại khoảng 1 giờ
+
+# Tìm dữ liệu (Kaggle Python 3.13: glob ** không còn thấy dataset, nên dùng os.walk)
+print("/kaggle/input:", os.listdir("/kaggle/input"))
+hits = sorted(r for r, _, f in os.walk("/kaggle/input", followlinks=True) if r.endswith("/runnable") and "run_stuff.py" in f)
+if not hits:   # dataset còn là file zip: giải nén ra /tmp (không tính vào Output)
+    zips = [os.path.join(r, x) for r, _, f in os.walk("/kaggle/input", followlinks=True) for x in f if x.endswith(".zip")]
+    if zips:
+        print("giải nén", zips[0], flush=True)
+        subprocess.run(f"mkdir -p /tmp/kit && unzip -q -o '{zips[0]}' -d /tmp/kit", shell=True, check=True)
+        hits = sorted(r for r, _, f in os.walk("/tmp/kit") if r.endswith("/runnable") and "run_stuff.py" in f)
+if not hits:
+    for r, d, f in os.walk("/kaggle/input", followlinks=True):
+        if r.count("/") <= 6: print(r, "|", d[:5], "|", f[:5])
+    raise SystemExit("Không thấy runnable/run_stuff.py. Gửi Claude phần in ra ở trên.")
+KIT = os.path.dirname(hits[0]); print("KIT =", KIT, flush=True)
+assert os.path.exists(f"{KIT}/inj/inj_bridge5_train.pkl"), "thiếu thư mục inj/ trong dataset"
+
+def find_prev(name):  # trạng thái đã lưu của phiên trước (Input = output version trước)
+    return sorted(os.path.join(r, "bert-base-uncased_resume.pt") for r, _, f in os.walk("/kaggle/input", followlinks=True)
+                  if r.endswith(f"/{name}/models") and "bert-base-uncased_resume.pt" in f)
+
 !pip install -q torch_geometric
 !python -c "from transformers import AutoTokenizer; AutoTokenizer.from_pretrained('bert-base-uncased')"
 INJ = (f"FACTKG_SUBGRAPHS_TRAIN_PATH={KIT}/inj/inj_bridge5_train.pkl FACTKG_SUBGRAPHS_VAL_PATH={KIT}/inj/inj_bridge5_val.pkl "
@@ -46,13 +67,13 @@ for gpu, seed in SEEDS.items():
     d = f"/kaggle/working/{name}"
     os.makedirs(f"{d}/models", exist_ok=True); os.makedirs(f"{d}/results", exist_ok=True)
     subprocess.run(f"cp {KIT}/runnable/*.py {d}/ && ln -sfn {KIT}/runnable/data {d}/data", shell=True, check=True)
-    prev = glob.glob(f"/kaggle/input/**/{name}/models/bert-base-uncased_resume.pt", recursive=True)
+    prev = find_prev(name)
     if prev and not os.path.exists(f"{d}/models/bert-base-uncased_resume.pt"):
         subprocess.run(f"cp {prev[0]} {d}/models/", shell=True, check=True)
         print(name, ": chạy tiếp từ", prev[0], flush=True)
     cmd = (f"CUDA_VISIBLE_DEVICES={gpu} {INJ} python run_stuff.py fever_bert_bridge5_s{seed} "
            f"--subgraph_type one_hop --subgraph_to_use walkable --batch_size 4 --learning_rate 0.000005 "
-           f"--n_epochs 10 --seed {seed} --resume --stop_after_hours 11 --log_every 500")
+           f"--n_epochs 10 --seed {seed} --resume --stop_after_hours {STOP_H} --log_every 500")
     procs[name] = subprocess.Popen(cmd, shell=True, cwd=d, stdout=open(f"{d}/train.log", "a"), stderr=subprocess.STDOUT)
     print("started", name, "on GPU", gpu, flush=True)
 while any(p.poll() is None for p in procs.values()):

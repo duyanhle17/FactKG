@@ -1,0 +1,52 @@
+FEVER P0 dev: overall=90.06 one-hop=94.46 multi-hop=77.36 conjunction=95.95 existence=96.77 negation=91.29
+
+== P2 s57 cũ
+group             full   relmask  nobridge   Δmask  p(mask)   Δnobr  p(nobr)
+overall          94.92     88.99     84.60   -5.93 3.2e-128  -10.32 3.9e-262
+one-hop          95.68     88.18     95.33   -7.50  6.4e-58   -0.35    0.049
+multi-hop        93.90     89.85     61.63   -4.05  3.4e-15  -32.26 1.6e-259
+conjunction      97.34     87.98     93.00   -9.36  5.3e-90   -4.33  3.9e-29
+existence        97.53     97.53     97.53   +0.00        1   +0.00        1
+negation         89.10     86.59     87.74   -2.50  0.00018   -1.36    0.033
+  multi-hop/True n=1819  full=92.80  relmask=94.12  nobridge=27.10
+  multi-hop/False n=1736  full=95.05  relmask=85.37  nobridge=97.81
+  multi-hop: relmask giữ nguyên dự đoán ở 90.4% claim
+
+== P2 s43 cũ
+group             full   relmask  nobridge   Δmask  p(mask)   Δnobr  p(nobr)
+overall          94.36     85.29     85.11   -9.08 1.9e-237   -9.25 7.2e-213
+one-hop          94.78     83.98     94.23  -10.80  3.3e-83   -0.55    0.016
+multi-hop        93.02     87.34     64.53   -5.68  5.3e-26  -28.50 2.2e-214
+conjunction      96.50     81.56     92.36  -14.94 2.1e-155   -4.15  1.4e-23
+existence        96.99     96.99     96.99   +0.00        1   +0.00        1
+negation         90.19     85.92     89.10   -4.28  2.2e-11   -1.10    0.082
+  multi-hop/True n=1819  full=93.62  relmask=95.44  nobridge=34.03
+  multi-hop/False n=1736  full=92.40  relmask=78.86  nobridge=96.49
+  multi-hop: relmask giữ nguyên dự đoán ở 89.3% claim
+
+== P2 s57 sửa
+group             full   relmask  nobridge   Δmask  p(mask)   Δnobr  p(nobr)
+overall          94.29     84.19     85.68  -10.10 4.3e-279   -8.62 2.3e-193
+one-hop          94.74     83.31     94.42  -11.43  3.7e-86   -0.31     0.24
+multi-hop        93.50     85.54     64.30   -7.96  8.7e-47  -29.20 5.5e-243
+conjunction      96.20     80.33     94.46  -15.87   4e-165   -1.74  3.7e-06
+existence        97.53     97.53     97.53   +0.00        1   +0.00        1
+negation         89.31     85.08     88.16   -4.23  8.7e-11   -1.15      0.1
+  multi-hop/True n=1819  full=92.80  relmask=92.03  nobridge=34.58
+  multi-hop/False n=1736  full=94.24  relmask=78.74  nobridge=95.45
+  multi-hop: relmask giữ nguyên dự đoán ở 88.2% claim
+== bridge5
+  one-hop      full→relmask đổi  191 câu,  99.0% sang True | full→nobridge đổi   17,  76.5% sang True
+  multi-hop    full→relmask đổi  340 câu,  78.2% sang True | full→nobridge đổi 1323,   3.0% sang True
+  conjunction  full→relmask đổi  474 câu,  87.8% sang True | full→nobridge đổi  297,  24.9% sang True
+  negation     full→relmask đổi  160 câu,   3.1% sang True | full→nobridge đổi  138,  56.5% sang True
+== bridge5_s43
+  one-hop      full→relmask đổi  275 câu, 100.0% sang True | full→nobridge đổi   30,  73.3% sang True
+  multi-hop    full→relmask đổi  382 câu,  85.1% sang True | full→nobridge đổi 1223,   2.8% sang True
+  conjunction  full→relmask đổi  717 câu,  94.8% sang True | full→nobridge đổi  333,  19.8% sang True
+  negation     full→relmask đổi  154 câu,   5.8% sang True | full→nobridge đổi  133,  62.4% sang True
+== bridge5_fix_s57
+  one-hop      full→relmask đổi  293 câu,  98.3% sang True | full→nobridge đổi   36,  61.1% sang True
+  multi-hop    full→relmask đổi  421 câu,  80.3% sang True | full→nobridge đổi 1172,   3.9% sang True
+  conjunction  full→relmask đổi  761 câu,  95.0% sang True | full→nobridge đổi  259,  29.3% sang True
+  negation     full→relmask đổi  159 câu,  11.3% sang True | full→nobridge đổi  168,  78.0% sang True

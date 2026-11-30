@@ -1,0 +1,56 @@
+2026-11-27 18:09:13,096 - datasets - INFO - Loading original data for split: train
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-11-27 18:09:32,568 - datasets - INFO - Loading original data for split: val
+2026-11-27 18:09:35,315 - datasets - INFO - Loading original data for split: test
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5449.03it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: bert-base-uncased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+classifier.bias                            | MISSING    | 
+classifier.weight                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+2026-11-27 18:09:38,999 - train - INFO - Starting training with device cuda:0.
+2026-11-27 18:50:22,220 - train - INFO - [p2-patch] saved best checkpoint: epoch 1, dev 89.1904
+2026-11-27 18:50:22,220 - train - DEBUG - Epoch [1 / 10]
+Train loss: 0.2964, Train Accuracy: 85.5894%
+Validation loss: 0.2987, Validation Accuracy: 89.1904%
+
+2026-11-27 19:38:12,059 - train - INFO - [p2-patch] saved best checkpoint: epoch 2, dev 89.2884
+2026-11-27 19:38:12,062 - train - DEBUG - Epoch [2 / 10]
+Train loss: 0.1148, Train Accuracy: 95.8144%
+Validation loss: 0.4002, Validation Accuracy: 89.2884%
+
+2026-11-27 20:23:57,219 - train - INFO - [p2-patch] saved best checkpoint: epoch 3, dev 89.5296
+2026-11-27 20:23:57,219 - train - DEBUG - Epoch [3 / 10]
+Train loss: 0.0665, Train Accuracy: 97.7434%
+Validation loss: 0.4506, Validation Accuracy: 89.5296%
+
+2026-11-27 21:12:23,888 - train - INFO - [p2-patch] saved best checkpoint: epoch 4, dev 89.6352
+2026-11-27 21:12:23,888 - train - DEBUG - Epoch [4 / 10]
+Train loss: 0.0436, Train Accuracy: 98.5249%
+Validation loss: 0.4769, Validation Accuracy: 89.6352%
+
+2026-11-27 22:01:22,510 - train - DEBUG - Epoch [5 / 10]
+Train loss: 0.0293, Train Accuracy: 99.0621%
+Validation loss: 0.5349, Validation Accuracy: 88.6326%
+
+2026-11-27 23:02:36,368 - train - DEBUG - Epoch [6 / 10]
+Train loss: 0.0195, Train Accuracy: 99.3655%
+Validation loss: 0.7023, Validation Accuracy: 88.1728%
+
+2026-11-28 00:07:12,700 - train - INFO - Early stopping after 3 rounds of no validation accuracy improvement.
+
+2026-11-28 00:07:13,503 - __main__ - INFO - Loading best model state dict from epoch 4...
+2026-11-28 00:07:13,507 - __main__ - INFO - Done loading state dict. 
+2026-11-28 00:10:57,111 - __main__ - INFO - Model "fever_bert_fever_fix_s57": Test accuracy: 92.8990%, average_test_loss=0.3262. 
+2026-11-28 00:10:57,111 - __main__ - INFO - test_results={'existence': {'accuracy': 0.9738260200153964, 'precision': 0.971830985915493, 'recall': 0.9748822605965463, 'f1': 0.9733542319749217}, 'substitution': {'accuracy': 0.9516477579686656, 'precision': 0.45051194539249145, 'recall': 0.88, 'f1': 0.5959367945823928}, 'multi hop': {'accuracy': 0.8162083936324168, 'precision': 0.8971861471861472, 'recall': 0.7434977578475336, 'f1': 0.8131436978911231}, 'multi claim': {'accuracy': 0.9587002733070149, 'precision': 0.952449567723343, 'recall': 0.9497126436781609, 'f1': 0.9510791366906475}, 'negation': {'accuracy': 0.926179604261796, 'precision': 0.9302721088435374, 'recall': 0.9071310116086235, 'f1': 0.9185558354324097}, 'single hop': {'accuracy': 0.9625430539609644, 'precision': 0.9640663390663391, 'recall': 0.9561376789521779, 'f1': 0.9600856400061172}, 'overall': {'accuracy': 0.9289901559561995, 'loss': 0.32622454165907905, 'precision': 0.9492822966507177, 'recall': 0.9022282855843565, 'f1': 0.9251573793425041}}

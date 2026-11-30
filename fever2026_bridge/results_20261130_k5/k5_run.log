@@ -1,0 +1,43 @@
+[2026-11-30 09:15:00] bridge5 relmask (free 6270 MiB)
+accuracy 88.9869% (11805/13266) in 111s
+  one-hop      88.1822%  (n=2547)
+  multi-hop    89.8453%  (n=3555)
+  conjunction  87.9778%  (n=4317)
+  existence    97.5269%  (n=930)
+  negation     86.5936%  (n=1917)
+[2026-11-30 09:17:09] bridge5 nobridge (free 6270 MiB)
+accuracy 84.5997% (11223/13266) in 95s
+  one-hop      95.3278%  (n=2547)
+  multi-hop    61.6315%  (n=3555)
+  conjunction  93.0044%  (n=4317)
+  existence    97.5269%  (n=930)
+  negation     87.7413%  (n=1917)
+[2026-11-30 09:18:55] bridge5_s43 relmask (free 6270 MiB)
+accuracy 85.2857% (11314/13266) in 91s
+  one-hop      83.9812%  (n=2547)
+  multi-hop    87.3418%  (n=3555)
+  conjunction  81.5613%  (n=4317)
+  existence    96.9892%  (n=930)
+  negation     85.9155%  (n=1917)
+[2026-11-30 09:20:43] bridge5_s43 nobridge (free 6270 MiB)
+accuracy 85.1123% (11291/13266) in 90s
+  one-hop      94.2285%  (n=2547)
+  multi-hop    64.5288%  (n=3555)
+  conjunction  92.3558%  (n=4317)
+  existence    96.9892%  (n=930)
+  negation     89.0975%  (n=1917)
+[2026-11-30 09:22:27] bridge5_fix_s57 relmask (free 6270 MiB)
+accuracy 84.1927% (11169/13266) in 95s
+  one-hop      83.3137%  (n=2547)
+  multi-hop    85.5415%  (n=3555)
+  conjunction  80.3336%  (n=4317)
+  existence    97.5269%  (n=930)
+  negation     85.0809%  (n=1917)
+[2026-11-30 09:24:15] bridge5_fix_s57 nobridge (free 6270 MiB)
+accuracy 85.6777% (11366/13266) in 92s
+  one-hop      94.4248%  (n=2547)
+  multi-hop    64.3038%  (n=3555)
+  conjunction  94.4637%  (n=4317)
+  existence    97.5269%  (n=930)
+  negation     88.1586%  (n=1917)
+[2026-11-30 09:25:56] k5 done

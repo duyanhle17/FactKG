@@ -1,0 +1,24 @@
+[2026-11-30 12:22:06] MemAvailable 18 GiB
+KG loaded: 9913189 entities in 103s
+one-hop subgraphs: 352
+bridges: 352 claims in 111s total
+{'conjunction/claims_injected': 102, 'conjunction/paths_injected': 411, 'one-hop/claims_injected': 80, 'one-hop/paths_injected': 189}
+sanity inputs: 130
+[2026-11-30 12:24:09] GPU free 6270 MiB
+accuracy 69.0341% (243/352) in 3s
+  one-hop      67.9012%  (n=243)
+  conjunction  71.5596%  (n=109)
+[2026-11-30 12:24:32] done fever_k2
+accuracy 61.3636% (216/352) in 2s
+  one-hop      55.1440%  (n=243)
+  conjunction  75.2294%  (n=109)
+[2026-11-30 12:24:47] done p2s57_k2
+accuracy 100.0000% (130/130) in 2s
+  one-hop      100.0000%  (n=86)
+  conjunction  100.0000%  (n=44)
+[2026-11-30 12:24:59] done fever_orig_stored
+accuracy 98.4615% (128/130) in 1s
+  one-hop      98.8372%  (n=86)
+  conjunction  97.7273%  (n=44)
+[2026-11-30 12:25:10] done p2s57_orig_stored
+[2026-11-30 12:25:10] step4 done

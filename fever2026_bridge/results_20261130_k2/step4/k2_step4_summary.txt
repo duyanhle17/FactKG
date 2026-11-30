@@ -1,0 +1,35 @@
+contrast claims (gold False): 222   original claims (gold True): 130
+
+== Sanity: original claims, regenerated inputs vs official dev inputs
+  FEVER   official inputs: acc 100.0  (= earlier dev run on 130/130) | regenerated inputs: acc  98.5  (same prediction on 128/130)
+  P2 s57  official inputs: acc  98.5  (= earlier dev run on 130/130) | regenerated inputs: acc  98.5  (same prediction on 130/130)
+
+== Contrast claims: accuracy (= share predicted False)
+  subset                          n                  FEVER                 P2 s57  RULE (linked => True)
+  all                           222                   51.8                   39.6                    0.0
+  direct link (t' next to a)    102                   13.7                   17.6                    0.0
+  2-hop link                    120                   84.2                   58.3                    0.0
+  one-hop source                157                   51.0                   31.2                    0.0
+  conjunction source             65                   53.8                   60.0                    0.0
+  (connectivity rule sees a <=2-hop link for 222/222 contrast claims)
+
+== Paired view: of the contrast claims whose original claim the model gets right,
+   how many does it also reject?
+  FEVER   original right: 219/222; contrast also right: 112 (51.1%)
+  P2 s57  original right: 220/222; contrast also right: 87 (39.5%)
+
+== McNemar P2 vs FEVER on contrast: only P2 right 17, only FEVER right 44, p = 0.00073
+
+== By relation of the original fact (n >= 5)
+  country                  n= 52  FEVER  86.5  P2  59.6
+  leaderName               n= 38  FEVER  36.8  P2  47.4
+  birthDate                n= 11  FEVER   0.0  P2   0.0
+  birthYear                n= 10  FEVER  10.0  P2  10.0
+  established              n=  8  FEVER  75.0  P2  37.5
+  facultySize              n=  6  FEVER  33.3  P2  33.3
+  deathDate                n=  6  FEVER  33.3  P2   0.0
+  spouse                   n=  6  FEVER  66.7  P2 100.0
+  largestCity              n=  5  FEVER  60.0  P2  60.0
+  floorCount               n=  5  FEVER   0.0  P2  20.0
+
+== Pre-set rule: P2 contrast accuracy 39.6% -> H1 (relies on connectivity)  [PROVISIONAL until the human check]

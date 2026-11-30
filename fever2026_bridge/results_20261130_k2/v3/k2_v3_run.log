@@ -1,0 +1,20 @@
+[2026-11-30 11:29:03] MemAvailable 18 GiB
+multi-hop True dev claims with 2..3 entities: 1819
+KG loaded: 9913189 entities in 91s
+  claims_skipped: 1515
+  claims_used: 304
+  made_3_entities: 208
+  pilot: 242
+  reject_cand/hub_middle: 632
+  reject_cand/many_witnesses: 30120
+  reject_cand/near_synonym_relation: 1992314
+  reject_cand/other_type: 20063
+  reject_cand/relative_of_target: 429
+  reject_cand/same_kind_or_near_gold_middle: 32628
+  reject_claim/gold_chain_not_in_kg: 934
+  reject_claim/no_candidate: 1836
+  reject_claim/not_linked_to_third_entity: 134
+  reject_claim/target_not_written: 768
+  unique_fact_substitute_pairs: 242
+  unique_facts: 111
+[2026-11-30 11:30:56] exit 0

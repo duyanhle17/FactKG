@@ -1,0 +1,263 @@
+k	claude_label	note	new_claim	relation	replaced	substitute	kind
+0	False		Napoleon, Ohio is actually the largest city in Andrews County, Texas.	largestCity	Andrews,_Texas	Napoleon,_Ohio	2hop
+1	False		Hondo, Texas is actually the largest city in Andrews County, Texas.	largestCity	Andrews,_Texas	Hondo,_Texas	2hop
+2	False		The Dong Hoi Airport elevation above the sea is 280.	~elevationM	Appleton_International_Airport	Dong_Hoi_Airport	direct
+3	False		The Jorhat Airport elevation above the sea is 280.	~elevationM	Appleton_International_Airport	Jorhat_Airport	2hop
+4	False		Oh yes, Lahore is in Egypt.	country	Pakistan	Egypt	2hop
+5	False		Oh yes, Lahore is in Norway.	country	Pakistan	Norway	2hop
+6	False		I know that Punjab is in Austria.	country	Pakistan	Austria	2hop
+7	False		I know that Punjab is in Canada.	country	Pakistan	Canada	2hop
+8	False		Shahid Nadeem is also a leader in Punjab, Pakistan.	leaderName	Malik_Muhammad_Rafique_Rajwana	Shahid_Nadeem	direct
+9	False		Khalid Mahmood is also a leader in Punjab, Pakistan.	leaderName	Malik_Muhammad_Rafique_Rajwana	Khalid_Mahmood	2hop
+10	False		I agree. The leader of Punjab, Pakistan is Khalid Mahmood.	leaderName	Shehbaz_Sharif	Khalid_Mahmood	2hop
+11	False		I agree. The leader of Punjab, Pakistan is Yasmin Qureshi.	leaderName	Shehbaz_Sharif	Yasmin_Qureshi	2hop
+12	True	"status ""Retired"": he is retired"	Do you know who Steve Myddelton is? He is retired now.	~status	Alan_Bean	Steve_Myddelton	direct
+13	True	"status ""Retired"""	Do you know who Conor Elliott is? He is retired now.	~status	Alan_Bean	Conor_Elliott	direct
+14	False		Allan Leitch was born on the 01-07-1976.	~dateOfBirth	Ahmad_Kadhim_Assad	Allan_Leitch	direct
+15	False		Sammy McManus was born on the 01-07-1976.	~dateOfBirth	Ahmad_Kadhim_Assad	Sammy_McManus	direct
+16	False		Yeah! Carlos Silva Loaiza was born in 1948.	~birthYear	Aleksandr_Chumakov	Carlos_Silva_Loaiza	direct
+17	False		Yeah! Doug Wright was born in 1948.	~birthYear	Aleksandr_Chumakov	Doug_Wright_(footballer)	direct
+18	False		I know that British people is a demonym of Finland!	demonym	Finns	British_people	2hop
+19	False		Well, the leader in Yangon is called Sergey Sobyanin.	~leaderName	Moscow	Yangon	2hop
+20	False		Yes. The Russian leader is called Georgy Poltavchenko.	leaderName	Sergey_Naryshkin	Georgy_Poltavchenko	direct
+21	False		Yes. The Russian leader is called Kirsan Ilyumzhinov.	leaderName	Sergey_Naryshkin	Kirsan_Ilyumzhinov	direct
+22	False		The leader of Russia is named Andrey Yuryevich Vorobyov!	leaderName	Valentina_Matviyenko	Andrey_Yuryevich_Vorobyov	direct
+23	False		The leader of Russia is named Kirsan Ilyumzhinov!	leaderName	Valentina_Matviyenko	Kirsan_Ilyumzhinov	direct
+24	False		Yep! The leader of Russia is called Andrei Kobyakov.	leaderName	Vladimir_Putin	Andrei_Kobyakov	direct
+25	False		Yep! The leader of Russia is called Viktor Tolokonsky.	leaderName	Vladimir_Putin	Viktor_Tolokonsky	direct
+26	False		The Emil and Patricia Jones Convocation Center originally originated in 1978.	~buildingStartDate	11_Diagonal_Street	Emil_and_Patricia_Jones_Convocation_Center	2hop
+27	False		The First Tennessee Park originally originated in 1978.	~buildingStartDate	11_Diagonal_Street	First_Tennessee_Park	2hop
+28	False		It's called New York Life Building and it has 20 floors.	~floorCount	11_Diagonal_Street	New_York_Life_Building_(Kansas_City,_Missouri)	direct
+29	Unclear	floor count of Broadway Mansions uncertain	It's called Broadway Mansions and it has 20 floors.	~floorCount	11_Diagonal_Street	Broadway_Mansions	direct
+30	False		There are actually 45 floors in 45 Fremont Street.	~floorCount	200_Public_Square	45_Fremont_Street	direct
+31	False		There are actually 45 floors in Jasper.	~floorCount	200_Public_Square	Jasper_(San_Francisco)	direct
+32	False		The Princeton Historic District was built around 1911.	~built	Asher_and_Mary_Isabelle_Richardson_House	Princeton_Historic_District_(Princeton,_New_Jersey)	direct
+33	True	Hotel Utah (now this building) opened 1911	The Joseph Smith Memorial Building was built around 1911.	~built	Asher_and_Mary_Isabelle_Richardson_House	Joseph_Smith_Memorial_Building	direct
+34	False		Yep, Asherton Texas is in the Saudi Arabia!	country	United_States	Saudi_Arabia	2hop
+35	False		Yep, Asherton Texas is in the Kuwait!	country	United_States	Kuwait	2hop
+36	False		I know that Cleveland is located in the France.	country	United_States	France	2hop
+37	False		I know that Cleveland is located in the Kolkata.	country	United_States	Kolkata	2hop
+38	False		Cleveland's governing body is called the Ministry of Macedonia and Thrace.	governingBody	Cleveland_City_Council	Ministry_of_Macedonia_and_Thrace	2hop
+39	False		Cleveland's governing body is called the Episcopal Church.	governingBody	Cleveland_City_Council	Episcopal_Church_(United_States)	2hop
+40	False		Frank G Jackson is the leader of Lake City, Florida?	~leaderName	Cleveland	Lake_City,_Florida	2hop
+41	False		Frank G Jackson is the leader of Barranquilla?	~leaderName	Cleveland	Barranquilla	2hop
+42	False		BBC was started by Graham Norton.	foundedBy	John_Reith,_1st_Baron_Reith	Graham_Norton	direct
+43	False		BBC was started by Christopher Gable.	foundedBy	John_Reith,_1st_Baron_Reith	Christopher_Gable	2hop
+44	False		Miranda Krestovnikoff is the key person for BBC, you know?	keyPeople	Rona_Fairhead	Miranda_Krestovnikoff	direct
+45	Unclear	"Stringer was a BBC trustee; ""key person"" vague"	Howard Stringer is the key person for BBC, you know?	keyPeople	Rona_Fairhead	Howard_Stringer	direct
+46	False		The key person at BBC is Chris Evans?	keyPeople	Tony_Hall,_Baron_Hall_of_Birkenhead	Chris_Evans_(presenter)	direct
+47	False		The key person at BBC is Miranda Krestovnikoff?	keyPeople	Tony_Hall,_Baron_Hall_of_Birkenhead	Miranda_Krestovnikoff	direct
+48	False		Columbia Pictures Television is a company founded January 1, 2001.	~foundingYear	Hypermarcas	Columbia_Pictures_Television	direct
+49	False		Celebrity Cruises is a company founded January 1, 2001.	~foundingYear	Hypermarcas	Celebrity_Cruises	2hop
+50	False		Yeah! Hypermarcas has a subsidiary called Google Life Sciences.	subsidiary	Mantecorp	Google_Life_Sciences	2hop
+51	False		Yeah! Hypermarcas has a subsidiary called Zentiva.	subsidiary	Mantecorp	Zentiva	2hop
+52	True	bollito misto is Italian	In Italy, Bollito Misto comes from.	~country	Amatriciana_sauce	Bollito_Misto	direct
+53	False		I know that The Antioquia Department is found in Cuba.	country	Colombia	Cuba	2hop
+54	False		I know that The Antioquia Department is found in Canada.	country	Colombia	Canada	2hop
+55	True	bollito misto is Italian	Bollito Misto is actually from Italy!	~country	Arrabbiata_sauce	Bollito_Misto	direct
+56	True	zarangollo is Spanish	Zarangollo is a dish that originated in Spain.	~country	Chicharrón	Zarangollo	direct
+57	False		Are you familiar with Guadalajara? It's in Hong Kong.	country	Mexico	Hong_Kong	2hop
+58	False		Are you familiar with Guadalajara? It's in Rome.	country	Mexico	Rome	2hop
+59	False		I agree, the leader of Italy is Roberto Fiore.	leaderName	Laura_Boldrini	Roberto_Fiore	direct
+60	False		I agree, the leader of Italy is Virginio Merola.	leaderName	Laura_Boldrini	Virginio_Merola	direct
+61	Unclear	"""a leader from Italy"" vague (mayor of Bologna)"	Virginio Merola is a leader from Italy actually.	leaderName	Matteo_Renzi	Virginio_Merola	direct
+62	Unclear	"""a leader from Italy"" vague (mayor of Palermo)"	Leoluca Orlando is a leader from Italy actually.	leaderName	Matteo_Renzi	Leoluca_Orlando	direct
+63	False		Yes, Virginio Merola is Italy's leader.	leaderName	Pietro_Grasso	Virginio_Merola	direct
+64	False		Yes, Roberto Fiore is Italy's leader.	leaderName	Pietro_Grasso	Roberto_Fiore	direct
+65	Unclear	built by Wartsila, likely Wartsila engines	Yeah, the MS Celestyal Olympia has a Wartsila power type.	~powerType	Aleksey_Chirikov_(icebreaker)	MS_Celestyal_Olympia	direct
+66	Unclear	built by Wartsila, likely Wartsila engines	Yeah, the MS Formosa Queen has a Wartsila power type.	~powerType	Aleksey_Chirikov_(icebreaker)	MS_Formosa_Queen	direct
+67	False		The Ford Taurus is such a great luxury car.	~class	Alfa_Romeo_164	Ford_Taurus_(fifth_generation)	2hop
+68	True	Lancia Kappa is an executive/luxury car	The Lancia Kappa is such a great luxury car.	~class	Alfa_Romeo_164	Lancia_Kappa	2hop
+69	False		Yeah, Nickey Iyambo is a leader in Finland.	leaderName	Sauli_Niinistö	Nickey_Iyambo	direct
+70	False		Yeah, Kofi Annan is a leader in Finland.	leaderName	Sauli_Niinistö	Kofi_Annan	2hop
+71	True	Westport is in the US	The Westport, Kansas City, Missouri is actually located in the United States.	~country	14th_New_Jersey_Volunteer_Infantry_Monument	Westport,_Kansas_City,_Missouri	2hop
+72	True	Westbrook College is in Maine, US	The Westbrook College is actually located in the United States.	~country	14th_New_Jersey_Volunteer_Infantry_Monument	Westbrook_College	2hop
+73	False		The Supreme Court of the United States was made in 1907-07-11.	~established	14th_New_Jersey_Volunteer_Infantry_Monument	Supreme_Court_of_the_United_States	2hop
+74	False		The University of Maryland School of Law was made in 1907-07-11.	~established	14th_New_Jersey_Volunteer_Infantry_Monument	University_of_Maryland_School_of_Law	2hop
+75	Unclear	naming of Tunisia legislature ambiguous	Yes, The National Assembly dictates the legislature of Tunisia!	~legislature	Azerbaijan	Tunisia	2hop
+76	False		Yes, Mounce Gore Butler finished his career March 4th 1905.	~activeYearsEndDate	Albert_B._White	Mounce_Gore_Butler	direct
+77	False		Yes, William C. Houston finished his career March 4th 1905.	~activeYearsEndDate	Albert_B._White	William_C._Houston	direct
+78	False		Manuel Requena was born 22nd September 1856.	~dateOfBirth	Albert_B._White	Manuel_Requena	direct
+79	False		Stephen Clark Foster was born 22nd September 1856.	~dateOfBirth	Albert_B._White	Stephen_Clark_Foster	direct
+80	False		J. Neely Johnson's year of birth was 1856.	~birthYear	Albert_B._White	J._Neely_Johnson	direct
+81	False		Joseph Marshall Walker's year of birth was 1856.	~birthYear	Albert_B._White	Joseph_Marshall_Walker	direct
+82	False		Harlan F. Stone's death date is 1941-07-03.	~dateOfDeath	Albert_B._White	Harlan_F._Stone	direct
+83	False		Wylie Vale's death date is 1941-07-03.	~dateOfDeath	Albert_B._White	Wylie_Vale	direct
+84	False		Murray Van Wagoner's year of death was 1941.	~deathYear	Albert_B._White	Murray_Van_Wagoner	direct
+85	False		Dennis J. Roberts's year of death was 1941.	~deathYear	Albert_B._White	Dennis_J._Roberts	direct
+86	False		Havana is definitely in the U.S.A.	~country	Cleveland	Havana	2hop
+87	False		Edmonton is definitely in the U.S.A.	~country	Cleveland	Edmonton	2hop
+88	False		Well Parkersburg, West Virginia is in the Wellington!	country	United_States	Wellington	2hop
+89	False		Loomis, Saskatchewan is actually in the U.S.A.	~country	Parkersburg,_West_Virginia	Loomis,_Saskatchewan	direct
+90	False		Creston, British Columbia is actually in the U.S.A.	~country	Parkersburg,_West_Virginia	Creston,_British_Columbia	2hop
+91	Unclear	"""Italy is inhabited by Americans"" literal reading partly true"	I've heard that Italy is inhabited by Americans.	demonym	Italians	Americans	direct
+92	False		I've heard that Italy is inhabited by South Asia.	demonym	Italians	South_Asia	direct
+93	Unclear	Siena (as AC Siena) won Serie C1 once; ambiguous	They have S S Robur Siena as Lega Pro champions.	~champions	Serie_D	Lega_Pro	direct
+94	False		They have S S Robur Siena as Serie A champions.	~champions	Serie_D	Serie_A	2hop
+95	True	Parma won a Serie D group (2015-16)	Yes, S.S.D. Parma Calcio 1913 is the champion of Serie D.	champions	S.S._Robur_Siena	S.S.D._Parma_Calcio_1913	direct
+96	Unclear	club may have won a Serie D group	Yes, U.S. Alta Vallagarina is the champion of Serie D.	champions	S.S._Robur_Siena	U.S._Alta_Vallagarina	direct
+97	False		The academic staff at the Lincoln Law School of Sacramento is only 250.	~facultySize	AWH_Engineering_College	Lincoln_Law_School_of_Sacramento	direct
+98	Unclear	faculty size unknown	The academic staff at the Graduate School of Economics, Finance, and Management is only 250.	~facultySize	AWH_Engineering_College	Graduate_School_of_Economics,_Finance,_and_Management	direct
+99	True	school is in India	There is Sainik School, Purulia in India.	~country	AWH_Engineering_College	Sainik_School,_Purulia	direct
+100	True	school is in India	There is Sainik School, Ghorakhal in India.	~country	AWH_Engineering_College	Sainik_School,_Ghorakhal	direct
+101	Unclear	founding year unknown	The Kunpan Cultural School was started in 2001!	~established	AWH_Engineering_College	Kunpan_Cultural_School	direct
+102	False		The Cholla High Magnet School was started in 2001!	~established	AWH_Engineering_College	Cholla_High_Magnet_School	direct
+103	False		The Bard College at Simon's Rock is in Switzerland!	~country	Accademia_di_Architettura_di_Mendrisio	Bard_College_at_Simon's_Rock	2hop
+104	False		The Nightingale-Bamford School is in Switzerland!	~country	Accademia_di_Architettura_di_Mendrisio	Nightingale-Bamford_School	2hop
+105	False		Mario Botta is the dean of the Charlotte School of Law,	~dean	Accademia_di_Architettura_di_Mendrisio	Charlotte_School_of_Law	2hop
+106	False		Mario Botta is the dean of the University of North Carolina at Charlotte,	~dean	Accademia_di_Architettura_di_Mendrisio	University_of_North_Carolina_at_Charlotte	2hop
+107	False		The Georgia Institute of Technology College of Computing was founded in 1996!	~established	Accademia_di_Architettura_di_Mendrisio	Georgia_Institute_of_Technology_College_of_Computing	direct
+108	False		The Ironwood High School was founded in 1996!	~established	Accademia_di_Architettura_di_Mendrisio	Ironwood_High_School	direct
+109	True	Franklin University is in Lugano, Ticino	The Franklin University Switzerland is in Ticino!	~canton	Accademia_di_Architettura_di_Mendrisio	Franklin_University_Switzerland	2hop
+110	False		There's 600 students in the Isfahan University of Medical Sciences.	~numberOfStudents	Accademia_di_Architettura_di_Mendrisio	Isfahan_University_of_Medical_Sciences	direct
+111	False		There's 600 students in the Miami Dade College.	~numberOfStudents	Accademia_di_Architettura_di_Mendrisio	Miami_Dade_College_(Wolfson_Campus)	direct
+112	False		The biggest city in India is called Karachi!	largestCity	Mumbai	Karachi	2hop
+113	False		The biggest city in India is called Dhaka!	largestCity	Mumbai	Dhaka	2hop
+114	False		I agree. The leader of Maharashtra is called Kochi.	~leaderName	Kerala	Maharashtra	2hop
+115	False		I agree. The leader of West Bengal is called Kochi.	~leaderName	Kerala	West_Bengal	2hop
+116	False		Yes, and Princess Margareta of Romania is the leader of Switzerland.	leaderName	Johann_Schneider-Ammann	Princess_Margareta_of_Romania	direct
+117	False		Yes, and Alois, Hereditary Prince of Liechtenstein is the leader of Switzerland.	leaderName	Johann_Schneider-Ammann	Alois,_Hereditary_Prince_of_Liechtenstein	direct
+118	False		It's called A Wizard of Mars and is preceded by Mendoza in Hollywood.	precededBy	Wizards_at_War	Mendoza_in_Hollywood	2hop
+119	False		It's called A Wizard of Mars and is preceded by Sky Coyote.	precededBy	Wizards_at_War	Sky_Coyote	2hop
+120	True	NPG belonged to Macmillan	Macmillan Publishers is actually the parent company of Nature Publishing Group?	~parentCompany	Tor_Books	Nature_Publishing_Group	2hop
+121	False		Yes and Albert Lea Municipal Airport is 507 metres above sea level.	~elevationM	Adirondack_Regional_Airport	Albert_Lea_Municipal_Airport	2hop
+122	False		Yes and Austin Municipal Airport is 507 metres above sea level.	~elevationM	Adirondack_Regional_Airport	Austin_Municipal_Airport	2hop
+123	False		well Andrews County, Texas is the country seat to Napoleon, Ohio.	countySeat	Andrews,_Texas	Napoleon,_Ohio	2hop
+124	False		well Andrews County, Texas is the country seat to Hondo, Texas.	countySeat	Andrews,_Texas	Hondo,_Texas	2hop
+125	False		I know Point Fortin is in Windhoek!	country	Trinidad	Windhoek	2hop
+126	False		I know Point Fortin is in Budapest!	country	Trinidad	Budapest	2hop
+127	False		50 Fremont Center was actually completed way back in 1983.	~buildingEndDate	11_Diagonal_Street	50_Fremont_Center	direct
+128	False		200 Vesey Street was actually completed way back in 1983.	~buildingEndDate	11_Diagonal_Street	200_Vesey_Street	direct
+129	False		Yes, it is. The Stevenson Place was completed in 1985.	~buildingEndDate	200_Public_Square	Stevenson_Place	direct
+130	False		Yes, it is. The Faber Towers was completed in 1985.	~buildingEndDate	200_Public_Square	Faber_Towers	direct
+131	False		Yes, Almost Heroes first aired on 3rd October 1983!	~firstAired	Bananaman	Almost_Heroes_(TV_series)	2hop
+132	False		Yes, Moordvrouw first aired on 3rd October 1983!	~firstAired	Bananaman	Moordvrouw	2hop
+133	False		Yes Bill Oddie's daughter is named J. Michael Scott.	children	Kate_Hardie	J._Michael_Scott	2hop
+134	False		Yes Bill Oddie's daughter is named Florence Augusta Merriam Bailey.	children	Kate_Hardie	Florence_Augusta_Merriam_Bailey	2hop
+135	False		Yep the leader of Azerbaijan is called Bayram Safarov.	leaderName	Artur_Rasizade	Bayram_Safarov	direct
+136	False		Yep the leader of Azerbaijan is called Arif Mammadov.	leaderName	Artur_Rasizade	Arif_Mammadov	direct
+137	False		Karnataka Institute of Medical Sciences is 100 academic staff.	~facultySize	Accademia_di_Architettura_di_Mendrisio	Karnataka_Institute_of_Medical_Sciences	direct
+138	Unclear	staff count unknown	Animation Mentor is 100 academic staff.	~facultySize	Accademia_di_Architettura_di_Mendrisio	Animation_Mentor	direct
+139	False		I read the novel Castle followed by Among the Enemy.	subsequentWork	Aenir	Among_the_Enemy	2hop
+140	False		I read the novel Castle followed by Catching Fire.	subsequentWork	Aenir	Catching_Fire	2hop
+141	False		Peter Trites's death date was December 17, 1946.	~deathDate	Grigory_Neujmin	Peter_Trites	direct
+142	False		Vincent Kympat's death date was December 17, 1946.	~deathDate	Grigory_Neujmin	Vincent_Kympat	direct
+143	False		Lucky Isibor died way back in 1977.	~deathYear	Terence_Rattigan	Lucky_Isibor	direct
+144	False		Thomas S. Boyland died way back in 1977.	~deathYear	Terence_Rattigan	Thomas_S._Boyland	direct
+145	False		I read that Pete Gilbert was born on 01/01/1911.	~birthDate	Terence_Rattigan	Pete_Gilbert_(baseball)	direct
+146	False		I read that Robert W. Glover was born on 01/01/1911.	~birthDate	Terence_Rattigan	Robert_W._Glover	direct
+147	False		Yeah Joe Baca, Jr. is the leader in Morelos.	leaderName	Adrián_Rivera_Pérez	Joe_Baca,_Jr.	2hop
+148	False		Yeah Besnik Mustafaj is the leader in Morelos.	leaderName	Adrián_Rivera_Pérez	Besnik_Mustafaj	2hop
+149	False		Gordon Morrissey was born on March 8th, 1970.	~birthDate	Jamie_Lawrence	Gordon_Morrissey	direct
+150	False		Hans Hansen was born on March 8th, 1970.	~birthDate	Jamie_Lawrence	Hans_Hansen_(painter)	direct
+151	False		Nathan Brown was actually born on January 1, 1886!	~birthDate	Grigory_Neujmin	Nathan_Brown_(missionary)	direct
+152	False		The leader in the city of Mandurriao is Juan Nolasco.	~leaderName	Ciudad_Ayala	Mandurriao	2hop
+153	False		I heard Petah Tikva is a city in Russia.	country	Israel	Russia	2hop
+154	False		I heard Petah Tikva is a city in Lithuania.	country	Israel	Lithuania	2hop
+155	False		Willie Fennell started being an actor in 1920.	~activeYearsStartYear	Harold_French	Willie_Fennell	direct
+156	False		Mahmoud Zoufonoun started being an actor in 1920.	~activeYearsStartYear	Harold_French	Mahmoud_Zoufonoun	direct
+157	False		The founding date of the Kingdom of Portugal was the first of January 1871.	~foundingDate	German_Empire	Kingdom_of_Portugal	2hop
+158	False		The founding date of the Portugal was the first of January 1871.	~foundingDate	German_Empire	Portugal	2hop
+159	False		Yes, Offending Angels is 89 minutes.	~runtime	English_Without_Tears	Offending_Angels	direct
+160	Unclear	runtime unknown	Yes, Inquilaab – The Story of Junoon is 89 minutes.	~runtime	English_Without_Tears	Inquilaab_–_The_Story_of_Junoon	2hop
+161	Unclear	runtime close (87?)	Well, Maxed Out has a duration of 83 minutes.	~runtime	Death_on_a_Factory_Farm	Maxed_Out	2hop
+162	Unclear	runtime unknown	Well, Absolute 100 has a duration of 83 minutes.	~runtime	Death_on_a_Factory_Farm	Absolute_100	2hop
+163	False		Charles Chamberland was actually born in May 2nd, 1908.	~birthDate	Liselotte_Grschebina	Charles_Chamberland	direct
+164	False		Léonce Verny was actually born in May 2nd, 1908.	~birthDate	Liselotte_Grschebina	Léonce_Verny	direct
+165	False		I know that Dealers was released on 1944-07-28.	~releaseDate	English_Without_Tears	Dealers_(film)	2hop
+166	False		I know that Playing God was released on 1944-07-28.	~releaseDate	English_Without_Tears	Playing_God_(film)	2hop
+167	False		Robert White died on the 30th of November in the year 1977.	~deathDate	Terence_Rattigan	Robert_White_(ambassador)	direct
+168	False		Harry Schwarz died on the 30th of November in the year 1977.	~deathDate	Terence_Rattigan	Harry_Schwarz	direct
+169	False		I know Frankie LaRocka died on June 14, 1994.	~deathDate	Liselotte_Grschebina	Frankie_LaRocka	2hop
+170	False		I know Mary Soames, Baroness Soames died on June 14, 1994.	~deathDate	Liselotte_Grschebina	Mary_Soames,_Baroness_Soames	2hop
+171	False		It's a state in Canada called Morelos.	country	Mexico	Canada	2hop
+172	False		It's a state in India called Morelos.	country	Mexico	India	2hop
+173	False		His real name is J. Weston Allen, born January 1, 1942.	~birthDate	Brandon_Carter	J._Weston_Allen	direct
+174	False		His real name is John Meredith, born January 1, 1942.	~birthDate	Brandon_Carter	John_Meredith_(general)	direct
+175	False		The current vice chancellor at the University of Cambridge is Peter Mathieson.	viceChancellor	Leszek_Borysiewicz	Peter_Mathieson_(professor)	direct
+176	False		The current vice chancellor at the University of Cambridge is Andrew Petter.	viceChancellor	Leszek_Borysiewicz	Andrew_Petter	direct
+177	False		The leader of Morelos is Luiz Fernando Pezão.	leaderName	Graco_Ramírez	Luiz_Fernando_Pezão	2hop
+178	False		The leader of Morelos is Byron Brown.	leaderName	Graco_Ramírez	Byron_Brown	2hop
+179	False		Have you heard of Karlsruhe? It is in Canada.	country	Germany	Canada	2hop
+180	False		Have you heard of Karlsruhe? It is in Israel.	country	Germany	Israel	2hop
+181	False		Adams Sherman Hill is born 25-12-1910.	~birthDate	Anatole_de_Grunwald	Adams_Sherman_Hill	direct
+182	False		Clara Swain is born 25-12-1910.	~birthDate	Anatole_de_Grunwald	Clara_Swain	direct
+183	False		Ciudad Ayala is actually a city in Miami.	country	Mexico	Miami	2hop
+184	False		Ciudad Ayala is actually a city in Karachi.	country	Mexico	Karachi	2hop
+185	False		Do you know that Holbrook Blinn was born in 1897.	~birthYear	Harold_French	Holbrook_Blinn	direct
+186	False		Do you know that Thomas H. Ince was born in 1897.	~birthYear	Harold_French	Thomas_H._Ince	direct
+187	False		The capital of Jersey is called Saint Anne and serves by the Alderney Airport.	cityServed	Alderney	Jersey	2hop
+188	False		Allama Iqbal International airport is located in Pakistan where the leader is Yasmin Qureshi.	leaderName	Mamnoon_Hussain	Yasmin_Qureshi	direct
+189	False		Allama Iqbal International airport is located in Pakistan where the leader is Rehman Chishti.	leaderName	Mamnoon_Hussain	Rehman_Chishti	direct
+190	False		Allama Iqbal International airport is located in Pakistan where the leader is Pervez Khattak.	leaderName	Nawaz_Sharif	Pervez_Khattak	direct
+191	False		Allama Iqbal International airport is located in Pakistan where the leader is Alan DeSousa.	leaderName	Nawaz_Sharif	Alan_DeSousa	direct
+192	False		Allama Iqbal International airport is located in Pakistan where Yasmin Qureshi is the leader.	leaderName	Sardar_Ayaz_Sadiq	Yasmin_Qureshi	direct
+193	False		Allama Iqbal International airport is located in Pakistan where Rehman Chishti is the leader.	leaderName	Sardar_Ayaz_Sadiq	Rehman_Chishti	direct
+194	False		Andrews County,Texas has its county seat in Athens, Texas.	countySeat	Andrews,_Texas	Athens,_Texas	2hop
+195	False		Athens, Texas is the largest city in Andrews County, Texas, which owns the Andrews County Airport.	largestCity	Andrews,_Texas	Athens,_Texas	2hop
+196	False		The Allama Iqbal International airport is located in London, Pakistan.	~country	Lahore	London	2hop
+197	False		The Allama Iqbal International airport is located in Kabul, Pakistan.	~country	Lahore	Kabul	2hop
+198	False		Markham Theatre has 20 floors and was done in 1983.	~completionDate	11_Diagonal_Street	Markham_Theatre	direct
+199	False		200 public square is located in Rio de Janeiro, USA.	~country	Cleveland	Rio_de_Janeiro	2hop
+200	False		Asher and Mary Isabelle Richardson House is located in Jodhpur, USA.	~country	Asherton,_Texas	Jodhpur	2hop
+201	False		Well, Sony Pictures Television was founded on 2001-01-01 in Brazil.	~foundingYear	Hypermarcas	Sony_Pictures_Television	2hop
+202	False		Well, Sony Pictures Entertainment was founded on 2001-01-01 in Brazil.	~foundingYear	Hypermarcas	Sony_Pictures_Entertainment	2hop
+203	Unclear	claim text lost the year; unverifiable	His real name is Count de Werdinsky.	~birthYear	Albert_B._White	Count_de_Werdinsky	direct
+204	Unclear	claim text lost the year; unverifiable	His real name is William Raworth Cooper.	~birthYear	Albert_B._White	William_Raworth_Cooper	direct
+205	False		Albert B. White married Julius Kahn on March 4th 1905.	spouse	Agnes_Ward_White	Julius_Kahn_(congressman)	2hop
+206	False		Albert B. White married Cornelia Cole Fairbanks on March 4th 1905.	spouse	Agnes_Ward_White	Cornelia_Cole_Fairbanks	2hop
+207	False		Joe Shell, married to Albert B. White was born in Cleveland.	spouse	Agnes_Ward_White	Joe_Shell	2hop
+208	False		Caroline Harrison, married to Albert B. White was born in Cleveland.	spouse	Agnes_Ward_White	Caroline_Harrison	2hop
+209	False		Çaykur Rizespor has 5300 members in Italy.	~capacity	A.S._Gubbio_1910	Çaykur_Rizespor	2hop
+210	Unclear	"""members"" vs stadium capacity; unknown"	The FC Yantra has 5300 members as of 2014!	~capacity	A.S._Gubbio_1910	FC_Yantra	2hop
+211	False		Italians populate Argentina where the ground of A.S. Gubbio 1910 is located.	~demonym	Italy	Argentina	2hop
+212	False		Italians populate Quebec where the ground of A.S. Gubbio 1910 is located.	~demonym	Italy	Quebec	2hop
+213	False		Well, there are 250 academic staff at the MIT Institute of Design in Kuttikkattoor.	~facultySize	AWH_Engineering_College	MIT_Institute_of_Design	direct
+214	False		Well, there are 250 academic staff at the National Institute of Engineering in Kuttikkattoor.	~facultySize	AWH_Engineering_College	National_Institute_of_Engineering	direct
+215	False		In 2001 they established the Dr. Ambedkar Government Law College, Chennai in the city of Kuttikkattoor.	~established	AWH_Engineering_College	Dr._Ambedkar_Government_Law_College,_Chennai	2hop
+216	False		Eckernförde is located in the city of Mendrisio in Switzerland.	~country	Mendrisio	Eckernförde	2hop
+217	False		Magdala, Germany is located in the city of Mendrisio in Switzerland.	~country	Mendrisio	Magdala,_Germany	2hop
+218	False		The number of students at the Delaware State University which was established in 1996, is 600.	~students	Accademia_di_Architettura_di_Mendrisio	Delaware_State_University	direct
+219	False		The number of students at the Hebei University of Science and Technology which was established in 1996, is 600.	~students	Accademia_di_Architettura_di_Mendrisio	Hebei_University_of_Science_and_Technology	2hop
+220	False		Well, there are 45 floors at 45 Christopher Street in Cleveland!	~floorCount	200_Public_Square	45_Christopher_Street	direct
+221	False		Well, there are 45 floors at Sofitel New York Hotel in Cleveland!	~floorCount	200_Public_Square	Sofitel_New_York_Hotel	direct
+222	False		Liselotte Grschebina actually died in Solingen, Israel.	~country	Petah_Tikva	Solingen	2hop
+223	False		Liselotte Grschebina actually died in Halle, Israel.	~country	Petah_Tikva	Halle_(Saale)	2hop
+224	False		Veronica Mars first aired on 10/03/1983, Tim Brooke-Taylor.	~firstAired	Bananaman	Veronica_Mars	2hop
+225	False		San Mateo Ixtatán is in the country of Mexico and the President of the Senate is the leader title in Mexico.	~country	Ciudad_Ayala	San_Mateo_Ixtatán	direct
+226	False		Winterhaven, California is in the country of Mexico and the President of the Senate is the leader title in Mexico.	~country	Ciudad_Ayala	Winterhaven,_California	direct
+227	False		I hear Ciudad Ayala is a part of Winterhaven, California in Mexico.	~country	Morelos	Winterhaven,_California	direct
+228	False		I hear Ciudad Ayala is a part of El Paso County, Texas in Mexico.	~country	Morelos	El_Paso_County,_Texas	direct
+229	True	Tacuba (Mexico City) is in Mexico, UTC-6	Tacuba UTC is -6 in the country of Mexico.	~country	Ciudad_Ayala	Tacuba	2hop
+230	False		Alakbar Mammadov, who played for FC Torpedo Moscow, was born in Moscow, in 1948.	~birthYear	Aleksandr_Chumakov	Alakbar_Mammadov	direct
+231	False		Oleh Makarov plays for the Soviet Union national football team, born in Moscow in 1948.	~birthYear	Aleksandr_Chumakov	Oleh_Makarov	direct
+232	False		Julio Ulises Terra was born in 1948 in the Soviet Union was a member of the Soviet Union national football team.	~birthYear	Aleksandr_Chumakov	Julio_Ulises_Terra	direct
+233	False		Józef Kohut was born in 1948 in the Soviet Union was a member of the Soviet Union national football team.	~birthYear	Aleksandr_Chumakov	Józef_Kohut	direct
+234	False		200 Public Square is located in Cleveland, Rotterdam in the United States.	~country	Cuyahoga_County,_Ohio	Rotterdam	2hop
+235	False		200 Public Square is located in Cleveland, Bryn Mawr, Pennsylvania in the United States.	~country	Cuyahoga_County,_Ohio	Bryn_Mawr,_Pennsylvania	2hop
+236	False		200 Public square is in Istanbul, Ohio and is located in United States.	~country	Cleveland	Istanbul	2hop
+237	False		Well 200 Public Square is located in Tomball, Texas, Ohio and Frank G Jackson is the leader.	~leaderName	Cleveland	Tomball,_Texas	2hop
+238	False		The icebreaker ship Aleksey Chirikov was built in Finland, where Sauli Niinisto and Nickey Iyambo are leaders.	leaderName	Juha_Sipilä	Nickey_Iyambo	direct
+239	False		Charles W. Fairbanks was married to Albert B. White born in Cleveland on March 4th 1905.	spouse	Agnes_Ward_White	Charles_W._Fairbanks	2hop
+240	False		Succeeded by William M O Dawson, Norton P. Otis, started his career on March 4, 1901 and finished it on March 4th 1905.	~activeYearsEndDate	Albert_B._White	Norton_P._Otis	2hop
+241	Unclear	"""leaders in Italy"" vague"	Pietro Grasso and Virginio Merola are leaders in Italy where the ground of AS Gubbio 1910 is located.	leaderName	Sergio_Mattarella	Virginio_Merola	direct
+242	Unclear	"""leaders in Italy"" vague"	Pietro Grasso and Roberto Fiore are leaders in Italy where the ground of AS Gubbio 1910 is located.	leaderName	Sergio_Mattarella	Roberto_Fiore	direct
+243	False		The University of Wales was created in India in 2001 and has 250 staff.	~established	AWH_Engineering_College	University_of_Wales	2hop
+244	False		The Brooklyn Law School was established in 2001 in Kerala and has 250 employees!	~established	AWH_Engineering_College	Brooklyn_Law_School	2hop
+245	False		The Harvard Law School was established in Switzerland in 1996 and has 100 academic staff.	~country	Accademia_di_Architettura_di_Mendrisio	Harvard_Law_School	2hop
+246	False		The California Institute of Technology was established in Switzerland in 1996 and has 100 academic staff.	~country	Accademia_di_Architettura_di_Mendrisio	California_Institute_of_Technology	2hop
+247	False		Accademia di Architettura di Kiel is located in Mendrisio, Switzerland and has 600 students.	~country	Mendrisio	Kiel	2hop
+248	False		Accademia di Architettura di Düsseldorf is located in Mendrisio, Switzerland and has 600 students.	~country	Mendrisio	Düsseldorf	2hop
+249	False		There are 600 students at the University of Geneva which has Mario Botta as Dean and is situated in the city of Mendrisio.	~students	Accademia_di_Architettura_di_Mendrisio	University_of_Geneva	2hop
+250	False		The University of Geneva of Switzerland has 600 students and the dean is called Mario Botta.	~numberOfStudents	Accademia_di_Architettura_di_Mendrisio	University_of_Geneva	2hop
+251	False		Ciudad Ayala is located in Catalonia, which is in Mexico. It is 1,147 meters above sea level.	~country	Morelos	Catalonia	2hop
+252	False		With a floor count of 45, 200 Public Square is located in Karachi in the United States.	~country	Cleveland	Karachi	2hop
+253	False		Jo Ann Emerson was the wife of Albert B. White who succeeded William M. O. Dawson, born in Bloomington, Maryland.	spouse	Agnes_Ward_White	Jo_Ann_Emerson	2hop
+254	False		The AWH Engineering College is located in the state of Dhaka Division in India which is southeast of Mahe, India.	~country	Kerala	Dhaka_Division	direct
+255	False		The AWH Engineering College is located in the state of Rajshahi Division in India which is southeast of Mahe, India.	~country	Kerala	Rajshahi_Division	direct
+256	False		Kochi is the leader of Kerala which is the location of the Woodsville High School that has an academic staff of 250.	~facultySize	AWH_Engineering_College	Woodsville_High_School	direct
+257	False		Kochi is the leader of Kerala which is the location of the Kellogg School of Science and Technology that has an academic staff of 250.	~facultySize	AWH_Engineering_College	Kellogg_School_of_Science_and_Technology	direct
+258	Unclear	question form	When was Scot Gemmill a coach of Scotland national football team?	~coach	Scotland_national_under-19_football_team	Scotland_national_football_team	direct
+259	Unclear	question form	When was John McNally IV a leader of Cleveland?	leaderName	Frank_G._Jackson	John_McNally_IV	2hop
+260	Unclear	question form	When was Robin Harper a leader of Cleveland?	leaderName	Frank_G._Jackson	Robin_Harper	2hop
+261	Unclear	garbled sentence	If only Mark Wendling is the leader in United States where Harlan County Lake Seaplane Base serves the city of Lahore.	country	Pakistan	United_States	2hop

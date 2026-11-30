@@ -1,0 +1,101 @@
+no	source	k	expected	claim
+1	contrast	230	False	Alakbar Mammadov, who played for FC Torpedo Moscow, was born in Moscow, in 1948.
+2	contrast	244	False	The Brooklyn Law School was established in 2001 in Kerala and has 250 employees!
+3	contrast	19	False	Well, the leader in Yangon is called Sergey Sobyanin.
+4	contrast	24	False	Yep! The leader of Russia is called Andrei Kobyakov.
+5	contrast	199	False	200 public square is located in Rio de Janeiro, USA.
+6	contrast	170	False	I know Mary Soames, Baroness Soames died on June 14, 1994.
+7	contrast	27	False	The First Tennessee Park originally originated in 1978.
+8	contrast	223	False	Liselotte Grschebina actually died in Halle, Israel.
+9	contrast	107	False	The Georgia Institute of Technology College of Computing was founded in 1996!
+10	contrast	81	False	Joseph Marshall Walker's year of birth was 1856.
+11	contrast	218	False	The number of students at the Delaware State University which was established in 1996, is 600.
+12	contrast	141	False	Peter Trites's death date was December 17, 1946.
+13	contrast	149	False	Gordon Morrissey was born on March 8th, 1970.
+14	contrast	1	False	Hondo, Texas is actually the largest city in Andrews County, Texas.
+15	contrast	127	False	50 Fremont Center was actually completed way back in 1983.
+16	contrast	151	False	Nathan Brown was actually born on January 1, 1886!
+17	contrast	180	False	Have you heard of Karlsruhe? It is in Israel.
+18	contrast	48	False	Columbia Pictures Television is a company founded January 1, 2001.
+19	contrast	3	False	The Jorhat Airport elevation above the sea is 280.
+20	contrast	104	False	The Nightingale-Bamford School is in Switzerland!
+21	contrast	154	False	I heard Petah Tikva is a city in Lithuania.
+22	contrast	236	False	200 Public square is in Istanbul, Ohio and is located in United States.
+23	original_true		True	Grigory Neujmin's death date was December 17, 1946.
+24	contrast	49	False	Celebrity Cruises is a company founded January 1, 2001.
+25	contrast	90	False	Creston, British Columbia is actually in the U.S.A.
+26	original_true		True	There are actually 45 floors in 200 Public Square.
+27	contrast	216	False	Eckernförde is located in the city of Mendrisio in Switzerland.
+28	original_true		True	A.S. Gubbio 1910 has 5300 members in Italy.
+29	contrast	148	False	Yeah Besnik Mustafaj is the leader in Morelos.
+30	contrast	175	False	The current vice chancellor at the University of Cambridge is Peter Mathieson.
+31	original_true		True	I know that English Without Tears was released on 1944-07-28.
+32	contrast	255	False	The AWH Engineering College is located in the state of Rajshahi Division in India which is southeast of Mahe, India.
+33	contrast	178	False	The leader of Morelos is Byron Brown.
+34	original_true		True	The Allama Iqbal International airport is located in Lahore, Pakistan.
+35	contrast	132	False	Yes, Moordvrouw first aired on 3rd October 1983!
+36	contrast	53	False	I know that The Antioquia Department is found in Cuba.
+37	contrast	249	False	There are 600 students at the University of Geneva which has Mario Botta as Dean and is situated in the city of Mendrisio.
+38	contrast	88	False	Well Parkersburg, West Virginia is in the Wellington!
+39	original_true		True	Cleveland's governing body is called the Cleveland city council.
+40	contrast	197	False	The Allama Iqbal International airport is located in Kabul, Pakistan.
+41	contrast	117	False	Yes, and Alois, Hereditary Prince of Liechtenstein is the leader of Switzerland.
+42	contrast	110	False	There's 600 students in the Isfahan University of Medical Sciences.
+43	contrast	193	False	Allama Iqbal International airport is located in Pakistan where Rehman Chishti is the leader.
+44	contrast	211	False	Italians populate Argentina where the ground of A.S. Gubbio 1910 is located.
+45	original_true		True	The Alfa Romeo 164 is such a great luxury car.
+46	contrast	181	False	Adams Sherman Hill is born 25-12-1910.
+47	contrast	254	False	The AWH Engineering College is located in the state of Dhaka Division in India which is southeast of Mahe, India.
+48	contrast	201	False	Well, Sony Pictures Television was founded on 2001-01-01 in Brazil.
+49	contrast	39	False	Cleveland's governing body is called the Episcopal Church.
+50	contrast	212	False	Italians populate Quebec where the ground of A.S. Gubbio 1910 is located.
+51	contrast	202	False	Well, Sony Pictures Entertainment was founded on 2001-01-01 in Brazil.
+52	original_true		True	Allama Iqbal International airport is located in Pakistan where Sardar Ayaz Sadiq is the leader.
+53	contrast	16	False	Yeah! Carlos Silva Loaiza was born in 1948.
+54	contrast	69	False	Yeah, Nickey Iyambo is a leader in Finland.
+55	contrast	173	False	His real name is J. Weston Allen, born January 1, 1942.
+56	contrast	169	False	I know Frankie LaRocka died on June 14, 1994.
+57	contrast	147	False	Yeah Joe Baca, Jr. is the leader in Morelos.
+58	contrast	214	False	Well, there are 250 academic staff at the National Institute of Engineering in Kuttikkattoor.
+59	contrast	44	False	Miranda Krestovnikoff is the key person for BBC, you know?
+60	contrast	206	False	Albert B. White married Cornelia Cole Fairbanks on March 4th 1905.
+61	contrast	245	False	The Harvard Law School was established in Switzerland in 1996 and has 100 academic staff.
+62	original_true		True	BBC was started by John Reith, 1st Baron Reith.
+63	contrast	59	False	I agree, the leader of Italy is Roberto Fiore.
+64	contrast	89	False	Loomis, Saskatchewan is actually in the U.S.A.
+65	original_true		True	I've heard that Italy is inhabited by Italians.
+66	original_true		True	Kochi is the leader of Kerala which is the location of the AWH Engineering College that has an academic staff of 250.
+67	contrast	47	False	The key person at BBC is Miranda Krestovnikoff?
+68	contrast	221	False	Well, there are 45 floors at Sofitel New York Hotel in Cleveland!
+69	contrast	139	False	I read the novel Castle followed by Among the Enemy.
+70	contrast	4	False	Oh yes, Lahore is in Egypt.
+71	contrast	256	False	Kochi is the leader of Kerala which is the location of the Woodsville High School that has an academic staff of 250.
+72	original_true		True	Mario Botta is the dean of the Accademia di Architettura di Mendrisio,
+73	original_true		True	Yes, Pietro Grasso is Italy's leader.
+74	contrast	32	False	The Princeton Historic District was built around 1911.
+75	contrast	176	False	The current vice chancellor at the University of Cambridge is Andrew Petter.
+76	contrast	192	False	Allama Iqbal International airport is located in Pakistan where Yasmin Qureshi is the leader.
+77	original_true		True	Well, there are 250 academic staff at the AWH Engineering College in Kuttikkattoor.
+78	contrast	143	False	Lucky Isibor died way back in 1977.
+79	contrast	209	False	Çaykur Rizespor has 5300 members in Italy.
+80	contrast	251	False	Ciudad Ayala is located in Catalonia, which is in Mexico. It is 1,147 meters above sea level.
+81	contrast	31	False	There are actually 45 floors in Jasper.
+82	contrast	227	False	I hear Ciudad Ayala is a part of Winterhaven, California in Mexico.
+83	contrast	158	False	The founding date of the Portugal was the first of January 1871.
+84	contrast	130	False	Yes, it is. The Faber Towers was completed in 1985.
+85	contrast	54	False	I know that The Antioquia Department is found in Canada.
+86	contrast	77	False	Yes, William C. Houston finished his career March 4th 1905.
+87	contrast	252	False	With a floor count of 45, 200 Public Square is located in Karachi in the United States.
+88	contrast	122	False	Yes and Austin Municipal Airport is 507 metres above sea level.
+89	contrast	239	False	Charles W. Fairbanks was married to Albert B. White born in Cleveland on March 4th 1905.
+90	contrast	67	False	The Ford Taurus is such a great luxury car.
+91	contrast	36	False	I know that Cleveland is located in the France.
+92	contrast	25	False	Yep! The leader of Russia is called Viktor Tolokonsky.
+93	contrast	234	False	200 Public Square is located in Cleveland, Rotterdam in the United States.
+94	contrast	220	False	Well, there are 45 floors at 45 Christopher Street in Cleveland!
+95	contrast	247	False	Accademia di Architettura di Kiel is located in Mendrisio, Switzerland and has 600 students.
+96	contrast	248	False	Accademia di Architettura di Düsseldorf is located in Mendrisio, Switzerland and has 600 students.
+97	contrast	200	False	Asher and Mary Isabelle Richardson House is located in Jodhpur, USA.
+98	contrast	92	False	I've heard that Italy is inhabited by South Asia.
+99	contrast	190	False	Allama Iqbal International airport is located in Pakistan where the leader is Pervez Khattak.
+100	original_true		True	Aleksandr Chumakov plays for the Soviet Union national football team, born in Moscow in 1948.

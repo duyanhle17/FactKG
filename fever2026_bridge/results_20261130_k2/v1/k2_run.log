@@ -1,0 +1,5 @@
+[2026-11-30 10:46:52] MemAvailable 17 GiB
+multi-hop True dev claims with 2 entities: 1054
+KG loaded: 9913189 entities in 92s
+{'made': 411, 'no_substitute': 586, 'skipped': 643, 'target_not_written_in_claim': 177, 'gold_chain_not_in_kg': 2, 'unique_underlying': 167, 'pilot': 167}
+[2026-11-30 10:48:38] exit 0

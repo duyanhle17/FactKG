@@ -1,0 +1,14 @@
+[2026-11-30 07:59:34] waiter pid 3204330 bridge5_s44 input=bridge5 seed=44 sched_fix=0 epochs=10 gpu=0 need=8000MiB every=300s max=168h
+[2026-11-30 07:59:34] free=6280MiB ok=0/3
+[2026-11-30 08:04:34] free=6280MiB ok=0/3
+[2026-11-30 09:04:35] free=6270MiB ok=0/3
+[2026-11-30 10:04:36] free=6270MiB ok=0/3
+[2026-11-30 11:04:36] free=6270MiB ok=0/3
+[2026-11-30 12:04:36] free=6270MiB ok=0/3
+[2026-11-30 13:04:37] free=6270MiB ok=0/3
+[2026-11-30 14:04:37] free=6270MiB ok=0/3
+[2026-11-30 15:04:37] free=33670MiB ok=1/3
+[2026-11-30 15:09:37] free=33670MiB ok=2/3
+[2026-11-30 15:14:37] free=33670MiB ok=3/3
+[2026-11-30 15:14:37] launching: VARIANT=bridge5_s44 SEED=44 INPUT_VARIANT=bridge5 SCHED_FIX=0 N_EPOCHS=10 ./run_p2.sh train
+[2026-11-30 20:45:27] run_p2.sh exited with code 0

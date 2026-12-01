@@ -1,0 +1,131 @@
+year	title	venue	s2_paper_id	has_abstract	flag_terms
+2026	AgriMisinfo-ID: A Multi-Platform Dataset and Ensemble Transformer-Based Detection System for Agricultural Misinformation in Indonesian Social Media	Journal of Computing Theories and Applications	01997f11ff9db671aad2fe5813c1bbfb5be57520	1	
+2026	Benchmarking Large Language Models for Knowledge Graph Validation	International Conference on Extending Database Technology	28cefcad6cf5c61e8289ae1a1fef14ada629c340	1	
+2026	Beyond Words and Pictures: A Survey of Multimodal Fake News Detection	Expert Syst. J. Knowl. Eng.	440e5bb33a2587c383f52d5837f4b7eb2b704276	1	
+2026	BioPIE: A Biomedical Protocol Information Extraction Dataset for High-Reasoning-Complexity Experiment Question Answer	arXiv.org	1fe83bba48d912248b6de47ad2bac451648df032	0	
+2026	Claim Knowledge Graph Construction and GraphRAG-Based Question-Answering System	Buildings	69d4b963d13a20cb3baf761bcda2b0aae1afcdc2	1	
+2026	Claim level graph reasoning for training free LLM hallucination mitigation	Discover Computing	0ef8b2648f1654454a9e65bf9d378bba90c31583	1	counterfactual,superficial
+2026	Context Shapes LLMs Retrieval-Augmented Fact-Checking Effectiveness	arXiv.org	ff988e561a7d88272d14c7f4db20021025272277	1	
+2026	CypherSmith: Transforming Text-to-Cypher Generation for LLMs with Synthetic Data	Annual Meeting of the Association for Computational Linguistics	aa4a23c823c06ab821d90987a3e52f39641c1c37	1	
+2026	DARE: Dialectical Agentic Reasoning for Structured Knowledge Fact Checking	Conference on Empirical Methods in Natural Language Processing	9abefc9f0e6f170d4577bed163c248d888153634	1	bias
+2026	Dynamic knowledge graphs for bidirectional causal reasoning in traditional Chinese medicine diagnosis	Expert systems with applications	31e5a8ba833b7f8995849756dff89050b8ebf1bb	0	
+2026	Efficient Meta-Path Constrained Reachability Query on Heterogeneous Information Networks	IEEE International Conference on Data Engineering	278e52523292a78b391d31dfd11e6b8a96ed09dd	1	
+2026	Enhancing Large Language Models Reasoning via Multi-Path Optimization on Knowledge Graph	IEEE Transactions on Knowledge and Data Engineering	33ecb922e5e48a399d3626a0785634cb63683a81	1	
+2026	Evidence Grounding vs. Memorization: Why Neural Semantics Matter for Knowledge Graph Fact Verification	Proceedings of the Ninth Fact Extraction and VERification Workshop (FEVER)	9889d621f2107b119d0a0912ca903b79a134c8aa	1	
+2026	Extending First-Order Logic for Factual Reasoning over Knowledge Graphs	Annual Meeting of the Association for Computational Linguistics	a520cf05f8646f823be2966897f119084cf4fe59	1	connectiv
+2026	FORCE-Bench: A Benchmark, Dataset, and Evaluation Harness for Agentic AI in Enterprise Finance	arXiv.org	9a608e1749bba0ee1fe1ba078d26c94ce2221a97	1	
+2026	Fictional Worldbuilding: Multi-Agent LLM Collaboration with Hierarchical Context Compression and Iterative Review	arXiv.org	222fb41f0aae06e4d68472df674c7e47babbad19	1	
+2026	From Personas to Plot: Character-Grounded Multi-Agent Story Generation for Long-Form Narratives	arXiv.org	df1e6d1cc876ec578cf86905188e04f5298318c5	1	
+2026	From coarse to fine-grained decomposition: Hierarchical question generation and learned importance for automated fact-checking	Expert systems with applications	ac61afa4d373260876315b760bf5b0a85d6cfcc1	0	
+2026	GNLM: A Graph-Native Language Model With Road Name Address-Based Spatial Reasoning for Geographic Question Answering	IEEE Access	d585df3c38e7ea411ff9d6a9688f4dab81628010	1	
+2026	GRACE: Controlled Evidence Interventions for Diagnosing and Improving Knowledge Integration in GraphRAG		c9306176abf666ef3dfa8543588c4c0bafdee2e4	1	counterfactual
+2026	Generating Biomedical Fact-Checking Reports with RL-Enhanced Agentic Search	arXiv.org	5bbffb0568d25464b811905e305887a18f0c1d03	1	
+2026	KGLMQA: enhancing medical visual question answering with knowledge graphs and LLMs	PeerJ Computer Science	1811152567625a7666bfd399218473a42177c719	1	
+2026	LLMs as Knowledge Graph Refiners: Mitigating Factual Inconsistencies in Generative Knowledge Extraction	Annual Meeting of the Association for Computational Linguistics	6fdde47354c15dd1d023933b3661939c34c90cd7	1	
+2026	LogosKG: Hardware-Optimized Scalable and Interpretable Knowledge Graph Retrieval	Annual Meeting of the Association for Computational Linguistics	b8aafd1bbcb2317f25671fd29bc44e10846954e7	1	connectiv
+2026	Memorilla: Latent Semantic Memory for LLMs		30db96174cee1b73e33a5e929273566d3bc0c03a	1	
+2026	Memory-First Fact-Checking: A Knowledge-Graph-Grounded Multi-Agent System for Misinformation Detection	arXiv.org	9cf557fb77b602f834715f4bc10606dd228e6963	1	
+2026	Multi-Sourced, Multi-Agent Evidence Retrieval for Fact-Checking	Annual International ACM SIGIR Conference on Research and Development in Information Retrieval	e149479075a07876518266c3e30139a9f128ac66	1	
+2026	RAEGNet: Relation-Aware Evidence Graph Network for Harm-Aware Multimodal Fake News Detection	arXiv.org	8bba5155f69ae67a42c478eeef364aa07fb202ee	1	
+2026	RAG-GFM: Overcoming In-Memory Bottlenecks in Graph Foundation Models via Retrieval-Augmented Generation	The Web Conference	c96654942c7891ab11c61ccffce4cf2446d6b3c7	1	
+2026	Rethinking Soft Compression in Retrieval-Augmented Generation: A Query-Conditioned Selector Perspective	The Web Conference	fd7703052474bce5885fa06f28fd1d37a1430013	1	
+2026	Scaling Biomedical Knowledge Graph Retrieval for Interpretable Reasoning: Applications to Clinical Diagnosis Prediction	medRxiv	866f4f7111539d2dfaf79661ebcff0600ad497a0	1	connectiv
+2026	TSKG: A Truth-Seeking Knowledge Graph Framework for Personal Knowledge Management	SoutheastCon	0f7b13b7deeb4f902e90649e9c60d0065c07e267	1	
+2026	Triple-R: Iterative Query Rewriting and Refinement for Retrieval-Augmented Fake News Detection	The Web Conference	ec0818f1045e2b6a8afef4eb991a29ade506fd70	1	
+2026	Verifiable reasoning of large language models over structured spatial data	International Journal of Electronics and Telecommunications	950ccdd258cd04a5f0037f74657cdb180a1cc306	1	
+2026	Vi2FC: A Two-Stage Framework for Automatic Fact Verification on Vietnamese Texts	The Review of Socionetwork Strategies	6761b0abf035a9215bcb0e4c03324032172f3263	0	
+2025	A Reading-Aware Fusion Fact Reasoning Network for Explainable Fake News Detection	International Journal of Advanced Computer Science and Applications	ded8e5a8c84d142f4a036094b486a765aa6cec6e	1	
+2025	A Survey of Adaptation of Large Language Models to Idea and Hypothesis Generation: Downstream Task Adaptation, Knowledge Distillation Approaches and Challenges	ACM Computing Surveys	d0c3a1164fdc8aa3b8351436fb6e7467a36de5ed	1	
+2025	A Survey of Graph Retrieval-Augmented Generation for Customized Large Language Models	arXiv.org	908d45b0d2b88ba72ee501c368eb618d29d61ce0	1	
+2025	A Unified Neural Framework for Fact Verification Using LLM-GNN-LSTM Hybrid Model	IEEE International WIE Conference on Electrical and Computer Engineering	93cd0dc60090c4a8ccecb1727e2a4ec9257a0835	1	
+2025	Assessing Automated Fact-Checking for Medical LLM Responses with Knowledge Graphs	AAAI Conference on Artificial Intelligence	0335ac7d82a6bc75365de15e8c8424db790a0f68	1	
+2025	Beyond Text: Fine-Grained Multi-Modal Fact Verification with Hypergraph Transformers	AAAI Conference on Artificial Intelligence	b56a12b82cce6540997d5464c044006c457db783	1	superficial
+2025	Bridging Interests and Truth: Towards Mitigating Fake News with Personalized and Truthful Recommendations	Annual International ACM SIGIR Conference on Research and Development in Information Retrieval	fb353ae010c144531db075c33e9860f97c13eda8	1	
+2025	CLAUSE: Agentic Neuro-Symbolic Knowledge Graph Reasoning via Dynamic Learnable Context Engineering	International Conference on Learning Representations	de3892b98ecbb5ada62ed70004f00eb2c0386755	1	
+2025	CRAVE: A Conflicting Reasoning Approach for Explainable Claim Verification Using LLMs	IEEE International Joint Conference on Neural Network	a9bc2e6228f5c7d0a6a323db6617611ca3ce20be	1	
+2025	ClaimPKG: Enhancing Claim Verification via Pseudo-Subgraph Generation with Lightweight Specialized LLM	Annual Meeting of the Association for Computational Linguistics	acdbd0e21e9be094c89d05227de46b9526b4cdff	1	
+2025	Conflict-Aware Soft Prompting for Retrieval-Augmented Generation	Conference on Empirical Methods in Natural Language Processing	303715ba74dea60769cc2dcc124a766456f09996	1	
+2025	EMERGE: A Benchmark for Updating Knowledge Graphs with Emerging Textual Knowledge	arXiv.org	8c65c6a9166126ffd6d36536a603ec5d6099d4ef	1	
+2025	EVOCA: Explainable Verification of Claims by Graph Alignment	Inf.	cf17c5210b6e2c9cfdded0b14c7c50bbdf04f00b	1	
+2025	End-to-End Explainable Fake News Detection Via Evidence-Claim Variational Causal Inference	ACM Trans. Inf. Syst.	10eba02ab9898f6a796abf9661cfd2e2156ccc13	1	bias
+2025	Enhancing Multi-Hop Fact Verification with Structured Knowledge-Augmented Large Language Models	AAAI Conference on Artificial Intelligence	75ad8af02505c9352c92c2cd80dc7b331d85aab1	1	
+2025	Evidence-Grounded Multimodal Misinformation Detection with Attention-Based GNNs	arXiv.org	94c8f130bf28d546038c740153fdc0799bf4275a	1	
+2025	External Knowledge-Guided Interaction-Aware Multimodal Rumor Detection	IEEE International Joint Conference on Neural Network	ca256e5d333028865f5902ac6a6fe5233e8d8e23	1	
+2025	Fact Verification on Knowledge Graph via Programmatic Graph Reasoning	Conference on Empirical Methods in Natural Language Processing	c70c412248fbc9bd05bdc698102840edb2100254	1	
+2025	Fact or Guesswork? Evaluating Large Language Model's Medical Knowledge with Structured One-Hop Judgment	arXiv.org	25bb53ecab3c64dac9dde9c43b9c341592c42ade	1	
+2025	Faithful Inference Chains Extraction for Fact Verification over Multi-view Heterogeneous Graph with Causal Intervention	International Conference on Computational Linguistics	164dd578786d6333502c48d2b5bd40434ef667be	0	
+2025	Few-Shot Knowledge Graph Completion via Transfer Knowledge from Similar Tasks	International Conference on Information and Knowledge Management	135a524681017b95bf7b0136c415b3cbf5ba9d9e	1	
+2025	From Hypothesis to Publication: A Comprehensive Survey of AI-Driven Research Support Systems	Conference on Empirical Methods in Natural Language Processing	cdb34c0092a767848ca1de6fa7e3a6b822585fa4	1	
+2025	Graph-Based Approaches and Functionalities in Retrieval-Augmented Generation: A Comprehensive Survey	ACM Computing Surveys	ea5e49b4e746793dee2f082b14062b85e6d9879b	1	
+2025	GraphCheck: Breaking Long-Term Text Barriers with Extracted Knowledge Graph-Powered Fact-Checking	Annual Meeting of the Association for Computational Linguistics	3c8772a354da50f6c5781ad5180a44988b0ad08a	1	
+2025	HDCR: Cross-Lingual Medical Misinformation Detection Through Contrastive Claim-Evidence Reasoning	IEEE International Conference on Bioinformatics and Biomedicine	acd8bfd7afa49a45fbd2b8ee8bd74b86443fd97d	1	
+2025	Harnessing Counterfactual Reasoning for Explainable Multi-Modal Fact Verification with Large Language Models	IEEE International Conference on Multimedia and Expo	b01b0a593be63984f36f237b037ca89da268adb0	1	counterfactual
+2025	Hybrid Fact-Checking that Integrates Knowledge Graphs, Large Language Models, and Search-Based Retrieval Agents Improves Interpretable Claim Verification	Proceedings of the 9th Widening NLP Workshop	f40c155b5f1bf0f0e5636a97be98e906a3897f6f	1	
+2025	IMRRF: Integrating Multi-Source Retrieval and Redundancy Filtering for LLM-based Fake News Detection	North American Chapter of the Association for Computational Linguistics	cfaddb7ee52984d182cea281ad154ec6b22f6e45	1	
+2025	Knowledge-Augmented Contrastive Learning and Multi-Modal Fusion for Fake News Detection Service in Social Network	2025 IEEE International Conference on Web Services (ICWS)	c362717ef01492da1b4eef87dab5a9b81c571073	1	
+2025	Learning to mine all minimal evidences for unverified claims	Information Sciences	abe3cde9aea29ec8c4d62832d3a0482e3ea3441e	0	
+2025	MHTS: Multi-Hop Tree Structure Framework for Generating Difficulty-Controllable QA Datasets for RAG Evaluation	International Conference on Language Resources and Evaluation	da05a1813746061e182c9e9c1c5565a487a308d6	1	
+2025	MSG-LLM: A Multi-scale Interactive Framework for Graph-enhanced Large Language Models	International Conference on Computational Linguistics	2c3b762a2ac5ac4cf6da509701bb126efaee87b1	0	
+2025	Mitigating the Evidence-Related Factors in Automated Fact-Checking	Journal of Computer Science	bb2a92becd75f2c9703275a06256c1ff5a2fee8b	1	
+2025	MultiHal: Multilingual Dataset for Knowledge-Graph Grounded Evaluation of LLM Hallucinations	arXiv.org	208d710b91f6f3212632b12dcaf1c44d0afedf26	1	
+2025	Non-Existent Relationship: Fact-Aware Multi-Level Machine-Generated Text Detection	Conference on Empirical Methods in Natural Language Processing	22490af0186986e8c16ba4fcd69cbbaa6ae2f86b	1	
+2025	Program-Guided Refinement with Debate: A Multi-Agent LLM-Based Automated Fact-Checking Model	Research Square	75ef277da098b898b77139abd3417dcef9f75b5f	1	
+2025	R2-KG: General-Purpose Dual-Agent Framework for Reliable Reasoning on Knowledge Graphs	IJCNLP-AACL	eb991401b43919ef1f41dc9c52d5f785cc43269d	1	
+2025	RAG vs. GraphRAG: A Systematic Evaluation and Key Insights	Knowledge Discovery and Data Mining	1a454582d3b3aaa6c6cd5b2be075958d13423f78	1	bias
+2025	RAGCol++: Retrieval Augmented Generation Based Automatic Video Colorization Using Semantic Similarity Search and Probabilistic Grounded Knowledge	ACM SIGAPP Applied Computing Review	ac4554006049ab4f47aac015fcd1cfc86643992d	1	
+2025	RAGCol: RAG-Based Automatic Video Colorization Through Text Caption Generation and Knowledge Enrichment	ACM Symposium on Applied Computing	fed0c870cd926da81cd1fccf00845f11314921a1	1	
+2025	Reflection on Knowledge Graph for Large Language Models Reasoning	Annual Meeting of the Association for Computational Linguistics	691c4774eb43de817560f211ceba889210777864	1	
+2025	SAFE: Schema-Driven Approximate Distance Join for Efficient Knowledge Graph Querying	Conference on Empirical Methods in Natural Language Processing	c12c9db87db6be1a387effa5faa583e22396c048	1	
+2025	Spatial Knowledge Graph-Guided Multimodal Synthesis	IEEE Transactions on Audio, Speech, and Language Processing	799d2ab531c06fa8390f816c00d42f6f225419a8	1	
+2025	Step-by-Step Fact Verification System for Medical Claims with Explainable Reasoning	North American Chapter of the Association for Computational Linguistics	99762070c90458c9b46ec1baf3b21f8423574b0b	1	
+2025	StructFact: Reasoning Factual Knowledge from Structured Data with Large Language Models	Annual Meeting of the Association for Computational Linguistics	5c195fd3f72443b201b2fba90bc8ea8f69a62e14	1	
+2025	TFGIN: Tight-Fitting Graph Inference Network for Table-based Fact Verification	ACM Trans. Inf. Syst.	a9d13d11bae0a1da77dccf84d662b492de8d07c4	1	
+2025	Table-Text Alignment: Explaining Claim Verification Against Tables in Scientific Papers	Conference on Empirical Methods in Natural Language Processing	f569d2ccc38259960e045b62d0cd71d4c7910c65	1	
+2025	The Effectiveness of using Information Verification Services in the Training of Future Teachers	WSEAS Transactions on Computer Research	7a3d5744022c3636958575ab9768d1ceb57ecf43	1	
+2025	The Next Phase of Scientific Fact-Checking: Advanced Evidence Retrieval from Complex Structured Academic Papers	International Conference on the Theory of Information Retrieval	f20f8fa076a4f58403e0b832d6085286f1f3aa6d	1	
+2025	TransNet: Transfer Knowledge for Few-shot Knowledge Graph Completion	arXiv.org	a8a063cad43856ced80584d15d9a88a8d30edc82	1	
+2024	A Human-Centric Evaluation Platform for Explainable Knowledge Graph Completion	Conference of the European Chapter of the Association for Computational Linguistics	1406af77deff078f587e5caacfa6bbef0ef1c447	0	
+2024	A Review of Faithfulness Metrics for Hallucination Assessment in Large Language Models	IEEE Journal on Selected Topics in Signal Processing	003463160918704684f812ae8d7b6920d2d15e31	1	
+2024	Benchmarking and Improving Large Vision-Language Models for Fundamental Visual Graph Understanding and Reasoning	Annual Meeting of the Association for Computational Linguistics	1dcdf97972b61ca9b3031d214304886339929725	1	
+2024	COOL: Comprehensive Knowledge Enhanced Prompt Learning for Domain Adaptive Few-shot Fake News Detection	International Conference on Database Systems for Advanced Applications	4985fe078030daa8af22d097a89f6636ef76ad20	1	
+2024	CookingSense: A Culinary Knowledgebase with Multidisciplinary Assertions	International Conference on Language Resources and Evaluation	be29557ece1a97281a0937b424ff46d31a85f8bd	1	
+2024	Cross-Lingual Learning vs. Low-Resource Fine-Tuning: A Case Study with Fact-Checking in Turkish	International Conference on Language Resources and Evaluation	45a8a7f4814797cfd8f7f256c45f2f85f40320e9	1	
+2024	CypherBench: Towards Precise Retrieval over Full-scale Modern Knowledge Graphs in the LLM Era	Annual Meeting of the Association for Computational Linguistics	65faa06c893ef481b4200da6bba3592f89b28353	1	
+2024	EHRCon: Dataset for Checking Consistency between Unstructured Notes and Structured Tables in Electronic Health Records	Neural Information Processing Systems	32dcaceadbdb0e728de10567d519e0fbeb584414	1	
+2024	Evidence Retrieval is almost All You Need for Fact Verification	Annual Meeting of the Association for Computational Linguistics	e4b7dc8089cf607aca43c9335c541150de3eee96	1	heuristic
+2024	Fact or Fiction? Improving Fact Verification with Knowledge Graphs through Simplified Subgraph Retrievals	FEVER	14fdd562c54b7cb6daaebf3623d06023ab195707	1	
+2024	Fact-checking based fake news detection: a review	arXiv.org	f93aaee939e792d6031c49309ab387738b40d320	1	
+2024	FactGenius: Combining Zero-Shot Prompting and Fuzzy Relation Mining to Improve Fact Verification with Knowledge Graphs	FEVER	5ca9b721b3dce19944751524289677eb478faf82	1	
+2024	FactLens: Benchmarking Fine-Grained Fact Verification	Annual Meeting of the Association for Computational Linguistics	d358cc7666c54f87ea18d59b804ac5696e6f1e67	1	
+2024	GRAG: Graph Retrieval-Augmented Generation	North American Chapter of the Association for Computational Linguistics	a82a1be7639301ea47ebcb346f6119065b68b3d0	1	
+2024	GraSAME: Injecting Token-Level Structural Information to Pretrained Language Models via Graph-guided Self-Attention Mechanism	NAACL-HLT	9a747f6a2b6d8ad021702dd457827ef583b9902e	1	connectiv
+2024	Graph Retrieval-Augmented Generation: A Survey	ACM Trans. Inf. Syst.	9ab45aa875b56335303398e84a59a3756cd9d530	1	
+2024	KG-EGV: A Framework for Question Answering with Integrated Knowledge Graphs and Large Language Models	Electronics	f6392ecfe1f5dddb7bc33ee0c5de02ddaf47609b	1	
+2024	Knowledge Graph-Enhanced Large Language Models via Path Selection	Annual Meeting of the Association for Computational Linguistics	3dea23e10eeff848f7352b17bbc1fdce38112acc	1	
+2024	Knowledge graph–based thought: a knowledge graph–enhanced LLM framework for pan-cancer question answering	bioRxiv	ad72598bfeff9b7462440086989d70a8849b12dc	1	
+2024	Multi-Evidence Based Fact Verification via A Confidential Graph Neural Network	IEEE Transactions on Big Data	b09e7e0ddb656ce6e8b7bfe40398e2b5785d86dc	1	
+2024	OntoFact: Unveiling Fantastic Fact-Skeleton of LLMs via Ontology-Driven Reinforcement Learning	AAAI Conference on Artificial Intelligence	56a246997e51bd81da26a884b84c41c084d8a5fb	1	bias
+2024	RAG-Fusion Based Information Retrieval for Fact-Checking	FEVER	a2b83b79b64a6f051afc508e072820b94cc1921f	1	
+2024	Reasoning Factual Knowledge in Structured Data with Large Language Models	arXiv.org	92fa8a846919e6a7fcaf67a10ba5b4a2d43f9ad4	1	
+2024	SimGRAG: Leveraging Similar Subgraphs for Knowledge Graphs Driven Retrieval-Augmented Generation	Annual Meeting of the Association for Computational Linguistics	271b95420131a04247467fc6d182d6f028409de1	1	
+2024	Systematic Literature Review in the Development of Datasets and Fact Verification Models for Indonesian Language	2024 7th International Conference of Computer and Informatics Engineering (IC2IE)	26e9a79ea02e0fae31a3bb055bb0ee85a33bc39b	1	
+2024	Systematic Literature Review on Technology-Based Fact Verification	International Conference on Intelligent Computing	4769af845c8896cbe99b0f6a6f5da8312875d9c9	1	
+2024	Towards Understanding Factual Knowledge of Large Language Models	International Conference on Learning Representations	e024be4cb6aec4b3a5cdc4134c76346b42e163f8	0	
+2024	ViFactCheck: A New Benchmark Dataset and Methods for Multi-domain News Fact-Checking in Vietnamese	AAAI Conference on Artificial Intelligence	e4b33a159dad69f16bdfcba00d455057108bf4c3	1	
+2024	Weighted Contrastive Teacher: A Teacher-Student Framework for Unsupervised Cross-Domain Rumour Detection	2024 8th Asian Conference on Artificial Intelligence Technology (ACAIT)	61e958498d8d4324eecf33d62a9a50046694ef03	1	
+2024	XLORE 3: A Large-Scale Multilingual Knowledge Graph from Heterogeneous Wiki Knowledge Resources	ACM Trans. Inf. Syst.	259d31bde82eef199846e9b318dc8951d64e7ab4	1	
+2024	xRAG: Extreme Context Compression for Retrieval-augmented Generation with One Token	Neural Information Processing Systems	38fcc3667a907d6c94267c674aad114aae68441e	1	
+2023	Are Large Language Models Good Fact Checkers: A Preliminary Study	arXiv.org	1477a634e05a07d7d73f2b7a9f7b9003ad7e6858	1	
+2023	Combating Misinformation in the Age of LLMs: Opportunities and Challenges	The AI Magazine	ee5e79a83b019d5a7e3ad55e6e39696aff67a5f2	1	
+2023	Enhancing Structured Evidence Extraction for Fact Verification	Conference on Empirical Methods in Natural Language Processing	aec3b2fd88554e119436a0caa16c208c120b0def	1	
+2023	Fault Diagnosis and System Maintenance Based on Large Language Models and Knowledge Graphs	International Conference on Robotics, Intelligent Control and Artificial Intelligence	ead69da72bf2e6c36be095a1c7da298f9b3055ae	1	
+2023	Hallucination Detection for Generative Large Language Models by Bayesian Sequential Estimation	Conference on Empirical Methods in Natural Language Processing	bca44a53d9becd158ee0abf34c4255375fdc7327	1	
+2023	KG-GPT: A General Framework for Reasoning on Knowledge Graphs Using Large Language Models	Conference on Empirical Methods in Natural Language Processing	974f0e1a85c1ece2555718342ff2abb6bcb6a825	1	
+2023	Knowledge Crosswords: Geometric Knowledge Reasoning with Large Language Models	Annual Meeting of the Association for Computational Linguistics	513fdb089e079f1aa640b76da2427eee64a86439	1	
+2023	QACHECK: A Demonstration System for Question-Guided Multi-Hop Fact-Checking	Conference on Empirical Methods in Natural Language Processing	eda4655ad91229a109db9075b81ad22a4774499b	1	
+2023	Scientific Fact-Checking: A Survey of Resources and Approaches	Annual Meeting of the Association for Computational Linguistics	0133c1128f2036ecb6b65ab15c562b71bf4f18a0	1	
+2023	Self-Checker: Plug-and-Play Modules for Fact-Checking with Large Language Models	NAACL-HLT	85b5068d3e1364b44ec9f46b0930b521b4089df6	1	
+2021	AmbiFC: Fact-Checking Ambiguous Claims with Evidence	Transactions of the Association for Computational Linguistics	749fbdd9146d326f014835fcb86677d11d0b2253	1	
+	Evidence-Constrained NLI-Based Fact Verification with LLMs with Routed Knowledge-Graph Retrieval		86755bb64992fb874a1a4a5a7a529fab11ebf073	0	
+	Reducing LLM Hallucinations with Knowledge Graphs: A Survey		54c068cf44ae9062354539de1fea7ed7a16ab850	0	
+	SECEA: Self Configuring Matcher Framework For Entity And Knowledge Graph Alignment		d66656be91f327e0962503c350769c09ba3607d1	0	

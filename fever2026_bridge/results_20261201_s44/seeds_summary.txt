@@ -1,0 +1,48 @@
+
+===== test (n=9041)
+model       overall     one-hop   multi-hop conjunction   existence    negation
+P2 s57        95.34       97.34       93.60       96.58       97.24       90.79
+P2 s43        94.88       95.56       94.50       95.73       95.98       91.70
+P2 s44        94.77       96.13       93.17       96.38       96.09       90.41
+FEVER         92.60       95.51       80.68       97.13       97.36       91.63
+HYBRID        95.16       95.61       93.81       96.61       97.36       91.55
+  P2 mean+-std overall       95.00 +- 0.31  (min 94.77, max 95.34)
+  P2 mean+-std one-hop       96.34 +- 0.91  (min 95.56, max 97.34)
+  P2 mean+-std multi-hop     93.76 +- 0.68  (min 93.17, max 94.50)
+  P2 mean+-std conjunction   96.23 +- 0.44  (min 95.73, max 96.58)
+  P2 mean+-std existence     96.44 +- 0.70  (min 95.98, max 97.24)
+  P2 mean+-std negation      90.97 +- 0.66  (min 90.41, max 91.70)
+  McNemar (a-only-right, b-only-right, p):
+    P2 s57  vs P2 s43    188   146  p=0.0247
+    P2 s57  vs P2 s44    170   118  p=0.00259
+    P2 s43  vs P2 s44    179   169  p=0.63
+    HYBRID  vs P2 s57    249   266  p=0.481
+    HYBRID  vs P2 s43    296   271  p=0.313
+    HYBRID  vs P2 s44    296   261  p=0.15
+    P2 s57  vs FEVER     476   228  p=5.06e-21
+    P2 s43  vs FEVER     465   259  p=1.72e-14
+    P2 s44  vs FEVER     460   264  p=3.07e-13
+
+===== dev (n=13266)
+model       overall     one-hop   multi-hop conjunction   existence    negation
+P2 s57        94.92       95.68       93.90       97.34       97.53       89.10
+P2 s43        94.36       94.78       93.02       96.50       96.99       90.19
+P2 s44        94.30       93.88       93.39       97.01       97.42       88.94
+FEVER         90.06       94.46       77.36       95.95       96.77       91.29
+HYBRID        94.99       94.50       94.57       96.90       96.77       91.29
+  P2 mean+-std overall       94.53 +- 0.34  (min 94.30, max 94.92)
+  P2 mean+-std one-hop       94.78 +- 0.90  (min 93.88, max 95.68)
+  P2 mean+-std multi-hop     93.44 +- 0.44  (min 93.02, max 93.90)
+  P2 mean+-std conjunction   96.95 +- 0.42  (min 96.50, max 97.34)
+  P2 mean+-std existence     97.31 +- 0.28  (min 96.99, max 97.53)
+  P2 mean+-std negation      89.41 +- 0.68  (min 88.94, max 90.19)
+  McNemar (a-only-right, b-only-right, p):
+    P2 s57  vs P2 s43    296   222  p=0.00132
+    P2 s57  vs P2 s44    235   153  p=3.68e-05
+    P2 s43  vs P2 s44    255   247  p=0.755
+    HYBRID  vs P2 s57    386   376  p=0.744
+    HYBRID  vs P2 s43    498   414  p=0.00596
+    HYBRID  vs P2 s44    458   366  p=0.00151
+    P2 s57  vs FEVER     958   314  p=5.01e-76
+    P2 s43  vs FEVER     938   368  p=1.06e-57
+    P2 s44  vs FEVER     939   377  p=1.2e-55

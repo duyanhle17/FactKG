@@ -1,0 +1,407 @@
+file	split	gold	relation	person	place	claim
+Test/False/birth_154.ttl	Test	False	birthPlace	Ambrose	Milan	Ambrose was born in Milan.
+Test/False/birth_155.ttl	Test	False	birthPlace	John_von_Neumann	Washington,_D.C.	John von Neumann was born in Washington, D.C.
+Test/False/birth_156.ttl	Test	False	birthPlace	Jean-Jacques_Rousseau	Ermenonville	Jean-Jacques Rousseau was born in Ermenonville.
+Test/False/birth_157.ttl	Test	False	birthPlace	John_Stuart_Mill	Avignon	John Stuart Mill was born in Avignon.
+Test/False/birth_158.ttl	Test	False	birthPlace	Benoit_Mandelbrot	Cambridge,_Massachusetts	Benoit Mandelbrot was born in Cambridge, Massachusetts.
+Test/False/birth_159.ttl	Test	False	birthPlace	Alfonso_IV_of_Aragon	Barcelona	Alfonso IV of Aragon was born in Barcelona.
+Test/False/birth_160.ttl	Test	False	birthPlace	Frédéric_Bastiat	Rome	Frédéric Bastiat was born in Rome.
+Test/False/birth_161.ttl	Test	False	birthPlace	Adelaide_of_Italy	Alsace	Adelaide of Italy was born in Alsace.
+Test/False/birth_162.ttl	Test	False	birthPlace	Hawley_Harvey_Crippen	London	Hawley Harvey Crippen was born in London.
+Test/False/birth_163.ttl	Test	False	birthPlace	Joseph_Conrad	Bishopsbourne	Joseph Conrad was born in Bishopsbourne.
+Test/False/birth_164.ttl	Test	False	birthPlace	Aaliyah	Marsh_Harbour	Aaliyah was born in Marsh Harbour.
+Test/False/birth_165.ttl	Test	False	birthPlace	John_A._Macdonald	Ottawa	John A. Macdonald was born in Ottawa.
+Test/False/birth_166.ttl	Test	False	birthPlace	Irenaeus	Lyon	Irenaeus was born in Lyon.
+Test/False/birth_167.ttl	Test	False	birthPlace	Fay_Wray	New_York_City	Fay Wray was born in New York City.
+Test/False/birth_168.ttl	Test	False	birthPlace	Austen_Henry_Layard	London	Austen Henry Layard was born in London.
+Test/False/birth_169.ttl	Test	False	birthPlace	Bernardo_O'Higgins	Lima	Bernardo O'Higgins was born in Lima.
+Test/False/birth_170.ttl	Test	False	birthPlace	Henry_Moseley	Gelibolu	Henry Moseley was born in Gelibolu.
+Test/False/birth_171.ttl	Test	False	birthPlace	George_Frideric_Handel	London	George Frideric Handel was born in London.
+Test/False/birth_172.ttl	Test	False	birthPlace	Joris_Ivens	Paris	Joris Ivens was born in Paris.
+Test/False/birth_173.ttl	Test	False	birthPlace	Abd_al-Rahman_I	Córdoba,_Spain	Abd al-Rahman I was born in Córdoba, Andalusia.
+Test/False/birth_174.ttl	Test	False	birthPlace	Alexander_Kerensky	New_York_City	Alexander Kerensky was born in New York City.
+Test/False/birth_175.ttl	Test	False	birthPlace	Carlo_Goldoni	Paris	Carlo Goldoni was born in Paris.
+Test/False/birth_176.ttl	Test	False	birthPlace	Joe_Strummer	Broomfield,_Somerset	Joe Strummer was born in Broomfield, Somerset.
+Test/False/birth_177.ttl	Test	False	birthPlace	Amerigo_Vespucci	Seville	Amerigo Vespucci was born in Seville.
+Test/False/birth_178.ttl	Test	False	birthPlace	James_Wilkinson	Mexico_City	James Wilkinson was born in Mexico City.
+Test/False/birth_179.ttl	Test	False	birthPlace	Henry_I_of_England	Lyons-la-Forêt	Henry I of England was born in Lyons-la-Forêt.
+Test/False/birth_180.ttl	Test	False	birthPlace	J._R._R._Tolkien	Bournemouth	J. R. R. Tolkien was born in Bournemouth.
+Test/False/birth_181.ttl	Test	False	birthPlace	Arthur_de_Gobineau	Turin	Arthur de Gobineau was born in Turin.
+Test/False/birth_182.ttl	Test	False	birthPlace	Eugene_Wigner	Princeton,_New_Jersey	Eugene Wigner was born in Princeton, New Jersey.
+Test/False/birth_183.ttl	Test	False	birthPlace	André_Weil	Princeton,_New_Jersey	André Weil was born in Princeton, New Jersey.
+Test/False/birth_184.ttl	Test	False	birthPlace	Albert_VII,_Archduke_of_Austria	Brussels	Albert VII, Archduke of Austria was born in Brussels.
+Test/False/birth_185.ttl	Test	False	birthPlace	Catherine_of_Aragon	Huntingdonshire	Catherine of Aragon was born in Huntingdonshire.
+Test/False/birth_186.ttl	Test	False	birthPlace	Anton_Chekhov	Badenweiler	Anton Chekhov was born in Badenweiler.
+Test/False/birth_187.ttl	Test	False	birthPlace	John_A._Roebling	New_York_City	John A. Roebling was born in New York City.
+Test/False/birth_188.ttl	Test	False	birthPlace	Cornelius_Johnson_(artist)	Utrecht	Cornelis Janssens van Ceulen was born in Utrecht.
+Test/False/birth_189.ttl	Test	False	birthPlace	C._S._Forester	Fullerton,_California	C. S. Forester was born in Fullerton, California.
+Test/False/birth_190.ttl	Test	False	birthPlace	Emma_Goldman	Toronto	Emma Goldman was born in Toronto.
+Test/False/birth_191.ttl	Test	False	birthPlace	Christina,_Queen_of_Sweden	Rome	Christina, Queen of Sweden was born in Rome.
+Test/False/birth_192.ttl	Test	False	birthPlace	Gregory_Bateson	San_Francisco	Gregory Bateson was born in San Francisco.
+Test/False/birth_193.ttl	Test	False	birthPlace	Eduard_von_Böhm-Ermolli	Opava	Eduard von Böhm-Ermolli was born in Opava.
+Test/False/birth_194.ttl	Test	False	birthPlace	James_Clavell	Vevey	James Clavell was born in Vevey.
+Test/False/birth_195.ttl	Test	False	birthPlace	F._F._E._Yeo-Thomas	Paris	F. F. E. Yeo-Thomas was born in Paris.
+Test/False/birth_196.ttl	Test	False	birthPlace	Augustus_II_the_Strong	Warsaw	Augustus II the Strong was born in Warsaw.
+Test/False/birth_197.ttl	Test	False	birthPlace	Abbas_II_of_Egypt	Geneva	Abbas II of Egypt was born in Geneva.
+Test/False/birth_198.ttl	Test	False	birthPlace	Ernst_Mayr	Bedford,_Massachusetts	Ernst Mayr was born in Bedford, Massachusetts.
+Test/False/birth_199.ttl	Test	False	birthPlace	Alfred_Hitchcock	Bel_Air,_Los_Angeles	Alfred Hitchcock was born in Bel Air, Los Angeles.
+Test/False/birth_200.ttl	Test	False	birthPlace	John_Peel	Cusco	John Peel was born in Cusco.
+Test/False/birth_201.ttl	Test	False	birthPlace	Frank_Capra	La_Quinta,_California	Frank Capra was born in La Quinta, California.
+Test/False/birth_202.ttl	Test	False	birthPlace	Douglas_Adams	Santa_Barbara,_California	Douglas Adams was born in Santa Barbara, California.
+Test/False/birth_203.ttl	Test	False	birthPlace	Ivan_Bunin	Paris	Ivan Bunin was born in Paris.
+Test/False/birth_204.ttl	Test	False	birthPlace	Diana,_Princess_of_Wales	Paris	Diana, Princess of Wales was born in Paris.
+Test/False/birth_205.ttl	Test	False	birthPlace	Francis_II,_Holy_Roman_Emperor	Vienna	Francis II, Holy Roman Emperor was born in Vienna.
+Test/False/death_155.ttl	Test	False	deathPlace	John_von_Neumann	Budapest	John von Neumann died in Budapest.
+Test/False/death_156.ttl	Test	False	deathPlace	Jean-Jacques_Rousseau	Geneva	Jean-Jacques Rousseau died in Geneva.
+Test/False/death_157.ttl	Test	False	deathPlace	John_Stuart_Mill	London_Borough_of_Islington	John Stuart Mill died in London Borough of Islington.
+Test/False/death_158.ttl	Test	False	deathPlace	Benoit_Mandelbrot	Warsaw	Benoit Mandelbrot died in Warsaw.
+Test/False/death_159.ttl	Test	False	deathPlace	Alfonso_IV_of_Aragon	Naples	Alfonso IV of Aragon died in Naples.
+Test/False/death_160.ttl	Test	False	deathPlace	Frédéric_Bastiat	Bayonne	Frédéric Bastiat died in Bayonne.
+Test/False/death_161.ttl	Test	False	deathPlace	Adelaide_of_Italy	Orbe	Adelaide of Italy died in Orbe.
+Test/False/death_162.ttl	Test	False	deathPlace	Hawley_Harvey_Crippen	Coldwater,_Michigan	Hawley Harvey Crippen died in Coldwater, Michigan.
+Test/False/death_163.ttl	Test	False	deathPlace	Joseph_Conrad	Berdychiv	Joseph Conrad died in Berdychiv.
+Test/False/death_164.ttl	Test	False	deathPlace	Aaliyah	Brooklyn	Aaliyah died in Brooklyn.
+Test/False/death_165.ttl	Test	False	deathPlace	John_A._Macdonald	Glasgow	John A. Macdonald died in Glasgow.
+Test/False/death_166.ttl	Test	False	deathPlace	Irenaeus	İzmir	Irenaeus died in İzmir.
+Test/False/death_167.ttl	Test	False	deathPlace	Fay_Wray	Alberta	Fay Wray died in Alberta.
+Test/False/death_168.ttl	Test	False	deathPlace	Austen_Henry_Layard	Paris	Austen Henry Layard died in Paris.
+Test/False/death_169.ttl	Test	False	deathPlace	Bernardo_O'Higgins	Chillán	Bernardo O'Higgins died in Chillán.
+Test/False/death_170.ttl	Test	False	deathPlace	Henry_Moseley	Weymouth,_Dorset	Henry Moseley died in Weymouth, Dorset.
+Test/False/death_171.ttl	Test	False	deathPlace	George_Frideric_Handel	Halle_(Saale)	George Frideric Handel died in Halle (Saale).
+Test/False/death_172.ttl	Test	False	deathPlace	Joris_Ivens	Nijmegen	Joris Ivens died in Nijmegen.
+Test/False/death_173.ttl	Test	False	deathPlace	Abd_al-Rahman_I	Damascus	Abd al-Rahman I died in Damascus.
+Test/False/death_174.ttl	Test	False	deathPlace	Alexander_Kerensky	Ulyanovsk	Alexander Kerensky died in Ulyanovsk.
+Test/False/death_175.ttl	Test	False	deathPlace	Carlo_Goldoni	Venice	Carlo Goldoni died in Venice.
+Test/False/death_176.ttl	Test	False	deathPlace	Joe_Strummer	Ankara	Joe Strummer died in Ankara.
+Test/False/death_177.ttl	Test	False	deathPlace	Amerigo_Vespucci	Florence	Amerigo Vespucci died in Florence.
+Test/False/death_178.ttl	Test	False	deathPlace	James_Wilkinson	Benedict,_Maryland	James Wilkinson died in Benedict, Maryland.
+Test/False/death_179.ttl	Test	False	deathPlace	Henry_I_of_England	Selby	Henry I of England died in Selby.
+Test/False/death_180.ttl	Test	False	deathPlace	J._R._R._Tolkien	Bloemfontein	J. R. R. Tolkien died in Bloemfontein.
+Test/False/death_181.ttl	Test	False	deathPlace	Arthur_de_Gobineau	Ville-d'Avray	Arthur de Gobineau died in Ville-d'Avray.
+Test/False/death_182.ttl	Test	False	deathPlace	Eugene_Wigner	Budapest	Eugene Wigner died in Budapest.
+Test/False/death_183.ttl	Test	False	deathPlace	André_Weil	Paris	André Weil died in Paris.
+Test/False/death_184.ttl	Test	False	deathPlace	Albert_VII,_Archduke_of_Austria	Wiener_Neustadt	Albert VII, Archduke of Austria died in Wiener Neustadt.
+Test/False/death_185.ttl	Test	False	deathPlace	Catherine_of_Aragon	Alcalá_de_Henares	Catherine of Aragon died in Alcalá de Henares.
+Test/False/death_186.ttl	Test	False	deathPlace	Anton_Chekhov	Taganrog	Anton Chekhov died in Taganrog.
+Test/False/death_187.ttl	Test	False	deathPlace	John_A._Roebling	Mühlhausen	John A. Roebling died in Mühlhausen.
+Test/False/death_188.ttl	Test	False	deathPlace	Cornelius_Johnson_(artist)	London	Cornelis Janssens van Ceulen died in London.
+Test/False/death_189.ttl	Test	False	deathPlace	C._S._Forester	Cairo	C. S. Forester died in Cairo.
+Test/False/death_190.ttl	Test	False	deathPlace	Emma_Goldman	Kaunas	Emma Goldman died in Kaunas.
+Test/False/death_191.ttl	Test	False	deathPlace	Christina,_Queen_of_Sweden	Stockholm	Christina, Queen of Sweden died in Stockholm.
+Test/False/death_192.ttl	Test	False	deathPlace	Gregory_Bateson	Grantchester	Gregory Bateson died in Grantchester.
+Test/False/death_193.ttl	Test	False	deathPlace	Eduard_von_Böhm-Ermolli	Ancona	Eduard von Böhm-Ermolli died in Ancona.
+Test/False/death_194.ttl	Test	False	deathPlace	James_Clavell	Sydney	James Clavell died in Sydney.
+Test/False/death_195.ttl	Test	False	deathPlace	F._F._E._Yeo-Thomas	London	F. F. E. Yeo-Thomas died in London.
+Test/False/death_196.ttl	Test	False	deathPlace	Augustus_II_the_Strong	Dresden	Augustus II the Strong died in Dresden.
+Test/False/death_197.ttl	Test	False	deathPlace	Abbas_II_of_Egypt	Alexandria	Abbas II of Egypt died in Alexandria.
+Test/False/death_198.ttl	Test	False	deathPlace	Ernst_Mayr	Kempten	Ernst Mayr died in Kempten.
+Test/False/death_199.ttl	Test	False	deathPlace	Alfred_Hitchcock	London	Alfred Hitchcock died in London.
+Test/False/death_200.ttl	Test	False	deathPlace	John_Peel	Heswall	John Peel died in Heswall.
+Test/False/death_201.ttl	Test	False	deathPlace	Frank_Capra	Bisacquino	Frank Capra died in Bisacquino.
+Test/False/death_202.ttl	Test	False	deathPlace	Douglas_Adams	Cambridge	Douglas Adams died in Cambridge.
+Test/False/death_203.ttl	Test	False	deathPlace	Ivan_Bunin	Voronezh	Ivan Bunin died in Voronezh.
+Test/False/death_204.ttl	Test	False	deathPlace	Diana,_Princess_of_Wales	Sandringham,_Norfolk	Diana, Princess of Wales died in Sandringham, Norfolk.
+Test/False/death_205.ttl	Test	False	deathPlace	Francis_II,_Holy_Roman_Emperor	Florence	Francis II, Holy Roman Emperor died in Florence.
+Test/True/birth_100.ttl	Test	True	birthPlace	Ivan_Bunin	Voronezh	Ivan Bunin was born in Voronezh.
+Test/True/birth_101.ttl	Test	True	birthPlace	Diana,_Princess_of_Wales	Sandringham,_Norfolk	Diana, Princess of Wales was born in Sandringham, Norfolk.
+Test/True/birth_102.ttl	Test	True	birthPlace	Francis_II,_Holy_Roman_Emperor	Florence	Francis II, Holy Roman Emperor was born in Florence.
+Test/True/birth_51.ttl	Test	True	birthPlace	Ambrose	Trier	Ambrose was born in Trier.
+Test/True/birth_52.ttl	Test	True	birthPlace	John_von_Neumann	Budapest	John von Neumann was born in Budapest.
+Test/True/birth_53.ttl	Test	True	birthPlace	Jean-Jacques_Rousseau	Geneva	Jean-Jacques Rousseau was born in Geneva.
+Test/True/birth_54.ttl	Test	True	birthPlace	John_Stuart_Mill	London_Borough_of_Islington	John Stuart Mill was born in London Borough of Islington.
+Test/True/birth_55.ttl	Test	True	birthPlace	Benoit_Mandelbrot	Warsaw	Benoit Mandelbrot was born in Warsaw.
+Test/True/birth_56.ttl	Test	True	birthPlace	Alfonso_IV_of_Aragon	Naples	Alfonso IV of Aragon was born in Naples.
+Test/True/birth_57.ttl	Test	True	birthPlace	Frédéric_Bastiat	Bayonne	Frédéric Bastiat was born in Bayonne.
+Test/True/birth_58.ttl	Test	True	birthPlace	Adelaide_of_Italy	Orbe	Adelaide of Italy was born in Orbe.
+Test/True/birth_59.ttl	Test	True	birthPlace	Hawley_Harvey_Crippen	Coldwater,_Michigan	Hawley Harvey Crippen was born in Coldwater, Michigan.
+Test/True/birth_60.ttl	Test	True	birthPlace	Joseph_Conrad	Berdychiv	Joseph Conrad was born in Berdychiv.
+Test/True/birth_61.ttl	Test	True	birthPlace	Aaliyah	Brooklyn	Aaliyah was born in Brooklyn.
+Test/True/birth_62.ttl	Test	True	birthPlace	John_A._Macdonald	Glasgow	John A. Macdonald was born in Glasgow.
+Test/True/birth_63.ttl	Test	True	birthPlace	Irenaeus	İzmir	Irenaeus was born in İzmir.
+Test/True/birth_64.ttl	Test	True	birthPlace	Fay_Wray	Alberta	Fay Wray was born in Alberta.
+Test/True/birth_65.ttl	Test	True	birthPlace	Austen_Henry_Layard	Paris	Austen Henry Layard was born in Paris.
+Test/True/birth_66.ttl	Test	True	birthPlace	Bernardo_O'Higgins	Chillán	Bernardo O'Higgins was born in Chillán.
+Test/True/birth_67.ttl	Test	True	birthPlace	Henry_Moseley	Weymouth,_Dorset	Henry Moseley was born in Weymouth, Dorset.
+Test/True/birth_68.ttl	Test	True	birthPlace	George_Frideric_Handel	Halle_(Saale)	George Frideric Handel was born in Halle (Saale).
+Test/True/birth_69.ttl	Test	True	birthPlace	Joris_Ivens	Nijmegen	Joris Ivens was born in Nijmegen.
+Test/True/birth_70.ttl	Test	True	birthPlace	Abd_al-Rahman_I	Damascus	Abd al-Rahman I was born in Damascus.
+Test/True/birth_71.ttl	Test	True	birthPlace	Alexander_Kerensky	Ulyanovsk	Alexander Kerensky was born in Ulyanovsk.
+Test/True/birth_72.ttl	Test	True	birthPlace	Carlo_Goldoni	Venice	Carlo Goldoni was born in Venice.
+Test/True/birth_73.ttl	Test	True	birthPlace	Joe_Strummer	Ankara	Joe Strummer was born in Ankara.
+Test/True/birth_74.ttl	Test	True	birthPlace	Amerigo_Vespucci	Florence	Amerigo Vespucci was born in Florence.
+Test/True/birth_75.ttl	Test	True	birthPlace	James_Wilkinson	Benedict,_Maryland	James Wilkinson was born in Benedict, Maryland.
+Test/True/birth_76.ttl	Test	True	birthPlace	Henry_I_of_England	Selby	Henry I of England was born in Selby.
+Test/True/birth_77.ttl	Test	True	birthPlace	J._R._R._Tolkien	Bloemfontein	J. R. R. Tolkien was born in Bloemfontein.
+Test/True/birth_78.ttl	Test	True	birthPlace	Arthur_de_Gobineau	Ville-d'Avray	Arthur de Gobineau was born in Ville-d'Avray.
+Test/True/birth_79.ttl	Test	True	birthPlace	Eugene_Wigner	Budapest	Eugene Wigner was born in Budapest.
+Test/True/birth_80.ttl	Test	True	birthPlace	André_Weil	Paris	André Weil was born in Paris.
+Test/True/birth_81.ttl	Test	True	birthPlace	Albert_VII,_Archduke_of_Austria	Wiener_Neustadt	Albert VII, Archduke of Austria was born in Wiener Neustadt.
+Test/True/birth_82.ttl	Test	True	birthPlace	Catherine_of_Aragon	Alcalá_de_Henares	Catherine of Aragon was born in Alcalá de Henares.
+Test/True/birth_83.ttl	Test	True	birthPlace	Anton_Chekhov	Taganrog	Anton Chekhov was born in Taganrog.
+Test/True/birth_84.ttl	Test	True	birthPlace	John_A._Roebling	Mühlhausen	John A. Roebling was born in Mühlhausen.
+Test/True/birth_85.ttl	Test	True	birthPlace	Cornelius_Johnson_(artist)	London	Cornelis Janssens van Ceulen was born in London.
+Test/True/birth_86.ttl	Test	True	birthPlace	C._S._Forester	Cairo	C. S. Forester was born in Cairo.
+Test/True/birth_87.ttl	Test	True	birthPlace	Emma_Goldman	Kaunas	Emma Goldman was born in Kaunas.
+Test/True/birth_88.ttl	Test	True	birthPlace	Christina,_Queen_of_Sweden	Stockholm	Christina, Queen of Sweden was born in Stockholm.
+Test/True/birth_89.ttl	Test	True	birthPlace	Gregory_Bateson	Grantchester	Gregory Bateson was born in Grantchester.
+Test/True/birth_90.ttl	Test	True	birthPlace	Eduard_von_Böhm-Ermolli	Ancona	Eduard von Böhm-Ermolli was born in Ancona.
+Test/True/birth_91.ttl	Test	True	birthPlace	James_Clavell	Sydney	James Clavell was born in Sydney.
+Test/True/birth_92.ttl	Test	True	birthPlace	F._F._E._Yeo-Thomas	London	F. F. E. Yeo-Thomas was born in London.
+Test/True/birth_93.ttl	Test	True	birthPlace	Augustus_II_the_Strong	Dresden	Augustus II the Strong was born in Dresden.
+Test/True/birth_94.ttl	Test	True	birthPlace	Abbas_II_of_Egypt	Alexandria	Abbas II of Egypt was born in Alexandria.
+Test/True/birth_95.ttl	Test	True	birthPlace	Ernst_Mayr	Kempten	Ernst Mayr was born in Kempten.
+Test/True/birth_96.ttl	Test	True	birthPlace	Alfred_Hitchcock	London	Alfred Hitchcock was born in London.
+Test/True/birth_97.ttl	Test	True	birthPlace	John_Peel	Heswall	John Peel was born in Heswall.
+Test/True/birth_98.ttl	Test	True	birthPlace	Frank_Capra	Bisacquino	Frank Capra was born in Bisacquino.
+Test/True/birth_99.ttl	Test	True	birthPlace	Douglas_Adams	Cambridge	Douglas Adams was born in Cambridge.
+Test/True/death_100.ttl	Test	True	deathPlace	Ivan_Bunin	Paris	Ivan Bunin died in Paris.
+Test/True/death_101.ttl	Test	True	deathPlace	Diana,_Princess_of_Wales	Paris	Diana, Princess of Wales died in Paris.
+Test/True/death_102.ttl	Test	True	deathPlace	Francis_II,_Holy_Roman_Emperor	Vienna	Francis II, Holy Roman Emperor died in Vienna.
+Test/True/death_52.ttl	Test	True	deathPlace	John_von_Neumann	Washington,_D.C.	John von Neumann died in Washington, D.C.
+Test/True/death_53.ttl	Test	True	deathPlace	Jean-Jacques_Rousseau	Ermenonville	Jean-Jacques Rousseau died in Ermenonville.
+Test/True/death_54.ttl	Test	True	deathPlace	John_Stuart_Mill	Avignon	John Stuart Mill died in Avignon.
+Test/True/death_55.ttl	Test	True	deathPlace	Benoit_Mandelbrot	Cambridge,_Massachusetts	Benoit Mandelbrot died in Cambridge, Massachusetts.
+Test/True/death_56.ttl	Test	True	deathPlace	Alfonso_IV_of_Aragon	Barcelona	Alfonso IV of Aragon died in Barcelona.
+Test/True/death_57.ttl	Test	True	deathPlace	Frédéric_Bastiat	Rome	Frédéric Bastiat died in Rome.
+Test/True/death_58.ttl	Test	True	deathPlace	Adelaide_of_Italy	Alsace	Adelaide of Italy died in Alsace.
+Test/True/death_59.ttl	Test	True	deathPlace	Hawley_Harvey_Crippen	London	Hawley Harvey Crippen died in London.
+Test/True/death_60.ttl	Test	True	deathPlace	Joseph_Conrad	Bishopsbourne	Joseph Conrad died in Bishopsbourne.
+Test/True/death_61.ttl	Test	True	deathPlace	Aaliyah	Marsh_Harbour	Aaliyah died in Marsh Harbour.
+Test/True/death_62.ttl	Test	True	deathPlace	John_A._Macdonald	Ottawa	John A. Macdonald died in Ottawa.
+Test/True/death_63.ttl	Test	True	deathPlace	Irenaeus	Lyon	Irenaeus died in Lyon.
+Test/True/death_64.ttl	Test	True	deathPlace	Fay_Wray	New_York_City	Fay Wray died in New York City.
+Test/True/death_65.ttl	Test	True	deathPlace	Austen_Henry_Layard	London	Austen Henry Layard died in London.
+Test/True/death_66.ttl	Test	True	deathPlace	Bernardo_O'Higgins	Lima	Bernardo O'Higgins died in Lima.
+Test/True/death_67.ttl	Test	True	deathPlace	Henry_Moseley	Gelibolu	Henry Moseley died in Gelibolu.
+Test/True/death_68.ttl	Test	True	deathPlace	George_Frideric_Handel	London	George Frideric Handel died in London.
+Test/True/death_69.ttl	Test	True	deathPlace	Joris_Ivens	Paris	Joris Ivens died in Paris.
+Test/True/death_70.ttl	Test	True	deathPlace	Abd_al-Rahman_I	Córdoba,_Spain	Abd al-Rahman I died in Córdoba, Andalusia.
+Test/True/death_71.ttl	Test	True	deathPlace	Alexander_Kerensky	New_York_City	Alexander Kerensky died in New York City.
+Test/True/death_72.ttl	Test	True	deathPlace	Carlo_Goldoni	Paris	Carlo Goldoni died in Paris.
+Test/True/death_73.ttl	Test	True	deathPlace	Joe_Strummer	Broomfield,_Somerset	Joe Strummer died in Broomfield, Somerset.
+Test/True/death_74.ttl	Test	True	deathPlace	Amerigo_Vespucci	Seville	Amerigo Vespucci died in Seville.
+Test/True/death_75.ttl	Test	True	deathPlace	James_Wilkinson	Mexico_City	James Wilkinson died in Mexico City.
+Test/True/death_76.ttl	Test	True	deathPlace	Henry_I_of_England	Lyons-la-Forêt	Henry I of England died in Lyons-la-Forêt.
+Test/True/death_77.ttl	Test	True	deathPlace	J._R._R._Tolkien	Bournemouth	J. R. R. Tolkien died in Bournemouth.
+Test/True/death_78.ttl	Test	True	deathPlace	Arthur_de_Gobineau	Turin	Arthur de Gobineau died in Turin.
+Test/True/death_79.ttl	Test	True	deathPlace	Eugene_Wigner	Princeton,_New_Jersey	Eugene Wigner died in Princeton, New Jersey.
+Test/True/death_80.ttl	Test	True	deathPlace	André_Weil	Princeton,_New_Jersey	André Weil died in Princeton, New Jersey.
+Test/True/death_81.ttl	Test	True	deathPlace	Albert_VII,_Archduke_of_Austria	Brussels	Albert VII, Archduke of Austria died in Brussels.
+Test/True/death_82.ttl	Test	True	deathPlace	Catherine_of_Aragon	Huntingdonshire	Catherine of Aragon died in Huntingdonshire.
+Test/True/death_83.ttl	Test	True	deathPlace	Anton_Chekhov	Badenweiler	Anton Chekhov died in Badenweiler.
+Test/True/death_84.ttl	Test	True	deathPlace	John_A._Roebling	New_York_City	John A. Roebling died in New York City.
+Test/True/death_85.ttl	Test	True	deathPlace	Cornelius_Johnson_(artist)	Utrecht	Cornelis Janssens van Ceulen died in Utrecht.
+Test/True/death_86.ttl	Test	True	deathPlace	C._S._Forester	Fullerton,_California	C. S. Forester died in Fullerton, California.
+Test/True/death_87.ttl	Test	True	deathPlace	Emma_Goldman	Toronto	Emma Goldman died in Toronto.
+Test/True/death_88.ttl	Test	True	deathPlace	Christina,_Queen_of_Sweden	Rome	Christina, Queen of Sweden died in Rome.
+Test/True/death_89.ttl	Test	True	deathPlace	Gregory_Bateson	San_Francisco	Gregory Bateson died in San Francisco.
+Test/True/death_90.ttl	Test	True	deathPlace	Eduard_von_Böhm-Ermolli	Opava	Eduard von Böhm-Ermolli died in Opava.
+Test/True/death_91.ttl	Test	True	deathPlace	James_Clavell	Vevey	James Clavell died in Vevey.
+Test/True/death_92.ttl	Test	True	deathPlace	F._F._E._Yeo-Thomas	Paris	F. F. E. Yeo-Thomas died in Paris.
+Test/True/death_93.ttl	Test	True	deathPlace	Augustus_II_the_Strong	Warsaw	Augustus II the Strong died in Warsaw.
+Test/True/death_94.ttl	Test	True	deathPlace	Abbas_II_of_Egypt	Geneva	Abbas II of Egypt died in Geneva.
+Test/True/death_95.ttl	Test	True	deathPlace	Ernst_Mayr	Bedford,_Massachusetts	Ernst Mayr died in Bedford, Massachusetts.
+Test/True/death_96.ttl	Test	True	deathPlace	Alfred_Hitchcock	Bel_Air,_Los_Angeles	Alfred Hitchcock died in Bel Air, Los Angeles.
+Test/True/death_97.ttl	Test	True	deathPlace	John_Peel	Cusco	John Peel died in Cusco.
+Test/True/death_98.ttl	Test	True	deathPlace	Frank_Capra	La_Quinta,_California	Frank Capra died in La Quinta, California.
+Test/True/death_99.ttl	Test	True	deathPlace	Douglas_Adams	Santa_Barbara,_California	Douglas Adams died in Santa Barbara, California.
+Train/False/birth_103.ttl	Train	False	birthPlace	George_Meade	Philadelphia	George Meade was born in Philadelphia.
+Train/False/birth_104.ttl	Train	False	birthPlace	Aurel_Stein	Kabul	Aurel Stein was born in Kabul.
+Train/False/birth_105.ttl	Train	False	birthPlace	Ferdinand_I,_Holy_Roman_Emperor	Vienna	Ferdinand I, Holy Roman Emperor was born in Vienna.
+Train/False/birth_106.ttl	Train	False	birthPlace	Enrique_O'Donnell,_Conde_de_La_Bisbal	Montpellier	Enrique O'Donnell, Conde del Abisbal was born in Montpellier.
+Train/False/birth_107.ttl	Train	False	birthPlace	Isaac_Bashevis_Singer	Surfside,_Florida	Isaac Bashevis Singer was born in Surfside, Florida.
+Train/False/birth_108.ttl	Train	False	birthPlace	Carlota_Joaquina_of_Spain	Queluz,_Portugal	Carlota Joaquina of Spain was born in Queluz, Portugal.
+Train/False/birth_109.ttl	Train	False	birthPlace	Claude_Auchinleck	Marrakesh	Claude Auchinleck was born in Marrakesh.
+Train/False/birth_110.ttl	Train	False	birthPlace	Archduke_Charles,_Duke_of_Teschen	Vienna	Archduke Charles, Duke of Teschen was born in Vienna.
+Train/False/birth_111.ttl	Train	False	birthPlace	Douglass_Dumbrille	Woodland_Hills,_Los_Angeles	Douglass Dumbrille was born in Woodland Hills, Los Angeles.
+Train/False/birth_112.ttl	Train	False	birthPlace	Jorge_Luis_Borges	Geneva	Jorge Luis Borges was born in Geneva.
+Train/False/birth_113.ttl	Train	False	birthPlace	Comte_de_Lautréamont	Paris	Comte de Lautréamont was born in Paris.
+Train/False/birth_114.ttl	Train	False	birthPlace	Aeschylus	Gela	Aeschylus was born in Gela.
+Train/False/birth_115.ttl	Train	False	birthPlace	Eleftherios_Venizelos	Paris	Eleftherios Venizelos was born in Paris.
+Train/False/birth_116.ttl	Train	False	birthPlace	Edward_Bernays	New_York_City	Edward Bernays was born in New York City.
+Train/False/birth_117.ttl	Train	False	birthPlace	Eugène_Viollet-le-Duc	Lausanne	Eugène Viollet-le-Duc was born in Lausanne.
+Train/False/birth_118.ttl	Train	False	birthPlace	Alfonso_XIII	Rome	Alfonso XIII of Spain was born in Rome.
+Train/False/birth_119.ttl	Train	False	birthPlace	Eddie_Cochran	Bath,_Somerset	Eddie Cochran was born in Bath, Somerset.
+Train/False/birth_120.ttl	Train	False	birthPlace	Constantin_Brâncuși	Paris	Constantin Brâncuși was born in Paris.
+Train/False/birth_121.ttl	Train	False	birthPlace	Albert_Einstein	Princeton,_New_Jersey	Albert Einstein was born in Princeton, New Jersey.
+Train/False/birth_123.ttl	Train	False	birthPlace	Italo_Calvino	Siena	Italo Calvino was born in Siena.
+Train/False/birth_124.ttl	Train	False	birthPlace	Allan_Riverstone_McCulloch	Honolulu	Allan Riverstone McCulloch was born in Honolulu.
+Train/False/birth_125.ttl	Train	False	birthPlace	Christian_V_of_Denmark	Copenhagen	Christian V of Denmark was born in Copenhagen.
+Train/False/birth_126.ttl	Train	False	birthPlace	Henry_Fielding	Lisbon	Henry Fielding was born in Lisbon.
+Train/False/birth_127.ttl	Train	False	birthPlace	Fred_Zinnemann	London	Fred Zinnemann was born in London.
+Train/False/birth_128.ttl	Train	False	birthPlace	Albert_Speer	London	Albert Speer was born in London.
+Train/False/birth_129.ttl	Train	False	birthPlace	Ayrton_Senna	Bologna	Ayrton Senna was born in Bologna.
+Train/False/birth_130.ttl	Train	False	birthPlace	Bing_Crosby	Madrid	Bing Crosby was born in Madrid.
+Train/False/birth_131.ttl	Train	False	birthPlace	Elie_Wiesel	New_York_City	Elie Wiesel was born in New York City.
+Train/False/birth_132.ttl	Train	False	birthPlace	Desi_Arnaz	Del_Mar,_California	Desi Arnaz was born in Del Mar, California.
+Train/False/birth_133.ttl	Train	False	birthPlace	George_Orwell	London	George Orwell was born in London.
+Train/False/birth_134.ttl	Train	False	birthPlace	Humphry_Davy	Geneva	Humphry Davy was born in Geneva.
+Train/False/birth_135.ttl	Train	False	birthPlace	Aga_Khan_III	Versoix	Aga Khan III was born in Versoix.
+Train/False/birth_136.ttl	Train	False	birthPlace	Henryk_Sienkiewicz	Vevey	Henryk Sienkiewicz was born in Vevey.
+Train/False/birth_137.ttl	Train	False	birthPlace	Charlie_Chaplin	Vevey	Charlie Chaplin was born in Vevey.
+Train/False/birth_138.ttl	Train	False	birthPlace	Ansgar	Bremen	Ansgar was born in Bremen.
+Train/False/birth_139.ttl	Train	False	birthPlace	Hannibal	Gebze	Hannibal was born in Gebze.
+Train/False/birth_140.ttl	Train	False	birthPlace	Christian_I_of_Denmark	Copenhagen	Christian I of Denmark was born in Copenhagen.
+Train/False/birth_141.ttl	Train	False	birthPlace	Alexis_Korner	London	Alexis Korner was born in London.
+Train/False/birth_142.ttl	Train	False	birthPlace	Isabella_II_of_Spain	Paris	Isabel II of Spain was born in Paris.
+Train/False/birth_143.ttl	Train	False	birthPlace	James_Blish	Henley-on-Thames	James Blish was born in Henley-on-Thames.
+Train/False/birth_144.ttl	Train	False	birthPlace	A._E._van_Vogt	Hollywood	A. E. van Vogt was born in Hollywood.
+Train/False/birth_145.ttl	Train	False	birthPlace	Elliott_Kastner	London	Elliott Kastner was born in London.
+Train/False/birth_146.ttl	Train	False	birthPlace	Humayun	Delhi	Humayun was born in Delhi.
+Train/False/birth_147.ttl	Train	False	birthPlace	Babrak_Karmal	Moscow	Babrak Karmal was born in Moscow.
+Train/False/birth_148.ttl	Train	False	birthPlace	Adam_Mickiewicz	Istanbul	Adam Mickiewicz was born in Istanbul.
+Train/False/birth_149.ttl	Train	False	birthPlace	Christopher_Columbus	Valladolid	Christopher Columbus was born in Valladolid.
+Train/False/birth_150.ttl	Train	False	birthPlace	David_Bowie	New_York_City	David Bowie was born in New York City.
+Train/False/birth_151.ttl	Train	False	birthPlace	John_James_Audubon	New_York_City	John James Audubon was born in New York City.
+Train/False/birth_152.ttl	Train	False	birthPlace	Ferdinand_II_of_Portugal	Lisbon	Ferdinand II of Portugal was born in Lisbon.
+Train/False/birth_153.ttl	Train	False	birthPlace	Ernest_Rutherford	Cambridge	Ernest Rutherford was born in Cambridge.
+Train/False/death_103.ttl	Train	False	deathPlace	George_Meade	Cádiz	George Meade died in Cádiz.
+Train/False/death_104.ttl	Train	False	deathPlace	Aurel_Stein	Budapest	Aurel Stein died in Budapest.
+Train/False/death_105.ttl	Train	False	deathPlace	Ferdinand_I,_Holy_Roman_Emperor	Alcalá_de_Henares	Ferdinand I, Holy Roman Emperor died in Alcalá de Henares.
+Train/False/death_106.ttl	Train	False	deathPlace	Enrique_O'Donnell,_Conde_de_La_Bisbal	Cádiz	Enrique O'Donnell, Conde del Abisbal died in Cádiz.
+Train/False/death_107.ttl	Train	False	deathPlace	Isaac_Bashevis_Singer	Leoncin	Isaac Bashevis Singer died in Leoncin.
+Train/False/death_108.ttl	Train	False	deathPlace	Carlota_Joaquina_of_Spain	Aranjuez	Carlota Joaquina of Spain died in Aranjuez.
+Train/False/death_109.ttl	Train	False	deathPlace	Claude_Auchinleck	Aldershot	Claude Auchinleck died in Aldershot.
+Train/False/death_110.ttl	Train	False	deathPlace	Archduke_Charles,_Duke_of_Teschen	Florence	Archduke Charles, Duke of Teschen died in Florence.
+Train/False/death_111.ttl	Train	False	deathPlace	Douglass_Dumbrille	Hamilton,_Ontario	Douglass Dumbrille died in Hamilton, Ontario.
+Train/False/death_112.ttl	Train	False	deathPlace	Jorge_Luis_Borges	Buenos_Aires	Jorge Luis Borges died in Buenos Aires.
+Train/False/death_113.ttl	Train	False	deathPlace	Comte_de_Lautréamont	Montevideo	Comte de Lautréamont died in Montevideo.
+Train/False/death_114.ttl	Train	False	deathPlace	Aeschylus	Eleusis	Aeschylus died in Eleusis.
+Train/False/death_115.ttl	Train	False	deathPlace	Eleftherios_Venizelos	Eleftherios_Venizelos,_Crete	Eleftherios Venizelos died in Eleftherios Venizelos, Crete.
+Train/False/death_116.ttl	Train	False	deathPlace	Edward_Bernays	Vienna	Edward Bernays died in Vienna.
+Train/False/death_117.ttl	Train	False	deathPlace	Eugène_Viollet-le-Duc	Paris	Eugène Viollet-le-Duc died in Paris.
+Train/False/death_118.ttl	Train	False	deathPlace	Alfonso_XIII	Madrid	Alfonso XIII of Spain died in Madrid.
+Train/False/death_119.ttl	Train	False	deathPlace	Eddie_Cochran	Albert_Lea,_Minnesota	Eddie Cochran died in Albert Lea, Minnesota.
+Train/False/death_121.ttl	Train	False	deathPlace	Albert_Einstein	Ulm	Albert Einstein died in Ulm.
+Train/False/death_123.ttl	Train	False	deathPlace	Italo_Calvino	Santiago_de_las_Vegas	Italo Calvino died in Santiago de las Vegas.
+Train/False/death_124.ttl	Train	False	deathPlace	Allan_Riverstone_McCulloch	Sydney	Allan Riverstone McCulloch died in Sydney.
+Train/False/death_125.ttl	Train	False	deathPlace	Christian_V_of_Denmark	Flensburg	Christian V of Denmark died in Flensburg.
+Train/False/death_126.ttl	Train	False	deathPlace	Henry_Fielding	Sharpham	Henry Fielding died in Sharpham.
+Train/False/death_127.ttl	Train	False	deathPlace	Fred_Zinnemann	Vienna	Fred Zinnemann died in Vienna.
+Train/False/death_128.ttl	Train	False	deathPlace	Albert_Speer	Mannheim	Albert Speer died in Mannheim.
+Train/False/death_129.ttl	Train	False	deathPlace	Ayrton_Senna	São_Paulo	Ayrton Senna died in São Paulo.
+Train/False/death_130.ttl	Train	False	deathPlace	Bing_Crosby	Tacoma,_Washington	Bing Crosby died in Tacoma, Washington.
+Train/False/death_131.ttl	Train	False	deathPlace	Elie_Wiesel	Sighetu_Marmației	Elie Wiesel died in Sighetu Marmației.
+Train/False/death_132.ttl	Train	False	deathPlace	Desi_Arnaz	Santiago_de_Cuba	Desi Arnaz died in Santiago de Cuba.
+Train/False/death_133.ttl	Train	False	deathPlace	George_Orwell	Motihari	George Orwell died in Motihari.
+Train/False/death_134.ttl	Train	False	deathPlace	Humphry_Davy	Penzance	Humphry Davy died in Penzance.
+Train/False/death_135.ttl	Train	False	deathPlace	Aga_Khan_III	Bombay_Presidency	Aga Khan III died in Bombay Presidency.
+Train/False/death_136.ttl	Train	False	deathPlace	Henryk_Sienkiewicz	Wola_Okrzejska	Henryk Sienkiewicz died in Wola Okrzejska.
+Train/False/death_137.ttl	Train	False	deathPlace	Charlie_Chaplin	London	Charlie Chaplin died in London.
+Train/False/death_138.ttl	Train	False	deathPlace	Ansgar	Amiens	Ansgar died in Amiens.
+Train/False/death_139.ttl	Train	False	deathPlace	Hannibal	Carthage_(municipality)	Hannibal died in Carthage (municipality).
+Train/False/death_140.ttl	Train	False	deathPlace	Christian_I_of_Denmark	Oldenburg_(city)	Christian I of Denmark died in Oldenburg (Oldenburg).
+Train/False/death_141.ttl	Train	False	deathPlace	Alexis_Korner	Paris	Alexis Korner died in Paris.
+Train/False/death_142.ttl	Train	False	deathPlace	Isabella_II_of_Spain	Madrid	Isabel II of Spain died in Madrid.
+Train/False/death_143.ttl	Train	False	deathPlace	James_Blish	East_Orange,_New_Jersey	James Blish died in East Orange, New Jersey.
+Train/False/death_144.ttl	Train	False	deathPlace	A._E._van_Vogt	Winnipeg	A. E. van Vogt died in Winnipeg.
+Train/False/death_145.ttl	Train	False	deathPlace	Elliott_Kastner	Harlem	Elliott Kastner died in Harlem.
+Train/False/death_146.ttl	Train	False	deathPlace	Humayun	Kabul	Humayun died in Kabul.
+Train/False/death_147.ttl	Train	False	deathPlace	Babrak_Karmal	Kabul	Babrak Karmal died in Kabul.
+Train/False/death_148.ttl	Train	False	deathPlace	Adam_Mickiewicz	Lithuania_Governorate	Adam Mickiewicz died in Lithuania Governorate.
+Train/False/death_149.ttl	Train	False	deathPlace	Christopher_Columbus	Genoa	Christopher Columbus died in Genoa.
+Train/False/death_150.ttl	Train	False	deathPlace	David_Bowie	London	David Bowie died in London.
+Train/False/death_151.ttl	Train	False	deathPlace	John_James_Audubon	Les_Cayes	John James Audubon died in Les Cayes.
+Train/False/death_152.ttl	Train	False	deathPlace	Ferdinand_II_of_Portugal	Vienna	Ferdinand II of Portugal died in Vienna.
+Train/False/death_153.ttl	Train	False	deathPlace	Ernest_Rutherford	Nelson,_New_Zealand	Ernest Rutherford died in Nelson, New Zealand.
+Train/False/death_154.ttl	Train	False	deathPlace	Ambrose	Trier	Ambrose died in Trier.
+Train/True/birth_0.ttl	Train	True	birthPlace	George_Meade	Cádiz	George Meade was born in Cádiz.
+Train/True/birth_1.ttl	Train	True	birthPlace	Aurel_Stein	Budapest	Aurel Stein was born in Budapest.
+Train/True/birth_10.ttl	Train	True	birthPlace	Comte_de_Lautréamont	Montevideo	Comte de Lautréamont was born in Montevideo.
+Train/True/birth_11.ttl	Train	True	birthPlace	Aeschylus	Eleusis	Aeschylus was born in Eleusis.
+Train/True/birth_12.ttl	Train	True	birthPlace	Eleftherios_Venizelos	Eleftherios_Venizelos,_Crete	Eleftherios Venizelos was born in Eleftherios Venizelos, Crete.
+Train/True/birth_13.ttl	Train	True	birthPlace	Edward_Bernays	Vienna	Edward Bernays was born in Vienna.
+Train/True/birth_14.ttl	Train	True	birthPlace	Eugène_Viollet-le-Duc	Paris	Eugène Viollet-le-Duc was born in Paris.
+Train/True/birth_15.ttl	Train	True	birthPlace	Alfonso_XIII	Madrid	Alfonso XIII of Spain was born in Madrid.
+Train/True/birth_16.ttl	Train	True	birthPlace	Eddie_Cochran	Albert_Lea,_Minnesota	Eddie Cochran was born in Albert Lea, Minnesota.
+Train/True/birth_18.ttl	Train	True	birthPlace	Albert_Einstein	Ulm	Albert Einstein was born in Ulm.
+Train/True/birth_2.ttl	Train	True	birthPlace	Ferdinand_I,_Holy_Roman_Emperor	Alcalá_de_Henares	Ferdinand I, Holy Roman Emperor was born in Alcalá de Henares.
+Train/True/birth_20.ttl	Train	True	birthPlace	Italo_Calvino	Santiago_de_las_Vegas	Italo Calvino was born in Santiago de las Vegas.
+Train/True/birth_21.ttl	Train	True	birthPlace	Allan_Riverstone_McCulloch	Sydney	Allan Riverstone McCulloch was born in Sydney.
+Train/True/birth_22.ttl	Train	True	birthPlace	Christian_V_of_Denmark	Flensburg	Christian V of Denmark was born in Flensburg.
+Train/True/birth_23.ttl	Train	True	birthPlace	Henry_Fielding	Sharpham	Henry Fielding was born in Sharpham.
+Train/True/birth_24.ttl	Train	True	birthPlace	Fred_Zinnemann	Vienna	Fred Zinnemann was born in Vienna.
+Train/True/birth_25.ttl	Train	True	birthPlace	Albert_Speer	Mannheim	Albert Speer was born in Mannheim.
+Train/True/birth_26.ttl	Train	True	birthPlace	Ayrton_Senna	São_Paulo	Ayrton Senna was born in São Paulo.
+Train/True/birth_27.ttl	Train	True	birthPlace	Bing_Crosby	Tacoma,_Washington	Bing Crosby was born in Tacoma, Washington.
+Train/True/birth_28.ttl	Train	True	birthPlace	Elie_Wiesel	Sighetu_Marmației	Elie Wiesel was born in Sighetu Marmației.
+Train/True/birth_29.ttl	Train	True	birthPlace	Desi_Arnaz	Santiago_de_Cuba	Desi Arnaz was born in Santiago de Cuba.
+Train/True/birth_3.ttl	Train	True	birthPlace	Enrique_O'Donnell,_Conde_de_La_Bisbal	Cádiz	Enrique O'Donnell, Conde del Abisbal was born in Cádiz.
+Train/True/birth_30.ttl	Train	True	birthPlace	George_Orwell	Motihari	George Orwell was born in Motihari.
+Train/True/birth_31.ttl	Train	True	birthPlace	Humphry_Davy	Penzance	Humphry Davy was born in Penzance.
+Train/True/birth_32.ttl	Train	True	birthPlace	Aga_Khan_III	Bombay_Presidency	Aga Khan III was born in Bombay Presidency.
+Train/True/birth_33.ttl	Train	True	birthPlace	Henryk_Sienkiewicz	Wola_Okrzejska	Henryk Sienkiewicz was born in Wola Okrzejska.
+Train/True/birth_34.ttl	Train	True	birthPlace	Charlie_Chaplin	London	Charlie Chaplin was born in London.
+Train/True/birth_35.ttl	Train	True	birthPlace	Ansgar	Amiens	Ansgar was born in Amiens.
+Train/True/birth_36.ttl	Train	True	birthPlace	Hannibal	Carthage_(municipality)	Hannibal was born in Carthage (municipality).
+Train/True/birth_37.ttl	Train	True	birthPlace	Christian_I_of_Denmark	Oldenburg_(city)	Christian I of Denmark was born in Oldenburg (Oldenburg).
+Train/True/birth_38.ttl	Train	True	birthPlace	Alexis_Korner	Paris	Alexis Korner was born in Paris.
+Train/True/birth_39.ttl	Train	True	birthPlace	Isabella_II_of_Spain	Madrid	Isabel II of Spain was born in Madrid.
+Train/True/birth_4.ttl	Train	True	birthPlace	Isaac_Bashevis_Singer	Leoncin	Isaac Bashevis Singer was born in Leoncin.
+Train/True/birth_40.ttl	Train	True	birthPlace	James_Blish	East_Orange,_New_Jersey	James Blish was born in East Orange, New Jersey.
+Train/True/birth_41.ttl	Train	True	birthPlace	A._E._van_Vogt	Winnipeg	A. E. van Vogt was born in Winnipeg.
+Train/True/birth_42.ttl	Train	True	birthPlace	Elliott_Kastner	Harlem	Elliott Kastner was born in Harlem.
+Train/True/birth_43.ttl	Train	True	birthPlace	Humayun	Kabul	Humayun was born in Kabul.
+Train/True/birth_44.ttl	Train	True	birthPlace	Babrak_Karmal	Kabul	Babrak Karmal was born in Kabul.
+Train/True/birth_45.ttl	Train	True	birthPlace	Adam_Mickiewicz	Lithuania_Governorate	Adam Mickiewicz was born in Lithuania Governorate.
+Train/True/birth_46.ttl	Train	True	birthPlace	Christopher_Columbus	Genoa	Christopher Columbus was born in Genoa.
+Train/True/birth_47.ttl	Train	True	birthPlace	David_Bowie	London	David Bowie was born in London.
+Train/True/birth_48.ttl	Train	True	birthPlace	John_James_Audubon	Les_Cayes	John James Audubon was born in Les Cayes.
+Train/True/birth_49.ttl	Train	True	birthPlace	Ferdinand_II_of_Portugal	Vienna	Ferdinand II of Portugal was born in Vienna.
+Train/True/birth_5.ttl	Train	True	birthPlace	Carlota_Joaquina_of_Spain	Aranjuez	Carlota Joaquina of Spain was born in Aranjuez.
+Train/True/birth_50.ttl	Train	True	birthPlace	Ernest_Rutherford	Nelson,_New_Zealand	Ernest Rutherford was born in Nelson, New Zealand.
+Train/True/birth_6.ttl	Train	True	birthPlace	Claude_Auchinleck	Aldershot	Claude Auchinleck was born in Aldershot.
+Train/True/birth_7.ttl	Train	True	birthPlace	Archduke_Charles,_Duke_of_Teschen	Florence	Archduke Charles, Duke of Teschen was born in Florence.
+Train/True/birth_8.ttl	Train	True	birthPlace	Douglass_Dumbrille	Hamilton,_Ontario	Douglass Dumbrille was born in Hamilton, Ontario.
+Train/True/birth_9.ttl	Train	True	birthPlace	Jorge_Luis_Borges	Buenos_Aires	Jorge Luis Borges was born in Buenos Aires.
+Train/True/death_0.ttl	Train	True	deathPlace	George_Meade	Philadelphia	George Meade died in Philadelphia.
+Train/True/death_1.ttl	Train	True	deathPlace	Aurel_Stein	Kabul	Aurel Stein died in Kabul.
+Train/True/death_10.ttl	Train	True	deathPlace	Comte_de_Lautréamont	Paris	Comte de Lautréamont died in Paris.
+Train/True/death_11.ttl	Train	True	deathPlace	Aeschylus	Gela	Aeschylus died in Gela.
+Train/True/death_12.ttl	Train	True	deathPlace	Eleftherios_Venizelos	Paris	Eleftherios Venizelos died in Paris.
+Train/True/death_13.ttl	Train	True	deathPlace	Edward_Bernays	New_York_City	Edward Bernays died in New York City.
+Train/True/death_14.ttl	Train	True	deathPlace	Eugène_Viollet-le-Duc	Lausanne	Eugène Viollet-le-Duc died in Lausanne.
+Train/True/death_15.ttl	Train	True	deathPlace	Alfonso_XIII	Rome	Alfonso XIII of Spain died in Rome.
+Train/True/death_16.ttl	Train	True	deathPlace	Eddie_Cochran	Bath,_Somerset	Eddie Cochran died in Bath, Somerset.
+Train/True/death_17.ttl	Train	True	deathPlace	Constantin_Brâncuși	Paris	Constantin Brâncuși died in Paris.
+Train/True/death_18.ttl	Train	True	deathPlace	Albert_Einstein	Princeton,_New_Jersey	Albert Einstein died in Princeton, New Jersey.
+Train/True/death_2.ttl	Train	True	deathPlace	Ferdinand_I,_Holy_Roman_Emperor	Vienna	Ferdinand I, Holy Roman Emperor died in Vienna.
+Train/True/death_20.ttl	Train	True	deathPlace	Italo_Calvino	Siena	Italo Calvino died in Siena.
+Train/True/death_21.ttl	Train	True	deathPlace	Allan_Riverstone_McCulloch	Honolulu	Allan Riverstone McCulloch died in Honolulu.
+Train/True/death_22.ttl	Train	True	deathPlace	Christian_V_of_Denmark	Copenhagen	Christian V of Denmark died in Copenhagen.
+Train/True/death_23.ttl	Train	True	deathPlace	Henry_Fielding	Lisbon	Henry Fielding died in Lisbon.
+Train/True/death_24.ttl	Train	True	deathPlace	Fred_Zinnemann	London	Fred Zinnemann died in London.
+Train/True/death_25.ttl	Train	True	deathPlace	Albert_Speer	London	Albert Speer died in London.
+Train/True/death_26.ttl	Train	True	deathPlace	Ayrton_Senna	Bologna	Ayrton Senna died in Bologna.
+Train/True/death_27.ttl	Train	True	deathPlace	Bing_Crosby	Madrid	Bing Crosby died in Madrid.
+Train/True/death_28.ttl	Train	True	deathPlace	Elie_Wiesel	New_York_City	Elie Wiesel died in New York City.
+Train/True/death_29.ttl	Train	True	deathPlace	Desi_Arnaz	Del_Mar,_California	Desi Arnaz died in Del Mar, California.
+Train/True/death_3.ttl	Train	True	deathPlace	Enrique_O'Donnell,_Conde_de_La_Bisbal	Montpellier	Enrique O'Donnell, Conde del Abisbal died in Montpellier.
+Train/True/death_30.ttl	Train	True	deathPlace	George_Orwell	London	George Orwell died in London.
+Train/True/death_31.ttl	Train	True	deathPlace	Humphry_Davy	Geneva	Humphry Davy died in Geneva.
+Train/True/death_32.ttl	Train	True	deathPlace	Aga_Khan_III	Versoix	Aga Khan III died in Versoix.
+Train/True/death_33.ttl	Train	True	deathPlace	Henryk_Sienkiewicz	Vevey	Henryk Sienkiewicz died in Vevey.
+Train/True/death_34.ttl	Train	True	deathPlace	Charlie_Chaplin	Vevey	Charlie Chaplin died in Vevey.
+Train/True/death_35.ttl	Train	True	deathPlace	Ansgar	Bremen	Ansgar died in Bremen.
+Train/True/death_36.ttl	Train	True	deathPlace	Hannibal	Gebze	Hannibal died in Gebze.
+Train/True/death_37.ttl	Train	True	deathPlace	Christian_I_of_Denmark	Copenhagen	Christian I of Denmark died in Copenhagen.
+Train/True/death_38.ttl	Train	True	deathPlace	Alexis_Korner	London	Alexis Korner died in London.
+Train/True/death_39.ttl	Train	True	deathPlace	Isabella_II_of_Spain	Paris	Isabel II of Spain died in Paris.
+Train/True/death_4.ttl	Train	True	deathPlace	Isaac_Bashevis_Singer	Surfside,_Florida	Isaac Bashevis Singer died in Surfside, Florida.
+Train/True/death_40.ttl	Train	True	deathPlace	James_Blish	Henley-on-Thames	James Blish died in Henley-on-Thames.
+Train/True/death_41.ttl	Train	True	deathPlace	A._E._van_Vogt	Hollywood	A. E. van Vogt died in Hollywood.
+Train/True/death_42.ttl	Train	True	deathPlace	Elliott_Kastner	London	Elliott Kastner died in London.
+Train/True/death_43.ttl	Train	True	deathPlace	Humayun	Delhi	Humayun died in Delhi.
+Train/True/death_44.ttl	Train	True	deathPlace	Babrak_Karmal	Moscow	Babrak Karmal died in Moscow.
+Train/True/death_45.ttl	Train	True	deathPlace	Adam_Mickiewicz	Istanbul	Adam Mickiewicz died in Istanbul.
+Train/True/death_46.ttl	Train	True	deathPlace	Christopher_Columbus	Valladolid	Christopher Columbus died in Valladolid.
+Train/True/death_47.ttl	Train	True	deathPlace	David_Bowie	New_York_City	David Bowie died in New York City.
+Train/True/death_48.ttl	Train	True	deathPlace	John_James_Audubon	New_York_City	John James Audubon died in New York City.
+Train/True/death_49.ttl	Train	True	deathPlace	Ferdinand_II_of_Portugal	Lisbon	Ferdinand II of Portugal died in Lisbon.
+Train/True/death_5.ttl	Train	True	deathPlace	Carlota_Joaquina_of_Spain	Queluz,_Portugal	Carlota Joaquina of Spain died in Queluz, Portugal.
+Train/True/death_50.ttl	Train	True	deathPlace	Ernest_Rutherford	Cambridge	Ernest Rutherford died in Cambridge.
+Train/True/death_51.ttl	Train	True	deathPlace	Ambrose	Milan	Ambrose died in Milan.
+Train/True/death_6.ttl	Train	True	deathPlace	Claude_Auchinleck	Marrakesh	Claude Auchinleck died in Marrakesh.
+Train/True/death_7.ttl	Train	True	deathPlace	Archduke_Charles,_Duke_of_Teschen	Vienna	Archduke Charles, Duke of Teschen died in Vienna.
+Train/True/death_8.ttl	Train	True	deathPlace	Douglass_Dumbrille	Woodland_Hills,_Los_Angeles	Douglass Dumbrille died in Woodland Hills, Los Angeles.
+Train/True/death_9.ttl	Train	True	deathPlace	Jorge_Luis_Borges	Geneva	Jorge Luis Borges died in Geneva.

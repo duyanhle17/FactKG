@@ -16,6 +16,7 @@
 | 2 | **P2:** thêm bridge (đường nối 2–3 bước giữa các entity), train lại | Cải thiện multi-hop | Test 95,34; multi-hop tăng 12,9 điểm | Có tăng, nhưng chưa rõ vì sao |
 | 3 | **K1:** luật một bit "các entity nối được trong ≤ 2 bước ⇒ True", không dùng model | Xem điểm của P2 có thật sự cần suy luận không | FEVER + luật đạt 95,16, ngang P2 (p = 0,48) | FactKG để lộ nhãn qua kết nối |
 | 4 | **Sửa lỗi LR, chạy 3 seed** | Loại trừ khả năng do lỗi code hoặc do may mắn với seed | P2 đạt 95,00 ± 0,31; con số 95,34 là seed tốt nhất. Sửa LR không làm điểm tăng. P2 vẫn hơn FEVER (p < 1e-12) | P2 hơn FEVER là thật, nhưng không hơn luật |
+| 4b | **Ghép luật vào cả 6 checkpoint** (FEVER: seed 57, code gốc và sửa LR; P2: seed 57/43/44 và sửa LR) | Xem luật thêm được gì cho từng model | FEVER + luật: **+2,5** điểm test (FEVER sửa LR + luật = **95,39**, cao nhất). P2 + luật: −0,2 đến +0,4, không có ý nghĩa ở seed nào | Phần P2 hơn FEVER gần như trùng với thông tin "có nối hay không" |
 | 5 | **K5:** che tên quan hệ trong bridge | Xem P2 có đọc quan hệ không | Multi-hop dev giảm 4–8 điểm | Có đọc, nhưng chủ yếu để loại đường nối vô nghĩa |
 | 6 | **K2:** tự dựng claim sai nhưng vẫn có đường nối | Tạo đúng loại claim mà FactKG không có | 222 claim từ 104 fact (one-hop và conjunction) | Đang chờ người chấm 100 claim |
 | 7 | **K3:** cho FEVER và P2 làm bài trên tập K2 | Phép thử quyết định, ngưỡng đặt trước: P2 ≤ 60% ⇒ model dựa vào kết nối | P2 đúng 39,6, FEVER 51,8. Khi entity nối thẳng với nhau, cả hai còn khoảng 15%. Claim về ngày sinh: 0/11 | Model gần như không phân biệt quan hệ (tạm thời) |
@@ -27,6 +28,12 @@ Nhận xét của bạn là đúng. Trong FactKG, claim True có đường nối
 
 - **Nói cho công bằng:** "không nối thì False" là suy luận hợp lệ. Lỗi nằm ở chỗ benchmark **không có** claim False nào có đường nối, nên không phân biệt được một verifier thật với một bộ kiểm tra kết nối.
 - **Hệ quả cho P2:** bộ research-skill có một bước kiểm tra "phương án đơn giản nhất" (Parsimony Gate). P2 không qua được bước này, vì một luật không cần train cho kết quả ngang P2 trung bình. Do đó P2 không còn là đóng góp phương pháp.
+- **P2 học được gì từ bridge (nói chính xác):** P2 hơn FEVER chủ yếu nhờ biết **các entity có đường nối hay không**. P2 **có** đọc tên quan hệ (K5: che quan hệ thì multi-hop dev giảm 4–8 điểm), nhưng chỉ dùng chúng để **bác bỏ** đường nối vô nghĩa. Với claim True, chỉ cần có nối là đủ. Bằng chứng:
+  - Ghép luật vào P2 không tăng điểm (dòng 4b). Ở khoảng 350 claim mà P2 khác luật, P2 đúng khoảng một nửa và luật đúng khoảng một nửa.
+  - Trên 79 claim test "có nối nhưng False", P2 đúng 67–76%, không hơn FEVER (67%) bao nhiêu.
+  - Khi đường nối **trông hợp lý** mà claim vẫn sai, P2 bị lừa: trên tập K2 chỉ đúng 39,6%.
+
+  Tức là P2 kiểm tra "đường nối có nghĩa không", chứ chưa kiểm tra "đường nối có khớp với quan hệ trong claim không".
 - **Hệ quả cho các paper khác:** các phương pháp tìm path trên FactKG (KG-GPT, PGR, ClaimPKG, MHGCI, DARE…) có thể cũng đang hưởng lợi từ lỗi này. Chưa ai tách phần lợi đó ra.
 - **Lỗi "không phân biệt quan hệ" không hoàn toàn mới.** Bộ BD (Syed et al., CIKM 2018) được dựng chính vì *"some fact-checking approaches only check if the subject and object have a relation to each other"*. Như vậy lỗi này đã được biết ở các hệ kiểm chứng KG thế hệ trước. Cái mới của mình gồm hai điểm:
   - (a) chỉ ra chính **cách tạo FactKG** khiến model neural mắc lại lỗi này;
@@ -118,4 +125,5 @@ Việc 1–3 làm ngay trong tuần này. Việc 4–5 chạy song song. Việc 
 - KGFV: [CCKS-IJCKG 2024](https://link.springer.com/chapter/10.1007/978-981-96-1809-5_15). FactNet: [arXiv 2602.03417](https://arxiv.org/abs/2602.03417)
 - GRACE: [arXiv 2611.27350](https://arxiv.org/abs/2611.27350). MHGCI: [COLING 2025](https://aclanthology.org/2025.coling-main.311/)
 - K4: `fever2026_bridge/results_20261201_k4/` (danh sách 130 paper, cách lọc, giới hạn)
-- Ba seed: `fever2026_bridge/results_20261201_s44/seeds_summary.txt`
+- Ba seed: `fever2026_bridge/results_20261201_s44/seeds_summary.txt`. Luật ghép vào mọi checkpoint: `rule_on_checkpoints.txt` (cùng thư mục)
+- Lưu ý: FEVER mới có seed 57 (code gốc và sửa LR). Cần train FEVER seed 43 và 44 để HYBRID có trung bình ± độ lệch chuẩn như P2

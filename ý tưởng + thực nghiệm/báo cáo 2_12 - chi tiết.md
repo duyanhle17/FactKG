@@ -124,6 +124,28 @@ Tách theo nhóm, P2 sửa so với FEVER sửa: multi-hop **+12,38** (p = 3e-38
 
 **Kết luận:** con số nên báo cáo là **95,00 ± 0,31**, không phải 95,34. HYBRID không cần train mà đạt mức ngang hoặc hơn P2 trung bình.
 
+### 2b. Ghép luật kết nối vào mọi checkpoint (1/12)
+
+HYBRID(X) = giữ đáp án của model X, nhưng ở những claim có ≥ 2 entity, không có từ phủ định và chưa nối thẳng hết, thì thay bằng luật "có nối trong ≤ 2 bước ⇒ True". Không train lại. Trên test, luật thay model ở 5.483/9.041 claim. Script và kết quả: [`rule_on_checkpoints.py`](../fever2026_bridge/results_20261201_s44/rule_on_checkpoints.py), `rule_on_checkpoints.txt`.
+
+| Model nền (test) | Model | + luật | Chênh | p | Trùng đáp án với luật | Khi khác luật: model đúng / luật đúng | "Có nối nhưng False" (n=79): model đúng |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| FEVER seed 57 (= HYBRID cũ) | 92,60 | 95,16 | **+2,56** | 2e-20 | 88,5% | 199 / 430 | 53 |
+| FEVER sửa LR, seed 57 | 92,90 | **95,39** | **+2,49** | 2e-19 | 88,5% | 203 / 428 | 61 |
+| P2 seed 57 | 95,34 | 95,16 | −0,19 | 0,39 | 93,8% | 179 / 162 | 55 |
+| P2 seed 43 | 94,88 | 94,96 | +0,08 | 0,76 | 93,0% | 189 / 196 | 53 |
+| P2 seed 44 | 94,77 | 94,88 | +0,11 | 0,64 | 93,4% | 175 / 185 | 60 |
+| P2 sửa LR, seed 57 | 94,67 | 95,03 | +0,37 | 0,11 | 92,5% | 189 / 222 | 62 |
+
+Trên dev, xu hướng giống hệt: FEVER + luật tăng khoảng 5 điểm, P2 + luật tăng 0–0,5 điểm. P2 ba seed: 95,00 ± 0,31 → cộng luật 95,00 ± 0,14.
+
+**Rút ra:**
+1. Luật bổ sung cho FEVER đúng phần thông tin nó thiếu (đường nối giữa các entity), nên FEVER tăng mạnh. Còn P2 đã có phần thông tin này nhờ bridge, nên cộng luật không tăng thêm.
+2. P2 không đơn thuần là luật: nó khác luật ở khoảng 350 claim. Nhưng ở những claim đó, P2 và luật đúng ngang nhau. Trên loại claim "có nối nhưng False", P2 không hơn FEVER bao nhiêu.
+3. Kết hợp với K5 (mục 3): P2 **có** đọc tên quan hệ, nhưng để bác bỏ đường nối vô nghĩa, không phải để kiểm tra đường nối có khớp với quan hệ trong claim không.
+4. FEVER sửa LR + luật đạt 95,39, cao hơn mọi seed của P2 mà không cần bridge.
+5. FEVER mới có seed 57. Cần train FEVER seed 43 và 44 để HYBRID có trung bình ± độ lệch chuẩn.
+
 ## 3. K5: che tên quan hệ trong bridge
 
 **Câu hỏi:** P2 tăng điểm vì (A) đọc chuỗi quan hệ, hay (B) chỉ cần thấy các entity có đường nối?

@@ -1,0 +1,60 @@
+
+===== test (n=9041), seeds [57, 43, 44]
+model           overall     one-hop   multi-hop conjunction   existence    negation
+FEVER s57         92.60       95.51       80.68       97.13       97.36       91.63
+HYBRID s57        95.16       95.61       93.81       96.61       97.36       91.55
+P2 s57            95.34       97.34       93.60       96.58       97.24       90.79
+FEVER s43         91.78       95.40       79.78       95.47       97.24       91.40
+HYBRID s43        95.06       95.35       93.81       96.61       97.24       91.32
+P2 s43            94.88       95.56       94.50       95.73       95.98       91.70
+FEVER s44         92.32       95.77       80.74       96.51       97.70       90.49
+HYBRID s44        94.98       95.45       93.76       96.61       97.70       90.41
+P2 s44            94.77       96.13       93.17       96.38       96.09       90.41
+mean +- std over seeds:
+  FEVER   overall  92.24 +- 0.42 | multi-hop  80.40 +- 0.54 | negation  91.17 +- 0.60
+  HYBRID  overall  95.06 +- 0.09 | multi-hop  93.79 +- 0.03 | negation  91.10 +- 0.60
+  P2      overall  95.00 +- 0.31 | multi-hop  93.76 +- 0.68 | negation  90.97 +- 0.66
+  P2 - FEVER (same seed):   2.76 +- 0.33
+McNemar (a-only-right, b-only-right, p):
+  P2 s57      vs FEVER s57     476   228  p=5.06e-21
+  HYBRID s57  vs P2 s57        249   266  p=0.481
+  HYBRID s57  vs FEVER s57     430   199  p=1.75e-20
+  P2 s43      vs FEVER s43     514   234  p=5.45e-25
+  HYBRID s43  vs P2 s43        286   270  p=0.525
+  HYBRID s43  vs FEVER s43     487   191  p=1.04e-30
+  P2 s44      vs FEVER s44     453   232  p=2.26e-17
+  HYBRID s44  vs P2 s44        269   250  p=0.429
+  HYBRID s44  vs FEVER s44     429   189  p=2.05e-22
+  FEVER s57    vs FEVER s43      247   173  p=0.000356
+  FEVER s57    vs FEVER s44      182   157  p=0.192
+  FEVER s43    vs FEVER s44      181   230  p=0.0178
+
+===== dev (n=13266), seeds [57, 43, 44]
+model           overall     one-hop   multi-hop conjunction   existence    negation
+FEVER s57         90.06       94.46       77.36       95.95       96.77       91.29
+HYBRID s57        94.99       94.50       94.57       96.90       96.77       91.29
+P2 s57            94.92       95.68       93.90       97.34       97.53       89.10
+FEVER s43         89.61       94.07       76.77       94.95       97.85       91.44
+HYBRID s43        95.00       94.07       94.60       96.85       97.85       91.44
+P2 s43            94.36       94.78       93.02       96.50       96.99       90.19
+FEVER s44         89.47       93.88       76.03       95.83       97.53       90.30
+HYBRID s44        94.76       93.80       94.60       96.87       97.53       90.25
+P2 s44            94.30       93.88       93.39       97.01       97.42       88.94
+mean +- std over seeds:
+  FEVER   overall  89.71 +- 0.31 | multi-hop  76.72 +- 0.66 | negation  91.01 +- 0.62
+  HYBRID  overall  94.92 +- 0.14 | multi-hop  94.59 +- 0.02 | negation  90.99 +- 0.65
+  P2      overall  94.53 +- 0.34 | multi-hop  93.44 +- 0.44 | negation  89.41 +- 0.68
+  P2 - FEVER (same seed):   4.81 +- 0.05
+McNemar (a-only-right, b-only-right, p):
+  P2 s57      vs FEVER s57     958   314  p=5.01e-76
+  HYBRID s57  vs P2 s57        386   376  p=0.744
+  HYBRID s57  vs FEVER s57     960   306  p=7.1e-79
+  P2 s43      vs FEVER s43     989   358  p=1.31e-68
+  HYBRID s43  vs P2 s43        485   400  p=0.00472
+  HYBRID s43  vs FEVER s43    1013   297  p=1.14e-91
+  P2 s44      vs FEVER s44     965   324  p=3.09e-74
+  HYBRID s44  vs P2 s44        418   357  p=0.0311
+  HYBRID s44  vs FEVER s44     991   289  p=3.01e-90
+  FEVER s57    vs FEVER s43      387   326  p=0.0246
+  FEVER s57    vs FEVER s44      352   273  p=0.00179
+  FEVER s43    vs FEVER s44      358   340  p=0.52

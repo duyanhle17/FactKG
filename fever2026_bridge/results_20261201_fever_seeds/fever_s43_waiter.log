@@ -1,0 +1,6 @@
+[2026-12-01 15:53:28] waiter pid 3692711 fever_s43 input=onehop seed=43 sched_fix=0 epochs=10 gpu=0 need=8000MiB every=300s max=168h
+[2026-12-01 15:53:28] free=33670MiB ok=1/3
+[2026-12-01 15:58:28] free=33670MiB ok=2/3
+[2026-12-01 16:03:28] free=33670MiB ok=3/3
+[2026-12-01 16:03:28] launching: VARIANT=fever_s43 SEED=43 INPUT_VARIANT=onehop SCHED_FIX=0 N_EPOCHS=10 ./run_p2.sh train
+[2026-12-01 21:44:06] run_p2.sh exited with code 0

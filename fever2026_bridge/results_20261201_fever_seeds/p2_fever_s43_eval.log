@@ -1,0 +1,74 @@
+[2026-12-01 21:44:06] GPU 0 free VRAM: 33670 MiB (need >= 2048)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  77%|███████▋  | 154/199 [00:00<00:00, 1528.22it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1585.01it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: bert-base-uncased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+accuracy 91.7819% (8298/9041) in 41s
+  one-hop      95.4023%  (n=1914)
+  multi-hop    79.7759%  (n=1874)
+  conjunction  95.4708%  (n=3069)
+  existence    97.2414%  (n=870)
+  negation     91.4003%  (n=1314)
+[2026-12-01 21:45:01] done: evaltest
+[2026-12-01 21:45:01] GPU 0 free VRAM: 33670 MiB (need >= 2048)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4860.57it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: bert-base-uncased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.bias                       | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+classifier.bias                            | MISSING    | 
+classifier.weight                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+accuracy 89.6050% (11887/13266) in 60s
+  one-hop      94.0715%  (n=2547)
+  multi-hop    76.7651%  (n=3555)
+  conjunction  94.9502%  (n=4317)
+  existence    97.8495%  (n=930)
+  negation     91.4450%  (n=1917)
+group                       n     base      new   delta  +flip  -flip    NFR McNemar p
+overall                 13266   90.06%   89.61%  -0.46    326    387  2.92%    0.0246
+one-hop                  2547   94.46%   94.07%  -0.39     59     69  2.71%     0.426
+one-hop/True             1299   98.08%   95.92%  -2.16     16     44  3.39%  0.000394
+one-hop/False            1248   90.71%   92.15%  +1.44     43     25  2.00%    0.0385
+multi-hop                3555   77.36%   76.77%  -0.59    156    177  4.98%     0.273
+multi-hop/True           1819   68.06%   64.60%  -3.46     71    134  7.37%  1.29e-05
+multi-hop/False          1736   87.10%   89.52%  +2.42     85     43  2.48%  0.000259
+conjunction              4317   95.95%   94.95%  -1.00     42     85  1.97%   0.00017
+conjunction/True         1916   97.13%   93.95%  -3.18     10     71  3.71%   1.8e-12
+conjunction/False        2401   95.00%   95.75%  +0.75     32     14  0.58%    0.0114
+existence                 930   96.77%   97.85%  +1.08     14      4  0.43%    0.0309
+existence/True            483   96.89%   98.96%  +2.07     10      0  0.00%   0.00195
+existence/False           447   96.64%   96.64%  +0.00      4      4  0.89%         1
+negation                 1917   91.29%   91.44%  +0.16     55     52  2.71%     0.847
+negation/True             909   90.54%   91.31%  +0.77     34     27  2.97%     0.443
+negation/False           1008   91.96%   91.57%  -0.40     21     25  2.48%     0.659
+[2026-12-01 21:46:08] best checkpoint used: epoch=10 dev_accuracy=89.6050
+[2026-12-01 21:46:08] best epoch / dev accuracy from training log:
+2026-12-01 20:08:22,823 - train - INFO - [p2-patch] saved best checkpoint: epoch 7, dev 88.8437
+2026-12-01 21:10:46,689 - train - INFO - [p2-patch] saved best checkpoint: epoch 9, dev 89.5673
+2026-12-01 21:42:52,201 - train - INFO - [p2-patch] saved best checkpoint: epoch 10, dev 89.6050
+2026-12-01 21:42:53,160 - __main__ - INFO - Loading best model state dict from epoch 10...
+2026-12-01 21:44:03,814 - __main__ - INFO - Model "fever_bert_fever_s43": Test accuracy: 91.7819%, average_test_loss=0.2577. 
+[2026-12-01 21:46:08] done: eval

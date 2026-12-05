@@ -1,0 +1,17 @@
+BD claims: 406; with an entity missing from the FactKG KG: 20 (excluded) -> 386 scored
+  gold True : n=193, person-place directly linked 157 (81.3%), linked <=2 hops 175
+  gold False: n=193, person-place directly linked 157 (81.3%), linked <=2 hops 175
+  relations on the direct person-place edges: [('birthPlace', 164), ('deathPlace', 150), ('placeOfDeath', 50), ('placeOfBirth', 46), ('saint', 2)]
+
+subset                        n          fever  fever_fix_s57         p2_s57         p2_s43         p2_s44     p2_fix_s57 RULE (linked =
+all                         386           50.5           49.7           50.3           50.8           50.0           50.0           50.0
+gold True                   193           95.3           92.2           90.2           92.2           90.2           92.7           90.7
+gold False                  193            5.7            7.3           10.4            9.3            9.8            7.3            9.3
+False, birthPlace claim      98            6.1            8.2           12.2            9.2           11.2            8.2           11.2
+False, deathPlace claim      95            5.3            6.3            8.4            9.5            8.4            6.3            7.4
+Test split, gold False       99            3.0            7.1            8.1            9.1            9.1            5.1            7.1
+
+P2 (3 seeds) accuracy on FALSE BD claims: 9.8 +- 0.5 -> pre-set rule: H1 (relies on connectivity)
+McNemar on FALSE claims, P2 s57 vs FEVER: only P2 right 12, only FEVER right 3, p = 0.0352
+
+(person, relation) appearing both as True and False: 190

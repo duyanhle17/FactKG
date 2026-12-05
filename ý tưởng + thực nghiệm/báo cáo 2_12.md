@@ -2,10 +2,14 @@
 
 *Bản ngắn để đọc trong buổi họp. Số liệu đầy đủ, cách làm và hạn chế nằm ở [báo cáo 2_12 - chi tiết.md](báo%20cáo%202_12%20-%20chi%20tiết.md). Định hướng ban đầu ở [DINH_HUONG_Q1_20261123.md](DINH_HUONG_Q1_20261123.md).*
 
+*Cập nhật 5/12: thêm FEVER seed 43, 44 (dòng 9) và kết quả BD (dòng 10).*
+
 ## Tóm tắt
 
-1. **FactKG có lỗi trong cách tạo dữ liệu.** Với claim True, các entity có đường nối ngắn trên DBpedia. Claim False được tạo bằng cách thay một entity bằng entity nằm "ngoài 4 bước", nên gần như không có đường nối. Một luật không dùng model, "có nối ⇒ True", ghép vào FEVER đạt **95,16%** trên test. P2 trung bình 3 seed đạt **95,00 ± 0,31**, tức là không hơn.
-2. **Model train trên FactKG học theo lỗi này.** Trên 222 claim sai nhưng vẫn có đường nối, P2 chỉ đúng **39,6%**, FEVER đúng **51,8%**. Kết quả còn tạm thời, chờ người chấm nhãn.
+1. **FactKG có lỗi trong cách tạo dữ liệu.** Với claim True, các entity có đường nối ngắn trên DBpedia. Claim False được tạo bằng cách thay một entity bằng entity nằm "ngoài 4 bước", nên gần như không có đường nối. Một luật không dùng model, "có nối ⇒ True", ghép vào FEVER đạt **95,06 ± 0,09%** trên test (3 seed). P2 trung bình 3 seed đạt **95,00 ± 0,31**, tức là không hơn.
+2. **Model train trên FactKG học theo lỗi này, và đã được xác nhận trên một bộ dữ liệu do người khác dựng.**
+   - Trên 222 claim sai nhưng vẫn có đường nối do mình tự dựng (K2), P2 chỉ đúng **39,6%**, FEVER đúng **51,8%**. Kết quả này còn tạm thời, chờ người chấm nhãn.
+   - Trên bộ **BD** (CIKM 2018, claim sai tạo bằng cách đổi nơi sinh thành nơi mất), P2 chỉ đúng **9,8 ± 0,5%** claim sai (3 seed), FEVER đúng **5,7%**. Khi đầu vào có sẵn cạnh `deathPlace` mà claim nói "sinh ở", cả hai model đúng **1/157**.
 3. **Hệ quả:** P2 không thể trình bày như một phương pháp SOTA. Paper nên chuyển sang hướng *chẩn đoán lỗi của benchmark, dựng tập đánh giá mới, rồi đề xuất cách train để sửa*, và kiểm chứng trên ít nhất một dataset khác.
 
 ## 1. Các thí nghiệm đã làm
@@ -16,11 +20,13 @@
 | 2 | **P2:** thêm bridge (đường nối 2–3 bước giữa các entity), train lại | Cải thiện multi-hop | Test 95,34; multi-hop tăng 12,9 điểm | Có tăng, nhưng chưa rõ vì sao |
 | 3 | **K1:** luật một bit "các entity nối được trong ≤ 2 bước ⇒ True", không dùng model | Xem điểm của P2 có thật sự cần suy luận không | FEVER + luật đạt 95,16, ngang P2 (p = 0,48) | FactKG để lộ nhãn qua kết nối |
 | 4 | **Sửa lỗi LR, chạy 3 seed** | Loại trừ khả năng do lỗi code hoặc do may mắn với seed | P2 đạt 95,00 ± 0,31; con số 95,34 là seed tốt nhất. Sửa LR không làm điểm tăng. P2 vẫn hơn FEVER (p < 1e-12) | P2 hơn FEVER là thật, nhưng không hơn luật |
-| 4b | **Ghép luật vào cả 6 checkpoint** (FEVER: seed 57, code gốc và sửa LR; P2: seed 57/43/44 và sửa LR) | Xem luật thêm được gì cho từng model | FEVER + luật: **+2,5** điểm test (FEVER sửa LR + luật = **95,39**, cao nhất). P2 + luật: −0,2 đến +0,4, không có ý nghĩa ở seed nào | Phần P2 hơn FEVER gần như trùng với thông tin "có nối hay không" |
+| 4b | **Ghép luật vào các checkpoint** (FEVER: seed 57/43/44 và sửa LR; P2: seed 57/43/44 và sửa LR) | Xem luật thêm được gì cho từng model | FEVER + luật: **+2,5 đến +3,3** điểm test (FEVER sửa LR + luật = **95,39**, cao nhất). P2 + luật: −0,2 đến +0,4, không có ý nghĩa ở seed nào | Phần P2 hơn FEVER gần như trùng với thông tin "có nối hay không" |
 | 5 | **K5:** che tên quan hệ trong bridge | Xem P2 có đọc quan hệ không | Multi-hop dev giảm 4–8 điểm | Có đọc, nhưng chủ yếu để loại đường nối vô nghĩa |
 | 6 | **K2:** tự dựng claim sai nhưng vẫn có đường nối | Tạo đúng loại claim mà FactKG không có | 222 claim từ 104 fact (one-hop và conjunction) | Đang chờ người chấm 100 claim |
 | 7 | **K3:** cho FEVER và P2 làm bài trên tập K2 | Phép thử quyết định, ngưỡng đặt trước: P2 ≤ 60% ⇒ model dựa vào kết nối | P2 đúng 39,6, FEVER 51,8. Khi entity nối thẳng với nhau, cả hai còn khoảng 15%. Claim về ngày sinh: 0/11 | Model gần như không phân biệt quan hệ (tạm thời) |
 | 8 | **K4 (một phần):** quét 130 paper trích dẫn FactKG | Xem đã có ai công bố lỗi này chưa | Chưa thấy bài nào | Chưa đủ để khẳng định đây là phát hiện mới |
+| 9 | **FEVER thêm seed 43, 44** | Để HYBRID có trung bình ± độ lệch chuẩn như P2 | FEVER 92,24 ± 0,42 → cộng luật **95,06 ± 0,09**. P2 95,00 ± 0,31. HYBRID và P2 không khác nhau ở seed nào (p = 0,48 / 0,53 / 0,43) | Luật làm điểm gần như hết dao động theo seed; P2 không hơn luật |
+| 10 | **BD:** chạy 6 checkpoint (không train lại) trên 386 claim BD | Kiểm tra K3 bằng bộ dữ liệu do người khác dựng | Claim sai: P2 **9,8 ± 0,5%**, FEVER 5,7%, các checkpoint khác 7–10%. Claim đúng: 90–95% | **Xác nhận H1 độc lập.** Model không phân biệt "sinh ở" với "mất ở" |
 
 ## 2. Kết luận
 
@@ -32,9 +38,13 @@ Nhận xét của bạn là đúng. Trong FactKG, claim True có đường nối
   - Ghép luật vào P2 không tăng điểm (dòng 4b). Ở khoảng 350 claim mà P2 khác luật, P2 đúng khoảng một nửa và luật đúng khoảng một nửa.
   - Trên 79 claim test "có nối nhưng False", P2 đúng 67–76%, không hơn FEVER (67%) bao nhiêu.
   - Khi đường nối **trông hợp lý** mà claim vẫn sai, P2 bị lừa: trên tập K2 chỉ đúng 39,6%.
+  - Trên BD, đầu vào có sẵn cạnh `deathPlace` nối người với địa điểm, còn claim nói "sinh ở". P2 vẫn trả lời True ở 156/157 claim.
 
   Tức là P2 kiểm tra "đường nối có nghĩa không", chứ chưa kiểm tra "đường nối có khớp với quan hệ trong claim không".
 - **Hệ quả cho các paper khác:** các phương pháp tìm path trên FactKG (KG-GPT, PGR, ClaimPKG, MHGCI, DARE…) có thể cũng đang hưởng lợi từ lỗi này. Chưa ai tách phần lợi đó ra.
+- **BD xác nhận kết quả K3 một cách độc lập.** Tập này do nhóm khác dựng từ 2018, nên không thể bị nghi là "bộ test tự sinh có lỗi". Ngưỡng đặt trước (P2 ≤ 60% trên claim sai ⇒ H1) đạt với khoảng cách rất xa: 9,8%. Hạn chế:
+  - BD nhỏ (193 claim sai được chấm, do 20 claim có entity không nằm trong KG của FactKG);
+  - claim được chuyển từ triple sang câu theo mẫu ("X was born in Y."), khác văn phong FactKG. Tuy vậy, trên claim đúng các model vẫn đạt 90–95%, nên model hiểu câu mẫu.
 - **Lỗi "không phân biệt quan hệ" không hoàn toàn mới.** Bộ BD (Syed et al., CIKM 2018) được dựng chính vì *"some fact-checking approaches only check if the subject and object have a relation to each other"*. Như vậy lỗi này đã được biết ở các hệ kiểm chứng KG thế hệ trước. Cái mới của mình gồm hai điểm:
   - (a) chỉ ra chính **cách tạo FactKG** khiến model neural mắc lại lỗi này;
   - (b) đo được mức độ của lỗi bằng tập đối chứng.
@@ -57,7 +67,7 @@ Nhận xét của bạn là đúng. Trong FactKG, claim True có đường nối
 
 | Ưu tiên | Dataset | Là gì | Vì sao hợp | Lưu ý |
 |---|---|---|---|---|
-| 1 | **BD (BirthPlace/DeathPlace)**, Syed et al., CIKM 2018 | Triple DBpedia về nơi sinh và nơi mất. Claim sai được tạo sao cho subject và object **vẫn có quan hệ với nhau** (đổi nơi sinh thành nơi mất) | Đúng loại "sai nhưng có nối", và **do người khác dựng**, nên dùng để kiểm chứng K3 một cách độc lập | Nhỏ: 206 triple sai mỗi split. Phải chuyển triple thành câu theo mẫu. Dữ liệu lấy qua repo HybridFC |
+| ✅ | **BD (BirthPlace/DeathPlace)**, Syed et al., CIKM 2018 | Triple DBpedia về nơi sinh và nơi mất. Claim sai được tạo sao cho subject và object **vẫn có quan hệ với nhau** (đổi nơi sinh thành nơi mất) | Đúng loại "sai nhưng có nối", và **do người khác dựng**, nên dùng để kiểm chứng K3 một cách độc lập | **Đã chạy (dòng 10 ở mục 1).** Nhỏ: 406 triple, 386 chấm được. Chuyển triple thành câu theo mẫu. Dữ liệu lấy từ repo FAVEL |
 | 1 | **Fact-FOLX-KG**, Hao & Wu, ACL 2026 | 43.821 claim trên **DBpedia 2015**, cùng KG với FactKG. Nhãn cân bằng, 5 nhóm (có cả so sánh và đếm), chia 7 : 1,5 : 1,5. Code ở `github.com/hydragon/FOLX` | Dataset KG thứ hai. Claim sai cũng tạo bằng cách thay entity, nhưng **không có quy tắc "ngoài 4 bước"**, nên kiểm tra được lỗi kết nối có lặp lại không. DARE (Findings EMNLP 2026) đã dùng bộ này làm dataset thứ hai, nên reviewer sẽ hỏi tới | Phải chạy lại pipeline one-hop và bridge; cần đọc kỹ cách họ chọn entity thay thế |
 | 2 | **FactBench**, Gerber et al., 2015 | Triple DBpedia, 8 quan hệ, 6 cách tạo claim sai (thay domain, range…) | Thêm một nguồn claim sai độc lập | Nhỏ; phải đo xem cách tạo nào vẫn để lại đường nối |
 | 3 | YAGO3-TC (AKBC 2020), CoDEx (EMNLP 2020) | Bài toán phân loại triple, với mẫu âm do người gán nhãn hoặc mẫu âm khó | Là tiền lệ cho nhận định "mẫu âm tạo tự động quá dễ"; dùng trong phần related work | Dùng KG khác (YAGO, Wikidata), phải ánh xạ entity |
@@ -76,15 +86,17 @@ Nhận xét của bạn là đúng. Trong FactKG, claim True có đường nối
 | Luận điểm của paper | Trạng thái | Còn thiếu |
 |---|---|---|
 | L1. FactKG để lộ nhãn qua kết nối, do quy tắc "ngoài 4 bước" | Có bằng chứng (trên test, chạy một lần) | K4 đọc toàn văn; đo trên Fact-FOLX-KG |
-| L2. Model train trên FactKG gần như không phân biệt quan hệ | Tạm thời | Người chấm (H3); chấm mọi checkpoint; chạy trên BD; thêm một phương pháp LLM |
+| L2. Model train trên FactKG gần như không phân biệt quan hệ | **Có bằng chứng độc lập (BD, 6 checkpoint)**; K2 còn tạm thời | Người chấm (H3) cho K2; thêm một phương pháp LLM |
 | L3. Train thêm với claim sai có đường nối thì sửa được lỗi | Chưa làm | Phần 3: chạy 3 seed, đo trên FactKG gốc, tập đối chứng và BD |
 | ~~P2 là SOTA~~ | Bỏ, vì không qua bước "phương án đơn giản nhất" | — |
 
 **Đánh giá thẳng:** hiện tại **chưa đạt mức Q1**, vì:
-- mới có một dataset;
-- tập đối chứng chưa có người chấm;
-- trên tập đối chứng, mỗi model mới chấm một checkpoint;
-- chưa có phần sửa.
+- lỗi kết nối (L1) mới đo trên một dataset (FactKG);
+- tập đối chứng tự dựng (K2) chưa có người chấm, và mỗi model mới chấm một checkpoint trên K2;
+- chưa có phần sửa (L3);
+- chưa có baseline LLM.
+
+L2 đã có bằng chứng độc lập nhờ BD, nên đây không còn là điểm yếu lớn nhất.
 
 Khi đủ L1–L3, thêm một dataset thứ hai (BD và/hoặc Fact-FOLX-KG) và một baseline LLM, thì nhắm tới tạp chí Q1 hoặc ACL/EMNLP Findings là hợp lý. Đây là nhận định, không phải xác suất được nhận. Danh sách nơi nộp ở mục 7 của [DINH_HUONG_Q1_20261123.md](DINH_HUONG_Q1_20261123.md); cần kiểm tra lại hạng SJR trước khi chọn.
 
@@ -99,7 +111,7 @@ Khi đủ L1–L3, thêm một dataset thứ hai (BD và/hoặc Fact-FOLX-KG) v�
 | # | Việc | Để trả lời | Ngưỡng quyết định (đặt trước khi chạy) | Chi phí |
 |---|---|---|---|---|
 | 1 | Chấm 100 claim trong `K2_ANNOTATION_100.csv` | Tập K2 có dùng được không | Đồng ý ≥ 90% ⇒ dùng; thấp hơn ⇒ sửa bộ sinh | Người chấm, khoảng 45 phút |
-| 2 | BD: chuyển triple thành câu, chạy FEVER và P2 (3 seed) | Lỗi "không phân biệt quan hệ" có lặp lại trên bộ do người khác dựng không | P2 đúng ≤ 60% trên claim sai ⇒ xác nhận H1 một cách độc lập; ≥ 85% ⇒ xem lại K3 | 1–2 ngày; GPU khoảng 10 phút |
+| 2 | ~~BD: chuyển triple thành câu, chạy FEVER và P2 (3 seed)~~ | Lỗi "không phân biệt quan hệ" có lặp lại trên bộ do người khác dựng không | P2 đúng ≤ 60% trên claim sai ⇒ H1 | **Xong 2/12: P2 9,8 ± 0,5% ⇒ H1** |
 | 3 | Chấm tập K2 bằng mọi checkpoint (P2 3 seed, P2 và FEVER đã sửa LR, HYBRID) | Báo trung bình ± độ lệch chuẩn thay vì một checkpoint | — | GPU khoảng 15 phút |
 | 4 | Fact-FOLX-KG: đo luật kết nối trên dev, rồi chạy FEVER và P2 mà không train lại | Lỗi kết nối có phải chỉ riêng FactKG có không | Luật đạt ≥ 85% ⇒ lỗi lặp lại ở dataset thứ hai; khoảng 50–60% ⇒ chỉ FactKG có | CPU của GPU-03 (cần nạp KG); khoảng 1 tuần |
 | 5 | K4 đầy đủ: đọc toàn văn FEVER 2026, DARE, MHGCI, ClaimPKG, PGR; kiểm tra khoảng 30 paper Semantic Scholar còn thiếu | Chắc chắn chưa ai công bố | Có bài đã nêu ⇒ thu hẹp sang L2 và L3 | 1–2 ngày |
@@ -117,7 +129,7 @@ Việc 1–3 làm ngay trong tuần này. Việc 4–5 chạy song song. Việc 
 ## Nguồn
 
 - FactKG, mục 3.1.1 (quy tắc "ngoài 4 bước"): [arXiv 2305.06590](https://arxiv.org/abs/2305.06590)
-- BD: Syed, Röder, Ngonga Ngomo, *FactCheck: Validating RDF Triples Using Textual Evidence*, CIKM 2018, [doi:10.1145/3269206.3269308](https://doi.org/10.1145/3269206.3269308). Câu trích dẫn và mô tả dataset lấy từ HybridFC (Qudus et al., ISWC 2022), mục 5.1: [arXiv 2409.06692](https://arxiv.org/abs/2409.06692). Cách đổi nơi sinh thành nơi mất theo mô tả của cùng nhóm tác giả: [arXiv 2002.06039](https://arxiv.org/abs/2002.06039). Dữ liệu: [github.com/dice-group/HybridFC](https://github.com/dice-group/HybridFC)
+- BD: Syed, Röder, Ngonga Ngomo, *FactCheck: Validating RDF Triples Using Textual Evidence*, CIKM 2018, [doi:10.1145/3269206.3269308](https://doi.org/10.1145/3269206.3269308). Câu trích dẫn và mô tả dataset lấy từ HybridFC (Qudus et al., ISWC 2022), mục 5.1: [arXiv 2409.06692](https://arxiv.org/abs/2409.06692). Cách đổi nơi sinh thành nơi mất theo mô tả của cùng nhóm tác giả: [arXiv 2002.06039](https://arxiv.org/abs/2002.06039). Dữ liệu: xem dòng BD ở cuối mục Nguồn
 - FactBench: Gerber et al., *DeFacto: Temporal and Multilingual Deep Fact Validation*, Journal of Web Semantics 35, 2015, [doi:10.1016/j.websem.2015.08.001](https://doi.org/10.1016/j.websem.2015.08.001)
 - Fact-FOLX-KG: Hao & Wu, ACL 2026, [aclanthology.org/2026.acl-long.1230](https://aclanthology.org/2026.acl-long.1230/). Cách tạo claim sai ở mục 4.1; thống kê ở mục 4.3; cách chia dữ liệu ở mục 6
 - DARE: [Findings EMNLP 2026](https://aclanthology.org/2026.findings-emnlp.1315/)
@@ -125,5 +137,6 @@ Việc 1–3 làm ngay trong tuần này. Việc 4–5 chạy song song. Việc 
 - KGFV: [CCKS-IJCKG 2024](https://link.springer.com/chapter/10.1007/978-981-96-1809-5_15). FactNet: [arXiv 2602.03417](https://arxiv.org/abs/2602.03417)
 - GRACE: [arXiv 2611.27350](https://arxiv.org/abs/2611.27350). MHGCI: [COLING 2025](https://aclanthology.org/2025.coling-main.311/)
 - K4: `fever2026_bridge/results_20261201_k4/` (danh sách 130 paper, cách lọc, giới hạn)
-- Ba seed: `fever2026_bridge/results_20261201_s44/seeds_summary.txt`. Luật ghép vào mọi checkpoint: `rule_on_checkpoints.txt` (cùng thư mục)
-- Lưu ý: FEVER mới có seed 57 (code gốc và sửa LR). Cần train FEVER seed 43 và 44 để HYBRID có trung bình ± độ lệch chuẩn như P2
+- Ba seed P2: `fever2026_bridge/results_20261201_s44/seeds_summary.txt`. Luật ghép vào mọi checkpoint: `rule_on_checkpoints.txt` (cùng thư mục)
+- Ba seed FEVER và HYBRID: `fever2026_bridge/results_20261201_fever_seeds/fever_seeds_summary.txt`
+- BD: `fever2026_bridge/results_20261201_bd/bd_summary.txt` (script `bd_make_claims.py`, `bd_analyze.py`). Dữ liệu gốc: [github.com/ltphen/favel](https://github.com/ltphen/favel), thư mục `Datasets/BPDP`

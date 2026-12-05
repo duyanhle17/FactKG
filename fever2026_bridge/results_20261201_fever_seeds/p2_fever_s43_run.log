@@ -1,0 +1,81 @@
+[2026-12-01 16:03:28] GPU 0 free VRAM: 33670 MiB (need >= 8000)
+/home/namnx/duyanh_bridge/p2_fever_s43/runnable/train.py: patched
+[2026-12-01 16:03:28] seed 43, sched_fix 0, inputs /home/namnx/namnx/vault/cts_nambuw/runnable/data/subgraphs/subgraphs_one_hop_train.pkl
+[2026-12-01 16:03:29] training fever_s43: max 10 epochs, best dev checkpoint, patience 3 (same as baseline)
+2026-12-01 16:03:41,338 - datasets - INFO - Loading original data for split: train
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-01 16:04:00,698 - datasets - INFO - Loading original data for split: val
+2026-12-01 16:04:03,554 - datasets - INFO - Loading original data for split: test
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4830.36it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: bert-base-uncased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+classifier.bias                            | MISSING    | 
+classifier.weight                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+2026-12-01 16:04:07,440 - train - INFO - Starting training with device cuda:0.
+2026-12-01 16:45:20,501 - train - INFO - [p2-patch] saved best checkpoint: epoch 1, dev 48.4773
+2026-12-01 16:45:20,501 - train - DEBUG - Epoch [1 / 10]
+Train loss: 0.7064, Train Accuracy: 49.5548%
+Validation loss: 0.7035, Validation Accuracy: 48.4773%
+
+2026-12-01 17:13:14,700 - train - INFO - [p2-patch] saved best checkpoint: epoch 2, dev 64.9329
+2026-12-01 17:13:14,701 - train - DEBUG - Epoch [2 / 10]
+Train loss: 0.6832, Train Accuracy: 55.0824%
+Validation loss: 0.6436, Validation Accuracy: 64.9329%
+
+2026-12-01 17:41:08,688 - train - INFO - [p2-patch] saved best checkpoint: epoch 3, dev 73.7072
+2026-12-01 17:41:08,688 - train - DEBUG - Epoch [3 / 10]
+Train loss: 0.5794, Train Accuracy: 69.9990%
+Validation loss: 0.5302, Validation Accuracy: 73.7072%
+
+2026-12-01 18:13:40,492 - train - INFO - [p2-patch] saved best checkpoint: epoch 4, dev 80.9287
+2026-12-01 18:13:40,495 - train - DEBUG - Epoch [4 / 10]
+Train loss: 0.4479, Train Accuracy: 79.4493%
+Validation loss: 0.4233, Validation Accuracy: 80.9287%
+
+2026-12-01 18:46:38,980 - train - INFO - [p2-patch] saved best checkpoint: epoch 5, dev 85.6400
+2026-12-01 18:46:38,981 - train - DEBUG - Epoch [5 / 10]
+Train loss: 0.3450, Train Accuracy: 85.2235%
+Validation loss: 0.3452, Validation Accuracy: 85.6400%
+
+2026-12-01 19:21:34,581 - train - INFO - [p2-patch] saved best checkpoint: epoch 6, dev 86.6049
+2026-12-01 19:21:34,584 - train - DEBUG - Epoch [6 / 10]
+Train loss: 0.2757, Train Accuracy: 88.7561%
+Validation loss: 0.3258, Validation Accuracy: 86.6049%
+
+2026-12-01 20:08:22,823 - train - INFO - [p2-patch] saved best checkpoint: epoch 7, dev 88.8437
+2026-12-01 20:08:22,824 - train - DEBUG - Epoch [7 / 10]
+Train loss: 0.2216, Train Accuracy: 91.3543%
+Validation loss: 0.2855, Validation Accuracy: 88.8437%
+
+2026-12-01 20:36:39,310 - train - DEBUG - Epoch [8 / 10]
+Train loss: 0.1821, Train Accuracy: 92.9452%
+Validation loss: 0.3145, Validation Accuracy: 88.6477%
+
+2026-12-01 21:10:46,689 - train - INFO - [p2-patch] saved best checkpoint: epoch 9, dev 89.5673
+2026-12-01 21:10:46,693 - train - DEBUG - Epoch [9 / 10]
+Train loss: 0.1514, Train Accuracy: 94.2976%
+Validation loss: 0.3001, Validation Accuracy: 89.5673%
+
+2026-12-01 21:42:52,201 - train - INFO - [p2-patch] saved best checkpoint: epoch 10, dev 89.6050
+2026-12-01 21:42:52,203 - train - INFO - Epoch [10 / 10]
+Train loss: 0.1255, Train Accuracy: 95.3941%
+Validation loss: 0.3441, Validation Accuracy: 89.6050%
+
+2026-12-01 21:42:53,160 - __main__ - INFO - Loading best model state dict from epoch 10...
+2026-12-01 21:42:53,166 - __main__ - INFO - Done loading state dict. 
+2026-12-01 21:44:03,814 - __main__ - INFO - Model "fever_bert_fever_s43": Test accuracy: 91.7819%, average_test_loss=0.2577. 
+2026-12-01 21:44:03,814 - __main__ - INFO - test_results={'existence': {'accuracy': 0.9745958429561201, 'precision': 0.9631901840490797, 'recall': 0.9858712715855573, 'f1': 0.9743987587276959}, 'substitution': {'accuracy': 0.9384116693679092, 'precision': 0.37579617834394907, 'recall': 0.7866666666666666, 'f1': 0.5086206896551724}, 'multi hop': {'accuracy': 0.7964302942595273, 'precision': 0.8786885245901639, 'recall': 0.7210762331838565, 'f1': 0.7921182266009852}, 'multi claim': {'accuracy': 0.9480716671727908, 'precision': 0.9472527472527472, 'recall': 0.9288793103448276, 'f1': 0.9379760609357998}, 'negation': {'accuracy': 0.9140030441400304, 'precision': 0.9224137931034483, 'recall': 0.8872305140961857, 'f1': 0.904480135249366}, 'single hop': {'accuracy': 0.9539322617680827, 'precision': 0.9529051987767584, 'recall': 0.9491318915625951, 'f1': 0.951014802380589}, 'overall': {'accuracy': 0.917818825351178, 'loss': 0.2577440766936346, 'precision': 0.9366786140979689, 'recall': 0.8913142337426103, 'f1': 0.9134335313992776}}
+[2026-12-01 21:44:06] NOTE: run_stuff.py also prints a test score. Do not use it to choose between variants (dev only).
+[2026-12-01 21:44:06] done: train

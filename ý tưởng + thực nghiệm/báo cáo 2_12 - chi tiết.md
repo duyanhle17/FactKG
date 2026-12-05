@@ -1,6 +1,6 @@
 # Tập đối chứng: khi entity vẫn có đường nối, cả P2 lẫn FEVER đều nhận câu sai là đúng
 
-**Báo cáo 2/12/2026, bản chi tiết** (các việc làm từ 25/11 đến 1/12). Bản ngắn để đọc trong buổi họp: [báo cáo 2_12.md](báo%20cáo%202_12.md). Báo cáo trước: [báo cáo 25_11.md](báo%20cáo%2025_11.md).
+**Báo cáo 2/12/2026, bản chi tiết** (các việc làm từ 25/11 đến 1/12; cập nhật 5/12 với FEVER seed 43, 44 ở mục 2c và BD ở mục 5b). Bản ngắn để đọc trong buổi họp: [báo cáo 2_12.md](báo%20cáo%202_12.md). Báo cáo trước: [báo cáo 25_11.md](báo%20cáo%2025_11.md).
 
 Tuần này chạy bốn việc:
 
@@ -59,6 +59,8 @@ Mỗi bước trả lời một câu hỏi. Kết quả của bước trước s
 | 3 | K5: che tên quan hệ trong bridge | Multi-hop dev giảm 4–8 điểm, nên P2 **có** dùng tên quan hệ, chủ yếu để bác bỏ đường nối vô nghĩa | Xong (chỉ dùng dev) |
 | 4 | K2: tập đối chứng 222 claim (sai nhưng có đường nối) | Nguồn multi-hop không dùng được. Đổi sang nguồn one-hop và conjunction, đạt 222 claim sau khi lọc | Chờ người chấm 100 claim |
 | 5 | K3: FEVER và P2 trên tập đối chứng | **P2 39,6%** [31,4; 48,0], **FEVER 51,8%** [43,4; 60,1]. Khi entity nối thẳng: P2 17,6%, FEVER 13,7% | **Tạm thời** |
+| 6 | FEVER seed 43, 44 (cập nhật 5/12) | FEVER 92,24 ± 0,42; HYBRID (FEVER + luật) **95,06 ± 0,09**; P2 95,00 ± 0,31 | Xong (mục 2c) |
+| 7 | BD: bộ dữ liệu ngoài (cập nhật 5/12) | Claim sai: P2 **9,8 ± 0,5%** (3 seed), FEVER 5,7%. Theo ngưỡng đặt trước: **H1** | Xong (mục 5b) |
 
 (Khoảng trong ngoặc vuông là khoảng tin cậy 95%, bootstrap theo fact.)
 
@@ -144,7 +146,29 @@ Trên dev, xu hướng giống hệt: FEVER + luật tăng khoảng 5 điểm, P
 2. P2 không đơn thuần là luật: nó khác luật ở khoảng 350 claim. Nhưng ở những claim đó, P2 và luật đúng ngang nhau. Trên loại claim "có nối nhưng False", P2 không hơn FEVER bao nhiêu.
 3. Kết hợp với K5 (mục 3): P2 **có** đọc tên quan hệ, nhưng để bác bỏ đường nối vô nghĩa, không phải để kiểm tra đường nối có khớp với quan hệ trong claim không.
 4. FEVER sửa LR + luật đạt 95,39, cao hơn mọi seed của P2 mà không cần bridge.
-5. FEVER mới có seed 57. Cần train FEVER seed 43 và 44 để HYBRID có trung bình ± độ lệch chuẩn.
+5. ~~FEVER mới có seed 57~~. Đã train thêm seed 43 và 44 (mục 2c).
+
+### 2c. FEVER seed 43, 44 và HYBRID ba seed (cập nhật 5/12)
+
+FEVER train lại với cấu hình y hệt lần tái lập (code gốc, FP32, batch 4, LR 5e-6, 10 epoch, đầu vào one-hop), chỉ đổi seed. Cả hai seed có epoch tốt nhất là 10. Script [`fever_seeds_analyze.py`](../fever2026_bridge/results_20261201_fever_seeds/fever_seeds_analyze.py), kết quả ở `fever_seeds_summary.txt`.
+
+**Test:**
+
+| Seed | FEVER | HYBRID (FEVER + luật) | P2 | P2 − FEVER | HYBRID vs P2 (p) |
+|---|---:|---:|---:|---:|---:|
+| 57 | 92,60 | 95,16 | 95,34 | +2,74 | 0,48 |
+| 43 | 91,78 | 95,06 | 94,88 | +3,10 | 0,53 |
+| 44 | 92,32 | 94,98 | 94,77 | +2,45 | 0,43 |
+| **Trung bình ± độ lệch chuẩn** | **92,24 ± 0,42** | **95,06 ± 0,09** | **95,00 ± 0,31** | +2,76 ± 0,33 | |
+
+Theo nhóm (trung bình 3 seed, test): multi-hop FEVER 80,40 → HYBRID **93,79 ± 0,03**, P2 93,76 ± 0,68. Negation: 91,17 / 91,10 / 90,97.
+
+**Dev:** FEVER 89,71 ± 0,31; HYBRID **94,92 ± 0,14**; P2 94,53 ± 0,34. Trên dev, HYBRID hơn P2 có ý nghĩa ở seed 43 (p = 0,005) và seed 44 (p = 0,03).
+
+**Rút ra:**
+1. FEVER cũng dao động theo seed (seed 57 khác seed 43, p = 0,0004), nên việc so P2 với HYBRID bằng một seed trước đây là chưa đủ. Giờ cả hai đều có 3 seed.
+2. **Luật làm điểm gần như hết dao động theo seed** (độ lệch chuẩn 0,09 so với 0,42 của FEVER và 0,31 của P2), vì nó thay model ở hơn một nửa số claim test (5.483/9.041) bằng một quyết định cố định.
+3. Kết luận cũ vẫn đứng và giờ chắc hơn: **P2 không hơn HYBRID** ở seed nào trên test; trên dev HYBRID còn nhỉnh hơn.
 
 ## 3. K5: che tên quan hệ trong bridge
 
@@ -291,12 +315,66 @@ Luật kết nối thấy đường nối ở cả 222/222 claim, đúng như th
 - **Dev đã được dùng để chọn epoch** cho P2. P2 không học trên dev, nhưng vẫn cần nêu rõ.
 - **Mới chấm một checkpoint P2** (seed 57). Cần chấm thêm seed 43, P2 sửa và FEVER sửa. Việc này chỉ là suy luận, khoảng 10 phút.
 
+## 5b. BD: kiểm chứng bằng bộ dữ liệu do người khác dựng (cập nhật 5/12)
+
+### Mục đích
+
+Tập K2 do mình tự sinh nên có thể bị nghi "bộ test có lỗi". BD (BirthPlace/DeathPlace, Syed et al., CIKM 2018) được nhóm khác dựng từ 2018, chính để bắt những hệ thống *"only check if the subject and object have a relation to each other"*. Claim sai trong BD được tạo bằng cách **đổi nơi sinh thành nơi mất** (và ngược lại), nên người và địa điểm **luôn có quan hệ** trong KG. Đây đúng là loại "sai nhưng có nối".
+
+### Cách chạy
+
+- Dữ liệu: 406 triple DBpedia (Train 200, Test 206; cân bằng True/False), lấy từ repo FAVEL (`Datasets/BPDP`).
+- Chuyển triple thành câu theo mẫu: "X was born in Y." / "X died in Y." ([`bd_make_claims.py`](../fever2026_bridge/bd_make_claims.py)).
+- Tạo đầu vào one-hop và bridge **y như K3** (`k2_make_inputs.py`, `build_injected.py`), trên KG DBpedia 2015 của FactKG.
+- Chấm **6 checkpoint**, không train lại: FEVER seed 57 (code gốc và sửa LR), P2 seed 57/43/44 (code gốc) và P2 sửa LR. Chạy trên GPU-03 ngày 2/12 ([`bd_run.sh`](../fever2026_bridge/results_20261201_bd/bd_run.sh)).
+- 20 claim có entity không có trong KG của FactKG bị loại, còn **386 claim** (193 True, 193 False).
+- **Ngưỡng đặt trước** (giống K3): P2 trung bình 3 seed trên claim sai ≤ 60% ⇒ H1; ≥ 85% ⇒ H2.
+
+### Kết quả
+
+Script [`bd_analyze.py`](../fever2026_bridge/results_20261201_bd/bd_analyze.py), kết quả ở `bd_summary.txt`.
+
+| Tập con | n | FEVER | FEVER sửa | P2 s57 | P2 s43 | P2 s44 | P2 sửa | Luật "có nối ⇒ True" |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Tất cả | 386 | 50,5 | 49,7 | 50,3 | 50,8 | 50,0 | 50,0 | 50,0 |
+| Claim đúng | 193 | 95,3 | 92,2 | 90,2 | 92,2 | 90,2 | 92,7 | 90,7 |
+| **Claim sai** | 193 | **5,7** | 7,3 | 10,4 | 9,3 | 9,8 | 7,3 | 9,3 |
+| Claim sai, "born in" | 98 | 6,1 | 8,2 | 12,2 | 9,2 | 11,2 | 8,2 | 11,2 |
+| Claim sai, "died in" | 95 | 5,3 | 6,3 | 8,4 | 9,5 | 8,4 | 6,3 | 7,4 |
+
+- **P2 (3 seed) trên claim sai: 9,8 ± 0,5% ⇒ theo ngưỡng đặt trước: H1**, cách ngưỡng 60% rất xa.
+- Mọi checkpoint đều ở mức 5–10% trên claim sai, tức là gần như **luôn trả lời True**. Điểm tổng 50% đúng bằng luật "có nối ⇒ True".
+- P2 s57 hơn FEVER một chút trên claim sai (chỉ P2 đúng 12, chỉ FEVER đúng 3, p = 0,035), nhưng cả hai đều gần 0.
+
+**Khi người và địa điểm nối thẳng** (157/193 claim sai), cạnh nối chính là quan hệ ngược với claim:
+
+| Claim | Cạnh có trong đầu vào | n | FEVER đúng | P2 s57 đúng |
+|---|---|---:|---:|---:|
+| Sai, "X was born in Y" | `X —deathPlace→ Y` (và/hoặc `placeOfDeath`) | 75 | **0** | **0** |
+| Sai, "X died in Y" | `X —birthPlace→ Y` (và/hoặc `placeOfBirth`) | 82 | **1** | **1** |
+| Đúng, "X was born in Y" | `X —birthPlace→ Y` | 82 | 81 | 81 |
+| Đúng, "X died in Y" | `X —deathPlace→ Y` | 75 | 75 | 75 |
+
+Nghĩa là: đầu vào ghi rõ tên quan hệ, `deathPlace`, nhưng claim nói "sinh ở", và model vẫn trả lời True. Model không so tên quan hệ trên cạnh với quan hệ trong claim. Trong 190 trường hợp, cùng một người xuất hiện ở cả claim đúng lẫn claim sai về cùng quan hệ (ví dụ "sinh ở A" đúng và "sinh ở B" sai), và model gần như luôn nhận cả hai.
+
+### Diễn giải
+
+1. **BD xác nhận K3 một cách độc lập**, trên một bộ do nhóm khác dựng, và kết quả còn mạnh hơn K3 (10% so với 40%). Lý do có thể là trong BD đường nối luôn là **cạnh trực tiếp**; K3 cũng cho thấy khi nối thẳng, model chỉ đúng khoảng 15%.
+2. Kết quả đúng như mục 1.2 của báo cáo 25/11 dự đoán: FactKG gần như không có claim sai nào có đường nối, nên model không bao giờ phải học cách so quan hệ.
+3. Bridge không giúp gì ở đây: P2 (9,8%) chỉ hơn FEVER (5,7%) rất ít.
+
+### Hạn chế
+
+- **Nhỏ:** 193 claim sai, chỉ hai quan hệ (nơi sinh, nơi mất).
+- **Câu theo mẫu**, khác văn phong FactKG. Tuy vậy trên claim đúng các model đạt 90–95%, nên model vẫn hiểu câu mẫu.
+- **Tên quan hệ quá gần nhau** (birthPlace / deathPlace): có thể lập luận là đây là trường hợp khó nhất. Vì vậy vẫn cần dataset có nhiều loại quan hệ hơn (Fact-FOLX-KG, FactBench) và tập K2 đã chấm nhãn.
+
 ## 6. Ý nghĩa cho paper
 
 Kết quả này đi đúng theo hướng đề xuất ở báo cáo 25/11, mục 4: *"FactKG đang đo kết nối, chưa đo kiểm chứng"*. Có ba ý chính:
 
 1. **Chẩn đoán** (K1, mục 1 báo cáo 25/11): một luật một bit "có đường nối" đạt điểm ngang P2.
-2. **Tập đối chứng** (K2–K3): khi claim sai nhưng vẫn có đường nối, hai baseline mạnh (FEVER 92,6% và P2 95,3% trên test gốc) chỉ còn 52% và 40%. Riêng loại nối thẳng, cả hai còn khoảng 15%.
+2. **Tập đối chứng** (K2–K3): khi claim sai nhưng vẫn có đường nối, hai baseline mạnh (FEVER 92,6% và P2 95,3% trên test gốc) chỉ còn 52% và 40%. Riêng loại nối thẳng, cả hai còn khoảng 15%. **Trên BD (bộ của nhóm khác), claim sai chỉ còn 6–10%** (mục 5b).
 3. **Bridge là con dao hai lưỡi** (K3, K5): bridge giúp multi-hop +12 điểm trên FactKG, nhưng làm model dễ nhận đường nối hợp lý mà sai.
 
 Bước tiếp theo của paper là **phần 3 (sửa)**: train với "path giả", tức thêm vào tập train các claim False có đường nối, rồi đo lại trên cả FactKG gốc lẫn tập đối chứng.
@@ -307,6 +385,9 @@ Bước tiếp theo của paper là **phần 3 (sửa)**: train với "path gi�
 |---|---|---|
 | 1 | **Chấm 100 claim** của `K2_ANNOTATION_100.csv`. Nên có thêm một người chấm độc lập | Người, khoảng 45 phút mỗi người |
 | 2 | Chấm tập đối chứng bằng P2 seed 43, P2 sửa, FEVER sửa và HYBRID | GPU khoảng 2 GB, khoảng 10 phút |
+| 2b | ~~BD với 6 checkpoint~~ | Xong 2/12: P2 9,8 ± 0,5% trên claim sai (mục 5b) |
+| 2c | ~~FEVER seed 43, 44~~ | Xong 2/12: HYBRID 95,06 ± 0,09 (mục 2c) |
+| 2d | Fact-FOLX-KG: đo luật kết nối, rồi chạy FEVER và P2 không train lại | CPU của GPU-03, cần tải dữ liệu |
 | 3 | K4: quét các paper trích dẫn FactKG để chắc chưa ai công bố phát hiện này | CPU / web |
 | 4 | Mở rộng tập đối chứng: thêm phần multi-hop đáng tin (số và ngày cụ thể, quan hệ kiểu "người kế nhiệm"), sửa các claim đọc kỳ | CPU |
 | 5 | ~~Seed 44 của P2~~ | Xong 1/12: 94,77; ba seed 95,00 ± 0,31 (mục 2) |
@@ -320,6 +401,7 @@ Bước tiếp theo của paper là **phần 3 (sửa)**: train với "path gi�
 
 ## Kết luận
 
-1. Sửa lỗi scheduler không thay đổi kết luận: P2 vẫn hơn FEVER trên FactKG, nhưng không vượt HYBRID. Ba seed cho P2 **95,00 ± 0,31**, còn HYBRID không cần train đạt 95,16.
+1. Sửa lỗi scheduler không thay đổi kết luận: P2 vẫn hơn FEVER trên FactKG, nhưng không vượt HYBRID. Ba seed cho P2 **95,00 ± 0,31**, còn HYBRID không cần train đạt **95,06 ± 0,09** (3 seed FEVER).
 2. P2 có dùng tên quan hệ (K5), nhưng chủ yếu để bác bỏ đường nối vô nghĩa.
 3. Trên tập đối chứng (sai nhưng có đường nối), P2 chỉ đúng 39,6% và FEVER 51,8%. Khi entity nối thẳng, cả hai còn khoảng 15%. Theo ngưỡng đặt trước, đây là bằng chứng cho H1. Kết quả còn tạm thời cho tới khi người chấm xác nhận nhãn.
+4. **BD (bộ dữ liệu ngoài) xác nhận H1 độc lập:** trên claim sai, P2 đúng 9,8 ± 0,5% (3 seed), FEVER 5,7%. Đầu vào ghi rõ cạnh `deathPlace` mà claim nói "sinh ở", model vẫn trả lời True ở 156/157 claim.

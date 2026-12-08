@@ -11,6 +11,9 @@ FOLX claims: 12277; with an entity missing from the FactKG KG: 208
   FOLX Counting_Comparison with pairs   2501/  2501 | linked<=2: True  26.4%  False  24.4% | rule acc  50.9
   FOLX Entity_Comparison with pairs   1605/  1605 | linked<=2: True  96.7%  False  99.7% | rule acc  49.2
   FOLX 'substitution' tag with pairs    968/   968 | linked<=2: True  71.9%  False   8.3% | rule acc  84.5
+  Quant_Free 'and'       with pairs    874/   874 | linked<=2: True  89.7%  False  10.3% | rule acc  89.7
+  Quant_Free 'or'        with pairs    440/   440 | linked<=2: True  19.6%  False  10.4% | rule acc  58.0
+  Quant_Free 'negative'  with pairs     56/    56 | linked<=2: True  17.9%  False  85.7% | rule acc  16.1
 
 == 2. FactKG checkpoints on FOLX (dev + test, no retraining); accuracy %
 subset                                           n         fever fever_fix_s57        p2_s57        p2_s43        p2_s44    p2_fix_s57

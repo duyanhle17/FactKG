@@ -69,6 +69,14 @@ def main():
         rule_stats(f"FOLX {cat}", [(gold[m["claim"]], feat[m["claim"]]) for m in ok])
     sub = [m for m in meta if "substitution" in m["tags"] and m["claim"] not in miss]
     rule_stats("FOLX 'substitution' tag", [(gold[m["claim"]], feat[m["claim"]]) for m in sub])
+    # exploratory (added 8/12, after the results): Quant_Free split by connective. The "and" claims are built like
+    # FactKG (WebNLG + entity replacement for REFUTED, FOLX paper 4.1.1); "or" claims need only one true disjunct.
+    for form in ("and", "or", "negative"):
+        qf = [m for m in meta if m["category"] == "Quant_Free" and m["claim"] not in miss]
+        def form_of(m):
+            t = claims[m["claim"]]["types"]
+            return "or" if "or" in t else "negative" if "negative" in t else "and"
+        rule_stats(f"Quant_Free '{form}'", [(gold[m["claim"]], feat[m["claim"]]) for m in qf if form_of(m) == form])
 
     # 2. FactKG-trained checkpoints
     P = {}

@@ -1,6 +1,6 @@
 # Báo cáo 2/12/2026: FactKG đang đo "có đường nối", chưa đo "kiểm chứng"
 
-*Bản ngắn để đọc trong buổi họp. Số liệu đầy đủ, cách làm và hạn chế nằm ở [báo cáo 2_12 - chi tiết.md](báo%20cáo%202_12%20-%20chi%20tiết.md). Định hướng ban đầu ở [DINH_HUONG_Q1_20261123.md](DINH_HUONG_Q1_20261123.md).*
+*Bản ngắn để đọc trong buổi họp. Số liệu đầy đủ, cách làm và hạn chế nằm ở [báo cáo 2_12 - chi tiết.md](báo%20cáo%202_12%20-%20chi%20tiết.md). Định hướng và khung paper (bản gộp 9/12) ở [DINH_HUONG_VA_KHUNG_PAPER.md](DINH_HUONG_VA_KHUNG_PAPER.md).*
 
 *Cập nhật 5/12: thêm FEVER seed 43, 44 (dòng 9) và kết quả BD (dòng 10). Cập nhật 8/12: thêm Fact-FOLX-KG (dòng 11).*
 
@@ -105,7 +105,7 @@ Nhận xét của bạn là đúng. Trong FactKG, claim True có đường nối
 
 L2 đã có bằng chứng độc lập nhờ BD, nên đây không còn là điểm yếu lớn nhất.
 
-Khi đủ L1–L3, thêm một dataset thứ hai (BD và/hoặc Fact-FOLX-KG) và một baseline LLM, thì nhắm tới tạp chí Q1 hoặc ACL/EMNLP Findings là hợp lý. Đây là nhận định, không phải xác suất được nhận. Danh sách nơi nộp ở mục 7 của [DINH_HUONG_Q1_20261123.md](DINH_HUONG_Q1_20261123.md); cần kiểm tra lại hạng SJR trước khi chọn.
+Khi đủ L1–L3, thêm một dataset thứ hai (BD và/hoặc Fact-FOLX-KG) và một baseline LLM, thì nhắm tới tạp chí Q1 hoặc ACL/EMNLP Findings là hợp lý. Đây là nhận định, không phải xác suất được nhận. Danh sách nơi nộp ở mục 7 của [DINH_HUONG_VA_KHUNG_PAPER.md](DINH_HUONG_VA_KHUNG_PAPER.md); cần kiểm tra lại hạng SJR trước khi chọn.
 
 **Rủi ro lớn nhất và cách xử lý:**
 1. Người chấm đồng ý dưới 90% ⇒ sửa bộ sinh; trong lúc đó dựa vào BD.

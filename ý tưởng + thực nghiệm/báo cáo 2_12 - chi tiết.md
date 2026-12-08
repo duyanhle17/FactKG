@@ -1,6 +1,6 @@
 # Tập đối chứng: khi entity vẫn có đường nối, cả P2 lẫn FEVER đều nhận câu sai là đúng
 
-**Báo cáo 2/12/2026, bản chi tiết** (các việc làm từ 25/11 đến 1/12; cập nhật 5/12 với FEVER seed 43, 44 ở mục 2c và BD ở mục 5b). Bản ngắn để đọc trong buổi họp: [báo cáo 2_12.md](báo%20cáo%202_12.md). Báo cáo trước: [báo cáo 25_11.md](báo%20cáo%2025_11.md).
+**Báo cáo 2/12/2026, bản chi tiết** (các việc làm từ 25/11 đến 1/12; cập nhật 5/12 với FEVER seed 43, 44 ở mục 2c và BD ở mục 5b; cập nhật 8/12 với Fact-FOLX-KG ở mục 5c). Bản ngắn để đọc trong buổi họp: [báo cáo 2_12.md](báo%20cáo%202_12.md). Báo cáo trước: [báo cáo 25_11.md](báo%20cáo%2025_11.md).
 
 Tuần này chạy bốn việc:
 
@@ -61,6 +61,7 @@ Mỗi bước trả lời một câu hỏi. Kết quả của bước trước s
 | 5 | K3: FEVER và P2 trên tập đối chứng | **P2 39,6%** [31,4; 48,0], **FEVER 51,8%** [43,4; 60,1]. Khi entity nối thẳng: P2 17,6%, FEVER 13,7% | **Tạm thời** |
 | 6 | FEVER seed 43, 44 (cập nhật 5/12) | FEVER 92,24 ± 0,42; HYBRID (FEVER + luật) **95,06 ± 0,09**; P2 95,00 ± 0,31 | Xong (mục 2c) |
 | 7 | BD: bộ dữ liệu ngoài (cập nhật 5/12) | Claim sai: P2 **9,8 ± 0,5%** (3 seed), FEVER 5,7%. Theo ngưỡng đặt trước: **H1** | Xong (mục 5b) |
+| 8 | Fact-FOLX-KG: dataset KG thứ hai (cập nhật 8/12) | Luật kết nối chỉ đạt **56,1%** (FactKG 86,0%) ⇒ theo ngưỡng đặt trước, lỗi riêng của FactKG; phần claim tạo bằng thay entity: 84,5%. Model FactKG vẫn bám kết nối: claim sai có nối ở FOL_Quant, P2 chỉ đúng 27–34% | Xong (mục 5c) |
 
 (Khoảng trong ngoặc vuông là khoảng tin cậy 95%, bootstrap theo fact.)
 
@@ -369,6 +370,79 @@ Nghĩa là: đầu vào ghi rõ tên quan hệ, `deathPlace`, nhưng claim nói 
 - **Câu theo mẫu**, khác văn phong FactKG. Tuy vậy trên claim đúng các model đạt 90–95%, nên model vẫn hiểu câu mẫu.
 - **Tên quan hệ quá gần nhau** (birthPlace / deathPlace): có thể lập luận là đây là trường hợp khó nhất. Vì vậy vẫn cần dataset có nhiều loại quan hệ hơn (Fact-FOLX-KG, FactBench) và tập K2 đã chấm nhãn.
 
+## 5c. Fact-FOLX-KG: dataset KG thứ hai (cập nhật 8/12)
+
+### Mục đích
+
+Hai câu hỏi:
+1. **Lỗi kết nối có lặp lại ở dataset khác không?** Fact-FOLX-KG (Hao & Wu, ACL 2026) dùng cùng KG DBpedia 2015 với FactKG nhưng không có quy tắc "ngoài 4 bước". Nếu luật "có nối ⇒ True" vẫn đạt điểm cao, lỗi là chung; nếu không, lỗi gắn với cách FactKG tạo dữ liệu.
+2. **Model train trên FactKG có bám kết nối trên dữ liệu mới không?**
+
+**Ngưỡng đặt trước** (viết trong [`folx_analyze.py`](../fever2026_bridge/results_20261205_folx/folx_analyze.py) ngày 5/12, trước khi có bridge hay dự đoán nào): trên claim FOLX test có ≥ 2 entity, luật đạt ≥ 85% ⇒ lỗi lặp lại; ≤ 65% ⇒ lỗi riêng của FactKG; ở giữa ⇒ một phần. Với model thì chỉ báo cáo, không đặt ngưỡng, vì FOLX có claim đếm và so sánh mà model chưa từng gặp.
+
+### Cách chạy
+
+- Dữ liệu: `dataset/dev.json` và `test.json` của [github.com/hydragon/FOLX](https://github.com/hydragon/FOLX). Mỗi claim đã có sẵn danh sách entity DBpedia, nhãn và nhóm (Quant_Free, FOL_Quant, Counting_Quant, Counting_Comparison, Entity_Comparison).
+- Chuyển sang định dạng FactKG bằng [`folx_make_claims.py`](../fever2026_bridge/folx_make_claims.py): 12.279 claim, bỏ 2 claim trùng chữ, còn **12.277**. 208 claim có entity không nằm trong KG nên bị loại, còn **12.069**.
+- Tạo đầu vào one-hop và bridge, rồi chấm 6 checkpoint y như BD, không train lại. Chạy trên GPU-03 ngày 6/12.
+
+### Kết quả 1: luật kết nối
+
+Chỉ tính claim có ≥ 2 entity (luật cần ít nhất một cặp entity).
+
+| Tập | Số claim có cặp | Có nối ≤ 2 bước: claim True | Có nối ≤ 2 bước: claim False | **Luật đúng** |
+|---|---:|---:|---:|---:|
+| FactKG test (đối chiếu) | 7.742 / 9.041 | 88,0% | 15,8% | **86,0** |
+| FOLX test | 4.015 / 6.066 | 67,0% | 55,5% | **56,1** |
+| FOLX dev | 3.965 / 6.003 | 66,4% | 54,7% | 56,1 |
+| FOLX Quant_Free | 1.370 | 66,1% | 13,4% | 76,5 |
+| FOLX FOL_Quant | 1.972 | 83,0% | 77,8% | 56,0 |
+| FOLX Counting_Quant | 532 | 100% | 100% | 49,4 |
+| FOLX Counting_Comparison | 2.501 | 26,4% | 24,4% | 50,9 |
+| FOLX Entity_Comparison | 1.605 | 96,7% | 99,7% | 49,2 |
+| FOLX, claim có nhãn `substitution` | 968 | 71,9% | **8,3%** | **84,5** |
+
+- **Theo ngưỡng đặt trước: lỗi riêng của FactKG** (56,1% ≤ 65%). Ở FOLX, claim True và False có nối với tỷ lệ gần nhau (67% và 56%), nên kết nối gần như không lộ nhãn.
+- **Phân tích thêm, chưa đặt ngưỡng trước:** ở 968 claim FOLX tạo bằng **thay entity** (nhãn `substitution`), claim False chỉ có nối 8,3%, và luật đạt 84,5%, sát mức của FactKG. Quant_Free (claim đơn giản, phần lớn sai do thay entity) cũng đạt 76,5%. Ở các nhóm claim sai do số đếm hay so sánh, luật chỉ khoảng 50%.
+- Như vậy, nguyên nhân rất có thể không phải "FactKG" nói chung mà là **cách tạo claim sai bằng cách thay entity**: entity thay vào thường không liên quan gì tới phần còn lại của claim. Đây là giả thuyết mới, cần kiểm tra lại với ngưỡng đặt trước.
+
+### Kết quả 2: các checkpoint FactKG trên FOLX
+
+Accuracy (%), dev + test, không train lại. "Có nối" = mọi cặp entity nối trong ≤ 2 bước.
+
+| Tập con | n | FEVER | FEVER sửa | P2 s57 | P2 s43 | P2 s44 | P2 sửa |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Toàn bộ | 12.069 | 53,9 | 55,2 | 54,7 | 54,3 | 55,0 | 54,5 |
+| Quant_Free | 1.370 | 74,5 | 72,1 | 78,5 | 76,9 | 78,4 | 75,9 |
+| — True, có nối | 446 | 93,7 | 93,7 | 94,6 | 95,5 | 95,5 | 94,6 |
+| — True, không nối | 229 | 29,3 | 37,1 | 21,0 | 30,6 | 27,9 | 34,5 |
+| — False, không nối | 602 | 78,9 | 70,9 | 91,5 | 84,4 | 88,0 | 80,4 |
+| — False, có nối | 93 | 65,6 | 62,4 | 59,1 | 53,8 | 58,1 | 59,1 |
+| FOL_Quant, False, có nối | 681 | 45,8 | 48,2 | **33,8** | **26,9** | **31,0** | 33,0 |
+| FOL_Quant, True, có nối | 910 | 60,4 | 54,8 | 70,9 | 75,4 | 77,0 | 75,4 |
+
+**Model bám theo kết nối hay theo nhãn?** Trên claim có ≥ 2 entity của FOL_Quant:
+
+| Model | Trùng đáp án với luật | Trùng với nhãn đúng | Cùng nhãn False: tỷ lệ trả lời True khi có nối trừ khi không nối |
+|---|---:|---:|---:|
+| FEVER | 58,0 | 54,2 | +17,1 |
+| FEVER sửa LR | 53,3 | 52,9 | +10,6 |
+| P2 s57 / s43 / s44 | 68,0 / 70,7 / 71,9 | 56,7 / 56,3 / 57,8 | +43,5 / +41,7 / +43,2 |
+| P2 sửa LR | 69,5 | 58,7 | +41,2 |
+
+### Diễn giải
+
+1. **Điểm tổng khoảng 54–55% là bình thường**, vì FOLX có lượng từ, phép đếm và phép so sánh mà model chưa từng gặp. Điểm này không nói lên điều gì về H1.
+2. **Model mang thói quen "có nối ⇒ True" sang dữ liệu mới.** Với cùng nhãn, việc có nối hay không làm thay đổi đáp án rất mạnh. Ở Quant_Free, claim True có nối được 94–96%, không nối chỉ 21–37%. Ở FOL_Quant, P2 trùng với luật nhiều hơn trùng với nhãn đúng, và khi nhãn là False, P2 trả lời True nhiều hơn khoảng 42 điểm nếu các entity có nối.
+3. **P2 bám kết nối mạnh hơn FEVER** (+42 so với +11 đến +17), khớp với mục 2b: thứ P2 học thêm từ bridge chủ yếu là "có nối hay không".
+4. Đây là **bằng chứng thứ ba cho H1** (sau K3 và BD), lần này trên dữ liệu không do mình tạo và có nhiều loại quan hệ hơn BD.
+
+### Hạn chế
+
+- **Khác miền:** model chưa từng gặp claim lượng từ và claim đếm, nên chỉ nên đọc xu hướng theo kết nối, không đọc điểm tuyệt đối.
+- **Có 229 claim Quant_Free đúng mà không nối trong ≤ 2 bước.** Có thể do FOLX tạo claim từ WebNLG, không phải trực tiếp từ KG, nên một số quan hệ không có trong bản KG của FactKG. Chưa kiểm tra từng trường hợp.
+- **Kết quả về `substitution` là phân tích thêm.** Nhãn `substitution` do FOLX gán, và mình chưa đọc kỹ họ gán nhãn này theo tiêu chí nào.
+
 ## 6. Ý nghĩa cho paper
 
 Kết quả này đi đúng theo hướng đề xuất ở báo cáo 25/11, mục 4: *"FactKG đang đo kết nối, chưa đo kiểm chứng"*. Có ba ý chính:
@@ -387,7 +461,8 @@ Bước tiếp theo của paper là **phần 3 (sửa)**: train với "path gi�
 | 2 | Chấm tập đối chứng bằng P2 seed 43, P2 sửa, FEVER sửa và HYBRID | GPU khoảng 2 GB, khoảng 10 phút |
 | 2b | ~~BD với 6 checkpoint~~ | Xong 2/12: P2 9,8 ± 0,5% trên claim sai (mục 5b) |
 | 2c | ~~FEVER seed 43, 44~~ | Xong 2/12: HYBRID 95,06 ± 0,09 (mục 2c) |
-| 2d | Fact-FOLX-KG: đo luật kết nối, rồi chạy FEVER và P2 không train lại | CPU của GPU-03, cần tải dữ liệu |
+| 2d | ~~Fact-FOLX-KG: đo luật kết nối, rồi chạy FEVER và P2 không train lại~~ | Xong 6/12 (mục 5c) |
+| 2e | Kiểm tra giả thuyết "claim sai tạo bằng thay entity ⇒ lộ nhãn qua kết nối", với ngưỡng đặt trước (ví dụ trên phần `substitution` của FOLX train, hoặc trên FactBench) | CPU |
 | 3 | K4: quét các paper trích dẫn FactKG để chắc chưa ai công bố phát hiện này | CPU / web |
 | 4 | Mở rộng tập đối chứng: thêm phần multi-hop đáng tin (số và ngày cụ thể, quan hệ kiểu "người kế nhiệm"), sửa các claim đọc kỳ | CPU |
 | 5 | ~~Seed 44 của P2~~ | Xong 1/12: 94,77; ba seed 95,00 ± 0,31 (mục 2) |
@@ -405,3 +480,4 @@ Bước tiếp theo của paper là **phần 3 (sửa)**: train với "path gi�
 2. P2 có dùng tên quan hệ (K5), nhưng chủ yếu để bác bỏ đường nối vô nghĩa.
 3. Trên tập đối chứng (sai nhưng có đường nối), P2 chỉ đúng 39,6% và FEVER 51,8%. Khi entity nối thẳng, cả hai còn khoảng 15%. Theo ngưỡng đặt trước, đây là bằng chứng cho H1. Kết quả còn tạm thời cho tới khi người chấm xác nhận nhãn.
 4. **BD (bộ dữ liệu ngoài) xác nhận H1 độc lập:** trên claim sai, P2 đúng 9,8 ± 0,5% (3 seed), FEVER 5,7%. Đầu vào ghi rõ cạnh `deathPlace` mà claim nói "sinh ở", model vẫn trả lời True ở 156/157 claim.
+5. **Fact-FOLX-KG:** luật kết nối chỉ đạt 56,1% (FactKG 86,0%), nên lỗi kết nối không phải chung cho mọi dataset KG. Lỗi xuất hiện lại khi claim sai được tạo bằng cách thay entity (84,5%). Model train trên FactKG vẫn bám kết nối trên dữ liệu mới, P2 rõ hơn FEVER.

@@ -1,0 +1,17 @@
+KG loaded: 9913189 entities in 80s
+one-hop subgraphs: 12277
+bridges: 12277 claims in 312s total
+{'one-hop/claims_injected': 5896, 'one-hop/paths_injected': 19425}
+accuracy 53.6939% (6592/12277) in 81s
+[2026-12-06 11:22:11] done fever
+accuracy 54.9483% (6746/12277) in 84s
+[2026-12-06 11:23:44] done fever_fix_s57
+accuracy 54.5492% (6697/12277) in 89s
+[2026-12-06 11:25:22] done p2_s57
+accuracy 54.1663% (6650/12277) in 82s
+[2026-12-06 11:26:52] done p2_s43
+accuracy 54.9238% (6743/12277) in 88s
+[2026-12-06 11:28:29] done p2_s44
+accuracy 54.3537% (6673/12277) in 87s
+[2026-12-06 11:30:04] done p2_fix_s57
+[2026-12-06 11:30:04] folx done

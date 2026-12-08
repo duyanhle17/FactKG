@@ -2,14 +2,16 @@
 
 *Bản ngắn để đọc trong buổi họp. Số liệu đầy đủ, cách làm và hạn chế nằm ở [báo cáo 2_12 - chi tiết.md](báo%20cáo%202_12%20-%20chi%20tiết.md). Định hướng ban đầu ở [DINH_HUONG_Q1_20261123.md](DINH_HUONG_Q1_20261123.md).*
 
-*Cập nhật 5/12: thêm FEVER seed 43, 44 (dòng 9) và kết quả BD (dòng 10).*
+*Cập nhật 5/12: thêm FEVER seed 43, 44 (dòng 9) và kết quả BD (dòng 10). Cập nhật 8/12: thêm Fact-FOLX-KG (dòng 11).*
 
 ## Tóm tắt
 
 1. **FactKG có lỗi trong cách tạo dữ liệu.** Với claim True, các entity có đường nối ngắn trên DBpedia. Claim False được tạo bằng cách thay một entity bằng entity nằm "ngoài 4 bước", nên gần như không có đường nối. Một luật không dùng model, "có nối ⇒ True", ghép vào FEVER đạt **95,06 ± 0,09%** trên test (3 seed). P2 trung bình 3 seed đạt **95,00 ± 0,31**, tức là không hơn.
+   - Trên **Fact-FOLX-KG** (dataset KG thứ hai), luật chỉ đạt **56%**, nên theo ngưỡng đặt trước lỗi này **gắn với cách FactKG tạo claim sai**, không phải chung cho mọi dataset KG. Riêng phần claim FOLX cũng tạo bằng cách thay entity, luật lại đạt **84,5%** (phân tích thêm, chưa đặt ngưỡng trước).
 2. **Model train trên FactKG học theo lỗi này, và đã được xác nhận trên một bộ dữ liệu do người khác dựng.**
    - Trên 222 claim sai nhưng vẫn có đường nối do mình tự dựng (K2), P2 chỉ đúng **39,6%**, FEVER đúng **51,8%**. Kết quả này còn tạm thời, chờ người chấm nhãn.
    - Trên bộ **BD** (CIKM 2018, claim sai tạo bằng cách đổi nơi sinh thành nơi mất), P2 chỉ đúng **9,8 ± 0,5%** claim sai (3 seed), FEVER đúng **5,7%**. Khi đầu vào có sẵn cạnh `deathPlace` mà claim nói "sinh ở", cả hai model đúng **1/157**.
+   - Trên **Fact-FOLX-KG**, model train trên FactKG vẫn bám theo kết nối. Ở nhóm FOL_Quant, đáp án của P2 trùng với luật (68–72%) nhiều hơn trùng với nhãn đúng (56–59%). Với cùng nhãn False, P2 trả lời True nhiều hơn **41–44 điểm** khi các entity có nối.
 3. **Hệ quả:** P2 không thể trình bày như một phương pháp SOTA. Paper nên chuyển sang hướng *chẩn đoán lỗi của benchmark, dựng tập đánh giá mới, rồi đề xuất cách train để sửa*, và kiểm chứng trên ít nhất một dataset khác.
 
 ## 1. Các thí nghiệm đã làm
@@ -27,6 +29,7 @@
 | 8 | **K4 (một phần):** quét 130 paper trích dẫn FactKG | Xem đã có ai công bố lỗi này chưa | Chưa thấy bài nào | Chưa đủ để khẳng định đây là phát hiện mới |
 | 9 | **FEVER thêm seed 43, 44** | Để HYBRID có trung bình ± độ lệch chuẩn như P2 | FEVER 92,24 ± 0,42 → cộng luật **95,06 ± 0,09**. P2 95,00 ± 0,31. HYBRID và P2 không khác nhau ở seed nào (p = 0,48 / 0,53 / 0,43) | Luật làm điểm gần như hết dao động theo seed; P2 không hơn luật |
 | 10 | **BD:** chạy 6 checkpoint (không train lại) trên 386 claim BD | Kiểm tra K3 bằng bộ dữ liệu do người khác dựng | Claim sai: P2 **9,8 ± 0,5%**, FEVER 5,7%, các checkpoint khác 7–10%. Claim đúng: 90–95% | **Xác nhận H1 độc lập.** Model không phân biệt "sinh ở" với "mất ở" |
+| 11 | **Fact-FOLX-KG** (ACL 2026): đo luật kết nối, rồi chạy 6 checkpoint (không train lại) trên 12.069 claim dev + test | (a) Lỗi kết nối có lặp lại ở dataset thứ hai không; (b) model có bám kết nối trên dữ liệu mới không | (a) Luật đạt **56,1%** trên test (FactKG: 86,0%). Phần claim tạo bằng thay entity: 84,5%. (b) Model tổng ~54–55% (bình thường, vì FOLX có claim đếm và so sánh chưa từng gặp). Nhưng claim sai có nối ở FOL_Quant: P2 chỉ đúng **27–34%**, FEVER 46–48% | (a) Theo ngưỡng đặt trước: **lỗi riêng của FactKG**, gắn với cách tạo claim sai bằng thay entity. (b) Model vẫn **"có nối ⇒ True"**, P2 rõ hơn FEVER |
 
 ## 2. Kết luận
 
@@ -45,6 +48,10 @@ Nhận xét của bạn là đúng. Trong FactKG, claim True có đường nối
 - **BD xác nhận kết quả K3 một cách độc lập.** Tập này do nhóm khác dựng từ 2018, nên không thể bị nghi là "bộ test tự sinh có lỗi". Ngưỡng đặt trước (P2 ≤ 60% trên claim sai ⇒ H1) đạt với khoảng cách rất xa: 9,8%. Hạn chế:
   - BD nhỏ (193 claim sai được chấm, do 20 claim có entity không nằm trong KG của FactKG);
   - claim được chuyển từ triple sang câu theo mẫu ("X was born in Y."), khác văn phong FactKG. Tuy vậy, trên claim đúng các model vẫn đạt 90–95%, nên model hiểu câu mẫu.
+- **Fact-FOLX-KG cho hai kết quả** (chi tiết ở mục 5c bản chi tiết):
+  - **Lỗi kết nối là của FactKG, không phải của mọi dataset KG.** Trên FOLX, luật "có nối ⇒ True" chỉ đạt 56,1% (ngưỡng đặt trước: ≤ 65% ⇒ riêng FactKG). Phần lớn claim sai của FOLX sai về số đếm hoặc so sánh, entity vẫn nối nhau, nên kết nối không lộ nhãn. Phân tích thêm (chưa đặt ngưỡng trước): ở 968 claim FOLX được tạo bằng **thay entity**, luật lại đạt **84,5%**. Như vậy nguyên nhân rất có thể là **cách tạo claim sai bằng thay entity**. Paper nên nói chính xác như vậy, thay vì nói "FactKG có lỗi" chung chung.
+  - **Model train trên FactKG mang thói quen này sang dataset mới.** Ở nhóm Quant_Free (giống FactKG nhất), claim đúng mà không nối thì model chỉ đúng 21–37%, còn claim đúng có nối thì đúng 94–96%. Ở nhóm FOL_Quant, P2 trùng đáp án với luật nhiều hơn trùng với nhãn đúng. Đây là bằng chứng thứ ba cho H1, sau K3 và BD.
+  - **Hạn chế:** model chưa từng gặp claim có lượng từ ("all", "exactly") và claim đếm, nên điểm thấp một phần do khác miền. Vì vậy chỉ nên đọc **xu hướng theo kết nối**, không đọc điểm tuyệt đối.
 - **Lỗi "không phân biệt quan hệ" không hoàn toàn mới.** Bộ BD (Syed et al., CIKM 2018) được dựng chính vì *"some fact-checking approaches only check if the subject and object have a relation to each other"*. Như vậy lỗi này đã được biết ở các hệ kiểm chứng KG thế hệ trước. Cái mới của mình gồm hai điểm:
   - (a) chỉ ra chính **cách tạo FactKG** khiến model neural mắc lại lỗi này;
   - (b) đo được mức độ của lỗi bằng tập đối chứng.
@@ -68,7 +75,7 @@ Nhận xét của bạn là đúng. Trong FactKG, claim True có đường nối
 | Ưu tiên | Dataset | Là gì | Vì sao hợp | Lưu ý |
 |---|---|---|---|---|
 | ✅ | **BD (BirthPlace/DeathPlace)**, Syed et al., CIKM 2018 | Triple DBpedia về nơi sinh và nơi mất. Claim sai được tạo sao cho subject và object **vẫn có quan hệ với nhau** (đổi nơi sinh thành nơi mất) | Đúng loại "sai nhưng có nối", và **do người khác dựng**, nên dùng để kiểm chứng K3 một cách độc lập | **Đã chạy (dòng 10 ở mục 1).** Nhỏ: 406 triple, 386 chấm được. Chuyển triple thành câu theo mẫu. Dữ liệu lấy từ repo FAVEL |
-| 1 | **Fact-FOLX-KG**, Hao & Wu, ACL 2026 | 43.821 claim trên **DBpedia 2015**, cùng KG với FactKG. Nhãn cân bằng, 5 nhóm (có cả so sánh và đếm), chia 7 : 1,5 : 1,5. Code ở `github.com/hydragon/FOLX` | Dataset KG thứ hai. Claim sai cũng tạo bằng cách thay entity, nhưng **không có quy tắc "ngoài 4 bước"**, nên kiểm tra được lỗi kết nối có lặp lại không. DARE (Findings EMNLP 2026) đã dùng bộ này làm dataset thứ hai, nên reviewer sẽ hỏi tới | Phải chạy lại pipeline one-hop và bridge; cần đọc kỹ cách họ chọn entity thay thế |
+| ✅ | **Fact-FOLX-KG**, Hao & Wu, ACL 2026 | 43.821 claim trên **DBpedia 2015**, cùng KG với FactKG. Nhãn cân bằng, 5 nhóm (có cả so sánh và đếm), chia 7 : 1,5 : 1,5. Code ở `github.com/hydragon/FOLX` | Dataset KG thứ hai. Claim sai cũng tạo bằng cách thay entity, nhưng **không có quy tắc "ngoài 4 bước"**, nên kiểm tra được lỗi kết nối có lặp lại không. DARE (Findings EMNLP 2026) đã dùng bộ này làm dataset thứ hai, nên reviewer sẽ hỏi tới | **Đã chạy (dòng 11 ở mục 1).** Dữ liệu công khai ở `dataset/*.json`. Mới chấm dev + test, chưa train trên FOLX |
 | 2 | **FactBench**, Gerber et al., 2015 | Triple DBpedia, 8 quan hệ, 6 cách tạo claim sai (thay domain, range…) | Thêm một nguồn claim sai độc lập | Nhỏ; phải đo xem cách tạo nào vẫn để lại đường nối |
 | 3 | YAGO3-TC (AKBC 2020), CoDEx (EMNLP 2020) | Bài toán phân loại triple, với mẫu âm do người gán nhãn hoặc mẫu âm khó | Là tiền lệ cho nhận định "mẫu âm tạo tự động quá dễ"; dùng trong phần related work | Dùng KG khác (YAGO, Wikidata), phải ánh xạ entity |
 | — | KGFV (CCKS-IJCKG 2024), FactNet-Bench (2026) | Benchmark KG fact verification mới | Có thể phù hợp | **Chưa kiểm tra** cách tạo claim sai và dữ liệu có công khai không |
@@ -85,13 +92,13 @@ Nhận xét của bạn là đúng. Trong FactKG, claim True có đường nối
 
 | Luận điểm của paper | Trạng thái | Còn thiếu |
 |---|---|---|
-| L1. FactKG để lộ nhãn qua kết nối, do quy tắc "ngoài 4 bước" | Có bằng chứng (trên test, chạy một lần) | K4 đọc toàn văn; đo trên Fact-FOLX-KG |
+| L1. FactKG để lộ nhãn qua kết nối, do cách tạo claim sai (thay bằng entity "ngoài 4 bước") | Có bằng chứng trên FactKG (luật 86,0% trên claim có ≥ 2 entity). **FOLX: lỗi không lặp lại ở mức toàn bộ (56,1%)**, nhưng lặp lại ở phần claim tạo bằng thay entity (84,5%) | K4 đọc toàn văn; kiểm tra thêm (đặt ngưỡng trước) giả thuyết "thay entity ⇒ lộ nhãn qua kết nối" |
 | L2. Model train trên FactKG gần như không phân biệt quan hệ | **Có bằng chứng độc lập (BD, 6 checkpoint)**; K2 còn tạm thời | Người chấm (H3) cho K2; thêm một phương pháp LLM |
 | L3. Train thêm với claim sai có đường nối thì sửa được lỗi | Chưa làm | Phần 3: chạy 3 seed, đo trên FactKG gốc, tập đối chứng và BD |
 | ~~P2 là SOTA~~ | Bỏ, vì không qua bước "phương án đơn giản nhất" | — |
 
 **Đánh giá thẳng:** hiện tại **chưa đạt mức Q1**, vì:
-- lỗi kết nối (L1) mới đo trên một dataset (FactKG);
+- giả thuyết "thay entity ⇒ lộ nhãn qua kết nối" mới thấy qua phân tích thêm trên FOLX, chưa được kiểm tra với ngưỡng đặt trước;
 - tập đối chứng tự dựng (K2) chưa có người chấm, và mỗi model mới chấm một checkpoint trên K2;
 - chưa có phần sửa (L3);
 - chưa có baseline LLM.
@@ -113,7 +120,7 @@ Khi đủ L1–L3, thêm một dataset thứ hai (BD và/hoặc Fact-FOLX-KG) v�
 | 1 | Chấm 100 claim trong `K2_ANNOTATION_100.csv` | Tập K2 có dùng được không | Đồng ý ≥ 90% ⇒ dùng; thấp hơn ⇒ sửa bộ sinh | Người chấm, khoảng 45 phút |
 | 2 | ~~BD: chuyển triple thành câu, chạy FEVER và P2 (3 seed)~~ | Lỗi "không phân biệt quan hệ" có lặp lại trên bộ do người khác dựng không | P2 đúng ≤ 60% trên claim sai ⇒ H1 | **Xong 2/12: P2 9,8 ± 0,5% ⇒ H1** |
 | 3 | Chấm tập K2 bằng mọi checkpoint (P2 3 seed, P2 và FEVER đã sửa LR, HYBRID) | Báo trung bình ± độ lệch chuẩn thay vì một checkpoint | — | GPU khoảng 15 phút |
-| 4 | Fact-FOLX-KG: đo luật kết nối trên dev, rồi chạy FEVER và P2 mà không train lại | Lỗi kết nối có phải chỉ riêng FactKG có không | Luật đạt ≥ 85% ⇒ lỗi lặp lại ở dataset thứ hai; khoảng 50–60% ⇒ chỉ FactKG có | CPU của GPU-03 (cần nạp KG); khoảng 1 tuần |
+| 4 | ~~Fact-FOLX-KG: đo luật kết nối, rồi chạy FEVER và P2 mà không train lại~~ | Lỗi kết nối có phải chỉ riêng FactKG có không | Luật ≥ 85% ⇒ lặp lại; ≤ 65% ⇒ riêng FactKG | **Xong 6/12: 56,1% ⇒ riêng FactKG** (phần thay entity: 84,5%) |
 | 5 | K4 đầy đủ: đọc toàn văn FEVER 2026, DARE, MHGCI, ClaimPKG, PGR; kiểm tra khoảng 30 paper Semantic Scholar còn thiếu | Chắc chắn chưa ai công bố | Có bài đã nêu ⇒ thu hẹp sang L2 và L3 | 1–2 ngày |
 | 6 | Một baseline LLM có code (KG-GPT hoặc PGR) trên K2 và BD | Lỗi có phải chỉ ở model nhỏ không | — | API hoặc GPU |
 | 7 | Phần 3: thêm claim sai có đường nối (tạo từ tập train) vào dữ liệu train, chạy 3 seed | Có sửa được lỗi không | Tập đối chứng tăng ≥ 20 điểm, trong khi FactKG test giảm ≤ 0,5 | GPU, 3–6 giờ mỗi lượt |
@@ -139,4 +146,5 @@ Việc 1–3 làm ngay trong tuần này. Việc 4–5 chạy song song. Việc 
 - K4: `fever2026_bridge/results_20261201_k4/` (danh sách 130 paper, cách lọc, giới hạn)
 - Ba seed P2: `fever2026_bridge/results_20261201_s44/seeds_summary.txt`. Luật ghép vào mọi checkpoint: `rule_on_checkpoints.txt` (cùng thư mục)
 - Ba seed FEVER và HYBRID: `fever2026_bridge/results_20261201_fever_seeds/fever_seeds_summary.txt`
+- Fact-FOLX-KG: `fever2026_bridge/results_20261205_folx/folx_summary.txt` (script `folx_make_claims.py`, `folx_analyze.py`). Dữ liệu: [github.com/hydragon/FOLX](https://github.com/hydragon/FOLX), thư mục `dataset/`
 - BD: `fever2026_bridge/results_20261201_bd/bd_summary.txt` (script `bd_make_claims.py`, `bd_analyze.py`). Dữ liệu gốc: [github.com/ltphen/favel](https://github.com/ltphen/favel), thư mục `Datasets/BPDP`

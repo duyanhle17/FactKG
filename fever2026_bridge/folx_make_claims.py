@@ -7,6 +7,11 @@ Output records: {"Label": [bool], "Entity_set": entities, "Evidence": {}, "types
 Claim texts that occur more than once are dropped (all copies), since the FactKG format is keyed by claim text.
 
   python folx_make_claims.py --json dev.json test.json --out folx_claims.pkl --meta folx_meta.tsv
+For training, also write one upstream-named pickle per split (train / dev = dev or val / test), so that a
+run dir can link `data/factkg` to it; duplicates are dropped across all given files, so no claim text is in
+two splits:
+  python folx_make_claims.py --json train.json dev.json test.json --out folx_all.pkl --meta folx_meta.tsv \
+      --split-dir folx_splits
 """
 from __future__ import annotations
 
@@ -23,6 +28,7 @@ def main():
     ap.add_argument("--json", nargs="+", required=True, help="FOLX split files; the split name is the file stem")
     ap.add_argument("--out", required=True)
     ap.add_argument("--meta", required=True)
+    ap.add_argument("--split-dir", default=None, help="also write factkg_{train,dev,test}.pickle here")
     args = ap.parse_args()
 
     items = []
@@ -39,6 +45,13 @@ def main():
         meta.append((split, x["id"], x["category"], "True" if x["Label"] else "False",
                      "|".join(t for t in x["types"] if t in ("substitution", "negative")), x["claim"]))
     write_pickle(claims, args.out)
+    if args.split_dir:
+        Path(args.split_dir).mkdir(parents=True, exist_ok=True)
+        split_of = {m[5]: {"val": "dev"}.get(m[0], m[0]) for m in meta}
+        for name in sorted(set(split_of.values())):
+            part = {c: r for c, r in claims.items() if split_of[c] == name}  # same order as `claims`
+            write_pickle(part, Path(args.split_dir) / f"factkg_{name}.pickle")
+            print(f"{name}: {len(part)} claims")
     with open(args.meta, "w", encoding="utf-8") as fh:
         fh.write("split\tid\tcategory\tgold\ttags\tclaim\n")
         for m in meta:

@@ -1,0 +1,30 @@
+group        gold  connectivity                 n FEVER s57 FEVER s43 FEVER s44    P2 s57    P2 s43    P2 s44   FEVER mean  P2 mean
+conjunction  False linked                      25      80.0      68.0      60.0      72.0      72.0      76.0        69.3     73.3
+conjunction  False not linked                1686      96.3      96.9      97.3      97.9      96.3      97.0        96.8     97.1
+conjunction  True  linked                    1279      98.4      94.3      96.9      96.8      96.3      97.5        96.5     96.9
+conjunction  True  not linked                  79      98.7      92.4      86.1      73.4      81.0      70.9        92.4     75.1
+multi-hop    False linked                      34      44.1      50.0      50.0      58.8      52.9      67.6        48.0     59.8
+multi-hop    False not linked                 878      88.8      92.1      90.9      96.0      95.0      94.9        90.6     95.3
+multi-hop    True  linked                     883      74.0      68.9      71.7      93.9      96.4      94.5        71.5     94.9
+multi-hop    True  not linked                  79      81.0      77.2      82.3      78.5      86.1      70.9        80.2     78.5
+negation     False linked                     407      92.9      93.6      92.6      93.6      95.6      92.6        93.0     93.9
+negation     False not linked                  98      83.7      85.7      79.6      65.3      79.6      61.2        83.0     68.7
+negation     True  linked                      89      79.8      87.6      74.2      71.9      75.3      73.0        80.5     73.4
+negation     True  not linked                 291      86.6      81.8      86.3      91.1      85.9      92.4        84.9     89.8
+one-hop      False linked                     163      76.7      79.1      77.9      81.0      68.7      69.3        77.9     73.0
+one-hop      False linked, all direct         141      75.9      78.0      75.9      80.9      67.4      67.4        76.6     71.9
+one-hop      False linked, some 2-hop only     22      81.8      86.4      90.9      81.8      77.3      81.8        86.4     80.3
+one-hop      False not linked                 690      96.7      97.0      97.5      98.6      97.0      97.7        97.1     97.7
+one-hop      True  linked                    1058      97.6      96.9      97.4      99.1      98.8      99.3        97.3     99.1
+one-hop      True  not linked                   3     100.0     100.0     100.0     100.0     100.0      66.7       100.0     88.9
+
+one-hop + conjunction + multi-hop: 6857 claims (75.8% of test)
+  linked within 2 hops: True 3220/3381 = 95.2%, False 222/3476 = 6.4%
+  rule 'linked => True' accuracy: 94.41%
+  model accuracy where the rule is wrong (linked False + unlinked True, n=383) vs right (n=6474):
+    FEVER s57  rule wrong  79.6   rule right  92.9
+    FEVER s43  rule wrong  78.3   rule right  91.9
+    FEVER s44  rule wrong  77.0   rule right  92.9
+    P2 s57     rule wrong  76.5   rule right  97.1
+    P2 s43     rule wrong  73.9   rule right  96.6
+    P2 s44     rule wrong  70.2   rule right  96.9

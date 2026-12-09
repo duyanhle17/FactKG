@@ -1,0 +1,11 @@
+[2026-12-08 18:26:07] chain start (pid 2859980)
+[2026-12-08 18:28:07] train ft_factkg_onehop_lr2e-5_s57 (gpu free 24445 MiB)
+[2026-12-08 18:35:40] stopped by request: user wants a single FOLX run (P2, 10 epochs max)
+[2026-12-08 18:36:12] chain start (pid 2928952): EP=10 RUNS=folx bridge5 2e-5 57
+[2026-12-09 02:08:13] train ft_folx_bridge5_lr2e-5_s57_e10 (gpu free 31821 MiB)
+[2026-12-09 02:33:02] done ft_folx_bridge5_lr2e-5_s57_e10 (rc 0): epoch=5 dev_accuracy=67.8185
+[2026-12-09 02:35:35] pred ft_folx_bridge5_lr2e-5_s57_e10 folx_dev: accuracy 67.8185% (4141/6106) in 25s
+[2026-12-09 02:38:07] pred ft_folx_bridge5_lr2e-5_s57_e10 folx_test: accuracy 68.7216% (4236/6164) in 25s
+[2026-12-09 02:40:52] pred ft_folx_bridge5_lr2e-5_s57_e10 factkg_test: accuracy 69.9812% (6327/9041) in 37s
+[2026-12-09 02:43:00] pred ft_folx_bridge5_lr2e-5_s57_e10 k2: accuracy 70.1705% (247/352) in 2s
+[2026-12-09 02:43:00] chain done

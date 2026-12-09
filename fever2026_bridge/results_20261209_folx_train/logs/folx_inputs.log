@@ -1,0 +1,20 @@
+[2026-12-08 18:26:07] MemAvailable 12 GiB ok=0/2
+[2026-12-08 19:26:07] MemAvailable 11 GiB ok=0/2
+[2026-12-08 20:26:07] MemAvailable 10 GiB ok=0/2
+[2026-12-08 21:26:07] MemAvailable 9 GiB ok=0/2
+[2026-12-08 22:26:07] MemAvailable 11 GiB ok=0/2
+[2026-12-08 23:26:07] MemAvailable 11 GiB ok=0/2
+[2026-12-09 00:26:08] MemAvailable 11 GiB ok=0/2
+[2026-12-09 01:26:08] MemAvailable 10 GiB ok=0/2
+[2026-12-09 01:46:08] MemAvailable 43 GiB ok=1/2
+[2026-12-09 01:51:08] MemAvailable 43 GiB ok=2/2
+KG loaded: 9913189 entities in 75s
+one-hop subgraphs: 43761
+bridges: 43761 claims in 836s total
+train: 31491 rows -> subgraphs_one_hop_train.pkl
+dev: 6106 rows -> subgraphs_one_hop_val.pkl
+test: 6164 rows -> subgraphs_one_hop_test.pkl
+{'one-hop/claims_injected': 14875, 'one-hop/paths_injected': 50652}
+{'one-hop/claims_injected': 2973, 'one-hop/paths_injected': 9575}
+{'one-hop/claims_injected': 2916, 'one-hop/paths_injected': 9829}
+[2026-12-09 02:05:39] inputs done

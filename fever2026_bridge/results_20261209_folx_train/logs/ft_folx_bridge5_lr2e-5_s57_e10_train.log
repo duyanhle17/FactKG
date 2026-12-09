@@ -1,0 +1,101 @@
+2026-12-09 02:08:23,543 - __main__ - INFO - seed=57 fp16=True sched_per_step=True resume=False
+2026-12-09 02:08:23,579 - datasets - INFO - Loading original data for split: train
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-09 02:08:31,242 - datasets - INFO - Loading original data for split: val
+2026-12-09 02:08:33,817 - datasets - INFO - Loading original data for split: test
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  48%|████▊     | 95/199 [00:00<00:00, 936.18it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1369.06it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: bert-base-uncased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+2026-12-09 02:08:38,550 - train - INFO - Starting training with device cuda:0. fp16=True sched_per_step=True
+2026-12-09 02:09:11,945 - train - INFO - [progress] train step 200/985 (20%) loss 0.7000 acc 49.61% | 0.6 min, ETA 2 min
+2026-12-09 02:09:45,096 - train - INFO - [progress] train step 400/985 (41%) loss 0.6989 acc 49.53% | 1.1 min, ETA 2 min
+2026-12-09 02:10:18,351 - train - INFO - [progress] train step 600/985 (61%) loss 0.6969 acc 50.40% | 1.7 min, ETA 1 min
+2026-12-09 02:10:51,605 - train - INFO - [progress] train step 800/985 (81%) loss 0.6956 acc 50.77% | 2.2 min, ETA 1 min
+2026-12-09 02:11:34,026 - train - INFO - [p2-patch] saved best checkpoint: epoch 1, dev 58.2050
+2026-12-09 02:11:35,757 - train - INFO - [resume] epoch 1 took 0.05 h; state saved to models/bert-base-uncased_resume.pt
+2026-12-09 02:11:35,757 - train - DEBUG - Epoch [1 / 10]
+Train loss: 0.6941, Train Accuracy: 51.2686%
+Validation loss: 0.6688, Validation Accuracy: 58.2050%
+
+2026-12-09 02:12:09,144 - train - INFO - [progress] train step 200/985 (20%) loss 0.6697 acc 57.39% | 0.6 min, ETA 2 min
+2026-12-09 02:12:42,689 - train - INFO - [progress] train step 400/985 (41%) loss 0.6472 acc 60.25% | 1.1 min, ETA 2 min
+2026-12-09 02:13:16,286 - train - INFO - [progress] train step 600/985 (61%) loss 0.6315 acc 61.81% | 1.7 min, ETA 1 min
+2026-12-09 02:13:49,742 - train - INFO - [progress] train step 800/985 (81%) loss 0.6155 acc 63.19% | 2.2 min, ETA 1 min
+2026-12-09 02:14:32,579 - train - INFO - [p2-patch] saved best checkpoint: epoch 2, dev 65.0999
+2026-12-09 02:14:35,880 - train - INFO - [resume] epoch 2 took 0.05 h; state saved to models/bert-base-uncased_resume.pt
+2026-12-09 02:14:35,881 - train - DEBUG - Epoch [2 / 10]
+Train loss: 0.6029, Train Accuracy: 64.3073%
+Validation loss: 0.5822, Validation Accuracy: 65.0999%
+
+2026-12-09 02:15:09,292 - train - INFO - [progress] train step 200/985 (20%) loss 0.5095 acc 71.77% | 0.6 min, ETA 2 min
+2026-12-09 02:15:42,691 - train - INFO - [progress] train step 400/985 (41%) loss 0.5048 acc 72.09% | 1.1 min, ETA 2 min
+2026-12-09 02:16:16,243 - train - INFO - [progress] train step 600/985 (61%) loss 0.5026 acc 72.40% | 1.7 min, ETA 1 min
+2026-12-09 02:16:49,638 - train - INFO - [progress] train step 800/985 (81%) loss 0.5001 acc 72.46% | 2.2 min, ETA 1 min
+2026-12-09 02:17:32,056 - train - INFO - [p2-patch] saved best checkpoint: epoch 3, dev 67.1634
+2026-12-09 02:17:35,347 - train - INFO - [resume] epoch 3 took 0.05 h; state saved to models/bert-base-uncased_resume.pt
+2026-12-09 02:17:35,348 - train - DEBUG - Epoch [3 / 10]
+Train loss: 0.4977, Train Accuracy: 72.6938%
+Validation loss: 0.5902, Validation Accuracy: 67.1634%
+
+2026-12-09 02:18:08,773 - train - INFO - [progress] train step 200/985 (20%) loss 0.4370 acc 76.28% | 0.6 min, ETA 2 min
+2026-12-09 02:18:42,146 - train - INFO - [progress] train step 400/985 (41%) loss 0.4356 acc 76.41% | 1.1 min, ETA 2 min
+2026-12-09 02:19:15,512 - train - INFO - [progress] train step 600/985 (61%) loss 0.4297 acc 76.75% | 1.7 min, ETA 1 min
+2026-12-09 02:19:49,052 - train - INFO - [progress] train step 800/985 (81%) loss 0.4290 acc 76.97% | 2.2 min, ETA 1 min
+2026-12-09 02:20:31,900 - train - INFO - [p2-patch] saved best checkpoint: epoch 4, dev 67.7367
+2026-12-09 02:20:35,153 - train - INFO - [resume] epoch 4 took 0.05 h; state saved to models/bert-base-uncased_resume.pt
+2026-12-09 02:20:35,153 - train - DEBUG - Epoch [4 / 10]
+Train loss: 0.4282, Train Accuracy: 77.0157%
+Validation loss: 0.6874, Validation Accuracy: 67.7367%
+
+2026-12-09 02:21:08,451 - train - INFO - [progress] train step 200/985 (20%) loss 0.3534 acc 81.31% | 0.6 min, ETA 2 min
+2026-12-09 02:21:41,800 - train - INFO - [progress] train step 400/985 (41%) loss 0.3556 acc 81.44% | 1.1 min, ETA 2 min
+2026-12-09 02:22:14,881 - train - INFO - [progress] train step 600/985 (61%) loss 0.3572 acc 81.52% | 1.7 min, ETA 1 min
+2026-12-09 02:22:48,079 - train - INFO - [progress] train step 800/985 (81%) loss 0.3554 acc 81.62% | 2.2 min, ETA 1 min
+2026-12-09 02:23:30,428 - train - INFO - [p2-patch] saved best checkpoint: epoch 5, dev 67.8185
+2026-12-09 02:23:33,830 - train - INFO - [resume] epoch 5 took 0.05 h; state saved to models/bert-base-uncased_resume.pt
+2026-12-09 02:23:33,830 - train - DEBUG - Epoch [5 / 10]
+Train loss: 0.3565, Train Accuracy: 81.4772%
+Validation loss: 0.7285, Validation Accuracy: 67.8185%
+
+2026-12-09 02:24:06,956 - train - INFO - [progress] train step 200/985 (20%) loss 0.2813 acc 86.16% | 0.6 min, ETA 2 min
+2026-12-09 02:24:40,361 - train - INFO - [progress] train step 400/985 (41%) loss 0.2863 acc 85.75% | 1.1 min, ETA 2 min
+2026-12-09 02:25:13,651 - train - INFO - [progress] train step 600/985 (61%) loss 0.2874 acc 85.67% | 1.7 min, ETA 1 min
+2026-12-09 02:25:46,751 - train - INFO - [progress] train step 800/985 (81%) loss 0.2928 acc 85.38% | 2.2 min, ETA 1 min
+2026-12-09 02:26:31,273 - train - INFO - [resume] epoch 6 took 0.05 h; state saved to models/bert-base-uncased_resume.pt
+2026-12-09 02:26:31,273 - train - DEBUG - Epoch [6 / 10]
+Train loss: 0.2934, Train Accuracy: 85.3006%
+Validation loss: 0.9823, Validation Accuracy: 67.3436%
+
+2026-12-09 02:27:04,225 - train - INFO - [progress] train step 200/985 (20%) loss 0.2321 acc 89.23% | 0.5 min, ETA 2 min
+2026-12-09 02:27:37,303 - train - INFO - [progress] train step 400/985 (41%) loss 0.2386 acc 88.39% | 1.1 min, ETA 2 min
+2026-12-09 02:28:10,510 - train - INFO - [progress] train step 600/985 (61%) loss 0.2404 acc 88.26% | 1.7 min, ETA 1 min
+2026-12-09 02:28:43,839 - train - INFO - [progress] train step 800/985 (81%) loss 0.2420 acc 88.22% | 2.2 min, ETA 1 min
+2026-12-09 02:29:28,339 - train - INFO - [resume] epoch 7 took 0.05 h; state saved to models/bert-base-uncased_resume.pt
+2026-12-09 02:29:28,339 - train - DEBUG - Epoch [7 / 10]
+Train loss: 0.2423, Train Accuracy: 88.1617%
+Validation loss: 1.0533, Validation Accuracy: 67.0979%
+
+2026-12-09 02:30:01,765 - train - INFO - [progress] train step 200/985 (20%) loss 0.2037 acc 90.38% | 0.6 min, ETA 2 min
+2026-12-09 02:30:35,201 - train - INFO - [progress] train step 400/985 (41%) loss 0.2007 acc 90.41% | 1.1 min, ETA 2 min
+2026-12-09 02:31:08,454 - train - INFO - [progress] train step 600/985 (61%) loss 0.1994 acc 90.33% | 1.7 min, ETA 1 min
+2026-12-09 02:31:41,747 - train - INFO - [progress] train step 800/985 (81%) loss 0.2000 acc 90.36% | 2.2 min, ETA 1 min
+2026-12-09 02:32:23,396 - train - INFO - Early stopping after 3 rounds of no validation accuracy improvement.
+
+2026-12-09 02:32:27,439 - __main__ - INFO - Loading best model state dict from epoch 5...
+2026-12-09 02:32:27,444 - __main__ - INFO - Done loading state dict. 
+2026-12-09 02:33:00,317 - __main__ - INFO - Model "ft_folx_bridge5_lr2e-5_s57_e10": Test accuracy: 68.7216%, average_test_loss=0.6666. 
+2026-12-09 02:33:00,317 - __main__ - INFO - test_results={'existence': {'accuracy': 0, 'precision': 0, 'recall': 0, 'f1': 0}, 'substitution': {'accuracy': 0.8483606557377049, 'precision': 0.7383177570093458, 'recall': 0.8977272727272727, 'f1': 0.8102564102564103}, 'multi hop': {'accuracy': 0, 'precision': 0, 'recall': 0, 'f1': 0}, 'multi claim': {'accuracy': 0, 'precision': 0, 'recall': 0, 'f1': 0}, 'negation': {'accuracy': 0, 'precision': 0, 'recall': 0, 'f1': 0}, 'single hop': {'accuracy': 0.6872160934458144, 'precision': 0.6905648665425201, 'recall': 0.7050063371356147, 'f1': 0.6977108811539667}, 'overall': {'accuracy': 0.6872160934458144, 'loss': 0.6666148145944345, 'precision': 0.6905648665425201, 'recall': 0.7050063371356147, 'f1': 0.6977108811539667}}

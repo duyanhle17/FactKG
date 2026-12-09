@@ -1,0 +1,182 @@
+Run ft_folx_bridge5_lr2e-5_s57_e10: best dev epoch 5 of 8 (early stop), dev 67.82
+
+== Q1. FOLX accuracy (%), per category. FactKG-trained checkpoints get no FOLX training.
+subset                     n P2 FOLX-trained       FEVER s57   FEVER fix s57          P2 s57          P2 s43          P2 s44      P2 fix s57  paper BERT w/
+dev all                 6106            67.8            51.7            52.8            52.1            52.0            52.4            52.1               
+dev Quant_Free           776            82.5            70.0            67.9            74.4            73.1            73.8            71.3               
+dev FOL_Quant           1900            68.3            46.8            49.6            46.2            46.8            49.2            48.9               
+dev Entity_Comparison    800            47.5            48.5            49.1            48.2            48.5            49.8            47.6               
+dev Counting_Quant      1382            78.4            50.5            49.0            50.4            48.3            47.8            48.7               
+dev Counting_Comparison  1248            59.4            51.0            54.6            51.9            53.0            50.8            51.8               
+dev gold True           3119            71.5            45.8            46.9            40.0            51.8            48.1            51.0
+dev gold False          2987            64.0            57.9            58.9            64.8            52.1            56.9            53.3
+test all                6164            68.7            55.7            57.1            56.9            56.4            57.4            56.6          70.12
+test Quant_Free          800            81.1            70.8            68.1            73.6            72.1            74.9            71.9          92.25
+test FOL_Quant          1921            70.6            60.7            63.2            61.5            61.6            62.8            62.8          66.37
+test Entity_Comparison   801            48.2            48.4            48.8            48.7            48.6            48.1            48.9          52.80
+test Counting_Quant     1390            79.4            49.6            49.5            49.4            48.0            49.0            46.8          80.43
+test Counting_Comparison  1252            59.2            49.8            54.4            52.9            52.6            53.3            52.9          61.42
+test gold True          3156            70.5            53.4            53.3            46.4            58.5            54.8            55.6
+test gold False         3008            66.9            58.1            61.1            68.0            54.2            60.1            57.5
+
+== Q2 (primary). Linked effect on gold-False claims = P(pred True | linked) - P(pred True | not linked)
+   pre-set for the FOLX-trained model: <= 15 -> habit goes away; >= 30 -> persists; between -> partial
+
+  FOL_Quant, gold False, FOLX test (PRIMARY): linked n=336, not linked n=99
+  model             P(T|linked)  P(T|not)  effect  95% bootstrap
+  P2 FOLX-trained          46.1      19.2    26.9  [ 17.4;  36.3]
+  FEVER s57                56.8      34.3    22.5  [ 11.7;  33.1]
+  FEVER fix s57            51.2      38.4    12.8  [  1.8;  23.6]
+  P2 s57                   68.2      21.2    46.9  [ 37.4;  56.3]
+  P2 s43                   74.7      25.3    49.4  [ 39.3;  58.9]
+  P2 s44                   69.9      18.2    51.8  [ 42.7;  60.5]
+  P2 fix s57               67.0      20.2    46.8  [ 37.2;  55.9]
+  -> pre-set verdict (one seed, provisional): effect 26.9 -> partial
+
+  same, claims with an entity missing from the KG kept (sensitivity): linked n=336, not linked n=99
+  model             P(T|linked)  P(T|not)  effect  95% bootstrap
+  P2 FOLX-trained          46.1      19.2    26.9  [ 17.4;  36.3]
+  FEVER s57                56.8      34.3    22.5  [ 11.7;  33.1]
+  FEVER fix s57            51.2      38.4    12.8  [  1.8;  23.6]
+  P2 s57                   68.2      21.2    46.9  [ 37.4;  56.3]
+  P2 s43                   74.7      25.3    49.4  [ 39.3;  58.9]
+  P2 s44                   69.9      18.2    51.8  [ 42.7;  60.5]
+  P2 fix s57               67.0      20.2    46.8  [ 37.2;  55.9]
+
+  same, FOLX dev + test (as in folx_analyze.py): linked n=681, not linked n=194
+  model             P(T|linked)  P(T|not)  effect  95% bootstrap
+  P2 FOLX-trained          36.0      23.2    12.8  [  5.6;  19.5]
+  FEVER s57                54.2      37.1    17.1  [  9.3;  24.8]
+  FEVER fix s57            51.8      41.2    10.6  [  2.7;  18.4]
+  P2 s57                   66.2      22.7    43.5  [ 36.4;  50.3]
+  P2 s43                   73.1      31.4    41.7  [ 34.3;  49.0]
+  P2 s44                   69.0      25.8    43.2  [ 36.1;  50.1]
+  P2 fix s57               67.0      25.8    41.2  [ 33.8;  48.0]
+
+  secondary, no rule: Quant_Free, gold False, test: linked n=56, not linked n=300
+  model             P(T|linked)  P(T|not)  effect  95% bootstrap
+  P2 FOLX-trained          30.4      20.3    10.0  [ -2.1;  23.4]
+  FEVER s57                26.8      22.0     4.8  [ -7.4;  17.7]
+  FEVER fix s57            32.1      31.7     0.5  [-12.8;  14.5]
+  P2 s57                   39.3       9.3    30.0  [ 16.8;  43.5]
+  P2 s43                   51.8      15.3    36.5  [ 22.4;  50.1]
+  P2 s44                   42.9      11.7    31.2  [ 17.6;  44.8]
+  P2 fix s57               42.9      19.0    23.9  [ 10.4;  38.2]
+
+  secondary, no rule: Counting_Comparison, gold False, test: linked n=160, not linked n=461
+  model             P(T|linked)  P(T|not)  effect  95% bootstrap
+  P2 FOLX-trained          30.6      33.8    -3.2  [-11.4;   5.4]
+  FEVER s57                15.6      17.1    -1.5  [ -7.9;   5.1]
+  FEVER fix s57            26.9      28.4    -1.5  [ -9.4;   6.6]
+  P2 s57                   14.4      13.9     0.5  [ -5.7;   7.0]
+  P2 s43                   19.4      15.4     4.0  [ -2.8;  11.2]
+  P2 s44                    8.1      10.8    -2.7  [ -7.7;   2.5]
+  P2 fix s57               20.6      21.0    -0.4  [ -7.6;   6.8]
+
+  same, FOLX dev only: linked n=345, not linked n=95
+  model             P(T|linked)  P(T|not)  effect  95% bootstrap
+  P2 FOLX-trained          26.1      27.4    -1.3  [-11.5;   8.5]
+  FEVER s57                51.6      40.0    11.6  [  0.5;  22.6]
+  FEVER fix s57            52.5      44.2     8.3  [ -2.9;  19.7]
+  P2 s57                   64.3      24.2    40.1  [ 30.3;  50.1]
+  P2 s43                   71.6      37.9    33.7  [ 22.6;  44.7]
+  P2 s44                   68.1      33.7    34.4  [ 23.8;  45.0]
+  P2 fix s57               67.0      31.6    35.4  [ 24.5;  45.9]
+
+  Exploratory (not in PREREG): the same difference on gold-True claims. A model that ignores
+  connectivity gives about 0 here as well; a model that uses it gives a positive number.
+
+  FOL_Quant, gold True, test: linked n=464, not linked n=93
+  model             P(T|linked)  P(T|not)  effect  95% bootstrap
+  P2 FOLX-trained          81.7      76.3     5.3  [ -3.3;  15.0]
+  FEVER s57                77.8      51.6    26.2  [ 15.2;  36.9]
+  FEVER fix s57            71.1      57.0    14.1  [  2.9;  25.1]
+  P2 s57                   87.3      58.1    29.2  [ 18.7;  39.8]
+  P2 s43                   90.7      63.4    27.3  [ 17.2;  37.4]
+  P2 s44                   89.9      53.8    36.1  [ 25.6;  46.6]
+  P2 fix s57               86.9      59.1    27.7  [ 17.2;  38.0]
+
+  Exploratory: claim form inside the primary subset (FOL_Quant, gold False, test)
+    all    linked      n=332
+    all    not linked  n=6
+    exist  linked      n=4
+    exist  not linked  n=93
+
+  Exploratory: linked effect inside strata of the same category, claim subtype (FOLX tags) and gold,
+  dev + test, strata with >= 15 linked and >= 15 not-linked claims; pooled with weight nL*nU/(nL+nU)
+  category             subtype                                      gold   nL   nU P2 FOLX-tra   FEVER s57 FEVER fix s      P2 s57      P2 s43      P2 s44  P2 fix s57
+  Counting_Comparison  compare/count/oral/template/written             0   95  284        -5.4         6.3        11.5        10.5        13.7         7.0         7.7
+  Counting_Comparison  compare/count/oral/template/written             1   95  267         1.9         5.0         1.5         8.2        19.8         4.9        -3.2
+  Counting_Comparison  compare/count/presupposition/template/written    0   45  121        -4.5       -10.4        -6.4       -13.8       -16.3       -19.5       -15.9
+  Counting_Comparison  compare/count/presupposition/template/written    1   52  117        -7.9         2.1        -6.2         9.8        12.4        -1.3        -2.4
+  Counting_Comparison  compare/count/template/written                  0  162  535         3.0        -0.1        -0.4         7.2         8.2         1.3         5.2
+  Counting_Comparison  compare/count/template/written                  1  185  542         3.0        -1.5        -5.9         9.0         7.9         5.7        -0.8
+  Entity_Comparison    compare_entity/template/written                 1  429   18        24.2        58.9        48.8        53.7        56.5        50.7        62.6
+  FOL_Quant            all/coll:model/oral/template                    1  206   35         3.6        48.2        37.5        52.3        60.5        65.3        62.5
+  FOL_Quant            all/coll:model/template                         1  334   69         9.3        27.4         5.5        22.9        13.4        41.2        34.6
+  FOL_Quant            coll:model/exist/substitution/written           1  225   67        11.7         0.5        -5.4        19.6        10.3        19.4         5.4
+  Quant_Free           and/substitution/written                        0   44  380        17.6        30.4        26.5        46.8        49.8        42.1        39.2
+  Quant_Free           and/written                                     1  402   46        19.2         6.0         2.6        19.1        12.0        15.0         7.9
+  Quant_Free           or/template/written                             0   19  194        37.4        17.6         9.8        48.0        42.8        47.0        35.5
+  Quant_Free           or/template/written                             1   34  138         5.4        32.6        40.0        56.7        61.3        59.0        43.0
+  pooled, gold False                                                             4.2         5.6         6.2        13.6        14.6         8.7         9.9
+  pooled, gold True                                                              6.1        11.5         4.8        19.9        19.6        20.3        13.4
+
+== Q3a. FactKG test (exploratory). FOLX-trained P2 vs FactKG-trained checkpoints, accuracy %
+subset                         n P2 FOLX-trained       FEVER s57       FEVER s43       FEVER s44          P2 s57          P2 s43          P2 s44
+all                         9041            70.0            92.6            91.8            92.3            95.3            94.9            94.8
+gold True                   4398            69.8            91.9            89.1            90.5            95.3            95.7            95.6
+gold False                  4643            70.1            93.3            94.3            94.1            95.4            94.1            94.0
+one-hop                     1914            70.6            95.5            95.4            95.8            97.3            95.6            96.1
+one-hop / True              1061            82.5            97.6            96.9            97.4            99.1            98.8            99.2
+one-hop / False              853            55.9            92.8            93.6            93.8            95.2            91.6            92.3
+conjunction                 3069            75.3            97.1            95.5            96.5            96.6            95.7            96.4
+conjunction / True          1358            75.0            98.5            94.2            96.2            95.4            95.4            95.9
+conjunction / False         1711            75.6            96.1            96.5            96.7            97.5            96.0            96.7
+existence                    870            62.1            97.4            97.2            97.7            97.2            96.0            96.1
+existence / True             414            76.6            98.6            98.8            98.8            98.8            99.3            99.3
+existence / False            456            48.9            96.3            95.8            96.7            95.8            93.0            93.2
+multi-hop                   1874            71.1            80.7            79.8            80.7            93.6            94.5            93.2
+multi-hop / True             962            69.9            74.5            69.5            72.6            92.6            95.5            92.5
+multi-hop / False            912            72.4            87.2            90.6            89.4            94.6            93.4            93.9
+negation                    1314            60.3            91.6            91.4            90.5            90.8            91.7            90.4
+negation / True              603            31.2            89.9            88.7            88.1            90.4            88.7            90.5
+negation / False             711            85.0            93.1            93.7            92.5            91.1            94.2            90.3
+share predicted True        9041            49.3            48.1            46.3            47.0            48.7            49.6            49.6   (gold True share 48.6)
+
+   Linked effect on FactKG test, one-hop + conjunction + multi-hop, claims with >= 1 pair
+
+  gold False: linked n=222, not linked n=3254
+  model             P(T|linked)  P(T|not)  effect  95% bootstrap
+  P2 FOLX-trained          57.2      28.2    29.0  [ 22.2;  35.5]
+  FEVER s57                27.9       5.6    22.3  [ 16.6;  28.3]
+  FEVER s43                26.6       4.4    22.2  [ 16.5;  28.0]
+  FEVER s44                28.4       4.4    24.0  [ 18.0;  30.1]
+  P2 s57                   23.4       2.5    20.9  [ 15.5;  26.5]
+  P2 s43                   33.3       3.9    29.4  [ 23.2;  35.8]
+  P2 s44                   30.2       3.4    26.8  [ 20.7;  33.0]
+
+  gold True: linked n=3220, not linked n=161
+  model             P(T|linked)  P(T|not)  effect  95% bootstrap
+  P2 FOLX-trained          76.6      60.9    15.7  [  8.3;  23.1]
+  FEVER s57                91.5      90.1     1.4  [ -3.2;   6.2]
+  FEVER s43                88.2      85.1     3.1  [ -2.3;   8.9]
+  FEVER s44                90.1      84.5     5.7  [  0.1;  11.4]
+  P2 s57                   96.7      76.4    20.3  [ 13.9;  27.3]
+  P2 s43                   97.1      83.9    13.3  [  7.8;  19.2]
+  P2 s44                   97.3      70.8    26.5  [ 19.7;  33.7]
+
+== Q3b. K2 contrast set (gold False, entities linked; labels provisional until the human check)
+  subset                                  n P2 FOLX-trained       FEVER s57          P2 s57
+  contrast, all (acc = share False)     222            69.4            51.8            39.6
+  contrast, direct link                 102            58.8            13.7            17.6
+  contrast, 2-hop link                  120            78.3            84.2            58.3
+  originals (gold True)                 130            71.5            98.5            98.5
+  pair right (original True AND contrast False)  222            44.1            50.5            39.2
+  P(T|original) - P(T|contrast)         222            43.2            50.5            38.7
+  by relation of the original fact (n >= 8), accuracy on contrast claims:
+    country          n= 52 P2 FOLX-trained  88.5 FEVER s57  86.5 P2 s57  59.6
+    leaderName       n= 38 P2 FOLX-trained  28.9 FEVER s57  36.8 P2 s57  47.4
+    birthDate        n= 11 P2 FOLX-trained  81.8 FEVER s57   0.0 P2 s57   0.0
+    birthYear        n= 10 P2 FOLX-trained  80.0 FEVER s57  10.0 P2 s57  10.0
+    established      n=  8 P2 FOLX-trained 100.0 FEVER s57  75.0 P2 s57  37.5
